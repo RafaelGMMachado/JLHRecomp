@@ -1,0 +1,29 @@
+# função FUN_001328d8 0x001328d8..0x00132918
+# alvo confere com a referência (16 palavras)
+# comando: <tools>\permuter-venv\Scripts\python.exe -u <tools>\decomp-permuter\permuter.py <repo>\local-data\build\permuter\FUN_001328d8 --stop-on-zero
+# limite: 10.0 min
+Loading...
+<repo>\local-data\build\permuter\FUN_001328d8\base.c (FUN_001328d8)
+No perm macros found. Defaulting to randomization.
+Will try 1 different base sources.
+[FUN_001328d8] base score = 880
+[FUN_001328d8] found new best score! (755 vs 880)
+wrote to <repo>\local-data\build\permuter\FUN_001328d8\output-755-1
+[FUN_001328d8] found a better score! (875 vs 880)
+wrote to <repo>\local-data\build\permuter\FUN_001328d8\output-875-1
+[FUN_001328d8] found a better score! (790 vs 880)
+wrote to <repo>\local-data\build\permuter\FUN_001328d8\output-790-1
+[FUN_001328d8] found a better score! (820 vs 880)
+wrote to <repo>\local-data\build\permuter\FUN_001328d8\output-820-1
+[FUN_001328d8] found new best score! (635 vs 880)
+wrote to <repo>\local-data\build\permuter\FUN_001328d8\output-635-1
+[FUN_001328d8] found a better score! (815 vs 880)
+wrote to <repo>\local-data\build\permuter\FUN_001328d8\output-815-1
+[FUN_001328d8] found a better score! (875 vs 880)
+wrote to <repo>\local-data\build\permuter\FUN_001328d8\output-875-2
+[FUN_001328d8] found new best score! (0 vs 880)
+wrote to <repo>\local-data\build\permuter\FUN_001328d8\output-0-1
+Found zero score! Exiting.
+iteration 118, 1 errors, score = 0
+# terminou: 23.6 s; código 0
+# melhor pontuação encontrada: 0 (output-0-1) -> found.c

@@ -1,0 +1,8 @@
+# Exceções à flag fixada (probe_compile.PINNED_FLAGS). Colunas separadas por TAB: função, flags.
+# Só entra aqui função já casada cujo C não reproduz os bytes com a flag fixada.
+FUN_001abf10	-O2 -G8
+FUN_001b33e8	-O2 -G8
+FUN_001b3410	-O2 -G8
+func_001B6B90	-O2 -G8
+FUN_0037c720	-O2 -G0 -DINTERNAL_NEWLIB -DDEFINE_FREE
+FUN_0037f100	-O2 -G0 -DINTERNAL_NEWLIB -DDEFINE_CALLOC

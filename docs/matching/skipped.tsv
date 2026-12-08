@@ -1,0 +1,241 @@
+# função	lote	motivo	categoria
+FUN_0011af28	20261206-202123-001-fase8-repescagem	usa sync + ei (instruções de sistema sem equivalente em C; asm() só pode ter .extern/.set)	asm_permanente
+FUN_0010a8b0	20261208-013054-001-fase8-repescagem	cadeia x==1/2/3/7 gera 9-13 palavras no cc1 contra 15 (xori + movz com $a0=1 pré-carregado); 3 formas	codegen
+FUN_001197e0	20261206-202123-001-fase8-repescagem	bitset de 64 bits (D_003A5450[i/32] |= 1 << (i & 31)): mesmas instruções, agendamento diferente em 10 palavras; permuter 8 min parou em 275	near
+FUN_00119840	20261206-202123-001-fase8-repescagem	teste de bit irmão de FUN_001197e0: registros e agendamento diferentes em 14 palavras; permuter 8 min parou em 285	near
+FUN_00147e28	20261208-013054-001-fase8-repescagem	laço de leitura em D_1FC0000: mesmas 14 palavras, registrador diferente (i em $a1, flag em $a0 no cc1; jogo i=$a0 e slti em $a1); salva em near	registrador
+FUN_00148788	20261208-013054-001-fase8-repescagem	busca de u16 em string: o build soma 1 nop ao laço de 6 palavras (14 contra 13), 2 formas (while e do-while)	codegen
+FUN_00164e58	20261208-013054-001-fase8-repescagem	2 shorts = 0xF0 com lui/addiu do símbolo dentro do laço: o cc1 aloca $a1 para o índice e $v1 para o endereço (7 palavras de registro em 3 formas)	registrador
+FUN_001682e8	20261206-202123-001-fase8-repescagem	irmã de FUN_001682c8 (constantes 2 e 0x80): 4 palavras de agendamento/registro das constantes; 3 formas de C	near
+FUN_0016b448	20261206-202123-001-fase8-repescagem	reset de 11 campos (-1.0f, -1, zeros, 2 globais $gp): ordem das stores difere em 5 palavras após 400 ordens aleatórias das sentenças	near
+FUN_0016d0b8	20261206-202123-001-fase8-repescagem	switch 1/2/default em árvore (slti): com case 0 explícito sobram 2 palavras (o jogo não põe a carga de D_003F7580 no delay slot do jr); 12 formas de switch	near
+FUN_001726d8	20261208-013054-001-fase8-repescagem	4 shorts para 4 globais com lui $at/%lo: o cc1 compartilha o lui (12 palavras contra 14), forma com volatile já testada antes	codegen
+FUN_0017d1b0	20261206-202123-001-fase8-repescagem	busca em lista ligada: o jogo tem beq/nop/lw/nop/bnez/nop (13 palavras), cc1 põe um nop a mais no laço (14); 4 formas (while/do-while/for)	codegen
+FUN_0017e9c8	20261206-202123-001-fase8-repescagem	min/max de 3 inteiros na pilha com movz: 7 palavras de registro/agendamento (cc1 usa slt com constante em registro, o jogo slti); 4 formas incluindo inline	codegen
+FUN_0017ea88	20261206-202123-001-fase8-repescagem	usa max.s do R5900 (clamp de float): cc1 gera c.lt.s/bc1t, 18 palavras contra 15; sem forma de C conhecida que gere max.s	codegen
+FUN_00180de0	20261206-202123-001-fase8-repescagem	teste de bit D[i>>5] & (1<<(i&31)): 6 palavras de registro/agendamento (cc1 usa sra no endereço em $a1, jogo em $v0); 3 formas; permuter parou antes de zerar	near
+FUN_00182260	20261206-202123-001-fase8-repescagem	chamada virtual com objeto em $v1 (jogo) contra $a2 (cc1): 7 palavras de registro; 2 formas (dup-branch não serve com dois testes)	registrador
+FUN_00189228	20261206-202123-001-fase8-repescagem	lhu + andi 0xFF + andi 3: cc1 funde as duas máscaras (3 palavras contra 4) em 4 formas de C	codegen
+FUN_00189f50	20261206-202123-001-fase8-repescagem	laço i<2 com lui/%lo dentro do laço e nop de alinhamento: cc1 inverte o contador (10 palavras de diferença) em 4 formas	codegen
+FUN_0018a808	20261206-202123-001-fase8-repescagem	laço i<2 com mult e 0x38 no corpo e nop de alinhamento: 13-15 palavras de diferença em goto/do-while/volatile	codegen
+FUN_0018ac50	20261206-202123-001-fase8-repescagem	laço i<16 com mult e 0x1038 no corpo e nop de alinhamento: 13+ palavras de diferença em do-while/goto/volatile	codegen
+FUN_00193538	20261206-202123-001-fase8-repescagem	contagem de lista ligada até 0x11: 4 palavras de registro/agendamento ($v0 no cc1, $v1 no jogo; nop no delay do beqz); 9 formas de C; permuter 4 min parou em 115	near
+FUN_00197058	20261206-202123-001-fase8-repescagem	usa min.s/max.s do R5900 (clamp de float): o cc1 gera c.lt.s/bc1t; sem forma de C conhecida que gere min.s/max.s	codegen
+FUN_00197080	20261206-202123-001-fase8-repescagem	usa min.s/max.s do R5900 (clamp de float): o cc1 gera c.lt.s/bc1t; sem forma de C conhecida que gere min.s/max.s	codegen
+FUN_001970a8	20261206-202123-001-fase8-repescagem	usa min.s/max.s do R5900 (clamp de float): o cc1 gera c.lt.s/bc1t; sem forma de C conhecida que gere min.s/max.s	codegen
+FUN_001970d0	20261206-202123-001-fase8-repescagem	usa min.s/max.s do R5900 (clamp de float): o cc1 gera c.lt.s/bc1t; sem forma de C conhecida que gere min.s/max.s	codegen
+FUN_001977c8	20261206-202123-001-fase8-repescagem	usa max.s do R5900 (clamp de float): o cc1 gera c.lt.s/bc1t; sem forma de C conhecida que gere max.s	codegen
+FUN_0019a390	20261206-202123-001-fase8-repescagem	laço i<6 com mult e lui/%lo dentro do corpo (índice em $a0, addiu 0x34 no delay do bnez): cc1 tira o endereço do laço ou inverte o contador; 14-16 palavras em goto/do-while/for/while	codegen
+FUN_0019d108	20261206-202123-001-fase8-repescagem	chamada virtual com objeto devolvido em $v0: fn em $a2 no cc1 e em $v1 no jogo (2 palavras de registro); 6 formas (dup-branch piora para 16-22 palavras); permuter 4 min sem melhora	registrador
+FUN_001a4840	20261206-015208-002-fase8-0018df00	índice (h & 0xFF) * 0x50: o jogo faz andi antes do addiu 0x50 e usa $v1/$a0, cc1 usa $a0/$v1 (6 palavras de agendamento/registro); 5 formas; permuter 4 min parou em 80	near
+FUN_001a9280	20261206-015208-002-fase8-0018df00	chamada virtual com 5 argumentos: cc1 usa $v1 para a vtable e $t1 para o delta, o jogo $v0 e $v1 (4 palavras de registro); dup-branch piora (15 palavras); permuter 4 min parou em 25	registrador
+FUN_001a9f50	20261206-015208-002-fase8-0018df00	chamada virtual com objeto devolvido em $v0: fn em $a2 no cc1 e em $v1 no jogo (2 palavras de registro); dup-branch piora (24 palavras); permuter 4 min sem melhora	registrador
+FUN_001aa6a8	20261206-015208-003-fase8-001aa260	tabela de linhas de 0x78 e sub-linhas de 11 bytes: o jogo mantém o 0x14 no lbu e soma $v0 = base + índice; o cc1 dobra o 0x14 no %lo (2 palavras); 6 formas de C	codegen
+FUN_001aa720	20261206-015208-003-fase8-001aa260	irmã de FUN_001aa6a8 (linha lida de *p): as mesmas 2 palavras (0x14 dobrado no %lo, soma em registro diferente)	codegen
+FUN_001aa800	20261206-015208-003-fase8-001aa260	getter em tabela de 0x78 bytes: cc1 põe a constante do mult em $v0 e o endereço em $v1 (jogo o inverso) e soma em $a0; 5 formas (inclui (D + i)->f); permuter 8 min parou em 20	registrador
+FUN_001abcf0	20261206-015208-003-fase8-001aa260	divisão float de dois campos: o jogo copia o ponteiro (daddu $v0,$v1,$zero) antes de carregar os dois floats; o cc1 não gera a cópia (10 palavras contra 11); 3 formas	codegen
+func_001B3CE8	20261206-015208-003-fase8-001aa260	laço de 2 bytes com índice recalculado (sll/addu) e ponteiro de saída: cc1 reduz a força e conta decrescente (14 palavras contra 16); do-while/for/while/goto; permuter 5 min parou em 345	codegen
+FUN_001be448	20261206-015208-003-fase8-001aa260	laço de 0x52 passos com sh e sb: mesmas instruções, 7 palavras de registro (jogo i/p/-1 em $a2/$a1/$v1, cc1 em $v1/$a0/$a2); 4 formas; permuter 4 min parou em 55	registrador
+FUN_001c4eb8	20261206-015208-003-fase8-001aa260	subtrai 2 de um byte e zera se negativo: cc1 reusa $a0 para o índice e põe a constante do mult em $v0 (6 palavras de registro, jogo $a0 para a constante); 5 formas; permuter 5 min parou em 140	registrador
+func_001CC760	20261206-015208-003-fase8-001aa260	usa min.s do R5900 (min de float): o cc1 gera c.lt.s/bc1t; sem forma de C conhecida que gere min.s	codegen
+FUN_001ccca8	20261206-015208-003-fase8-001aa260	getter booleano em tabela de 0xB8 bytes: soma em $a0 no cc1 e em $v0 no jogo (2 palavras de registro); 5 formas, inclusive (D + i)->f	registrador
+FUN_001cce08	20261206-015208-003-fase8-001aa260	laço i<2 com lui/addiu do endereço dentro do laço e nop de alinhamento: cc1 tira o lui do laço (goto) ou inverte o contador (for/do-while/while): 11-12 palavras de diferença em 5 formas	codegen
+FUN_001cce40	20261206-015208-003-fase8-001aa260	troca de dois bytes consecutivos: o jogo deixa o delay slot do jr vazio (nop) e usa lui/%lo nos dois stores; o cc1 põe o último sb em %gp_rel no delay slot (7 palavras contra 9); 4 formas	codegen
+FUN_001cd088	20261206-015208-003-fase8-001aa260	chamada com campo de entrada de 8 bytes em tabela de 0xB8: constante do mult em $v1 no cc1 e $v0 no jogo (2 palavras); 3 formas, inclusive (D + i)->campo	registrador
+FUN_001cd0c0	20261206-015208-003-fase8-001aa260	soma de 5 slots (campo > 0): o cc1 copia $a0 para $a3 (13 palavras contra 12); goto/do-while; o permuter só zerou com variável não inicializada	codegen
+FUN_001cd120	20261206-015208-003-fase8-001aa260	getter em tabela de 0xB8 com índice de 8 bytes: ordem dos operandos do addu e registro da constante (6 palavras); 3 formas, inclusive (D + i)->s[j].b	near
+FUN_001cd490	20261206-015208-003-fase8-001aa260	getter em tabela de 0xB8 bytes: mesmas instruções, soma em $a0 no cc1 e em $v0 no jogo (2 palavras); 12 formas de C; permuter 3+8 min parou em 20	registrador
+FUN_001e45f8	20261206-015208-003-fase8-001aa260	campos de bits do mesmo word em 0x24 (lhu para o nibble baixo, lw para o resto, depois and/ori): bitfields de 4/3 bits dão 11-15 palavras de diferença; 4 formas, sem layout de struct conhecido	codegen
+FUN_001e96e8	20261206-154452-001-fase8-001e5df8	min.s (min(1.0f, x)): o cc1 gera c.lt.s/bc1f e 14 palavras contra 10; sem forma C conhecida para min.s	codegen
+FUN_001f5e48	20261206-154452-001-fase8-001e5df8	construtor com lui/addiu da vtable antes do addiu 0x7F e lui/lw de D_003F736C entre as stores: 10 palavras de agendamento diferentes em 4 ordens de statements; sem permuter	near
+FUN_00235828	20261206-154452-001-fase8-001e5df8	thunk virtual com store antes: 4 palavras de registro ($v0/$v1 trocados); vcall-dup-branch piora (11); permuter da irmã FUN_0023d118 6 min parou em 2 palavras	registrador
+FUN_00236648	20261206-154452-001-fase8-001e5df8	idem FUN_00235828 (4 palavras de alocação de registro na chamada virtual)	registrador
+FUN_002374a8	20261206-154452-001-fase8-001e5df8	idem FUN_00235828 (4 palavras de alocação de registro na chamada virtual)	registrador
+FUN_00239860	20261206-154452-001-fase8-001e5df8	idem FUN_00235828 (4 palavras de alocação de registro na chamada virtual)	registrador
+FUN_00258c18	20261206-154452-001-fase8-001e5df8	constante 0x10 em $a1 antes do and e or no delay slot do jal: 8 palavras de agendamento; 4 formas e permuter 6 min sem zero	near
+FUN_00266ab0	20261206-154452-001-fase8-001e5df8	chamada virtual com 4 argumentos: 6 palavras de alocação de registro ($v1/$a1/$a2); 4 formas, vcall-dup-branch piora	registrador
+FUN_00266af0	20261206-154452-001-fase8-001e5df8	idem FUN_00266ab0	near
+func_00268300	20261206-154452-001-fase8-001e5df8	o jogo usa bne com addiu no delay slot; o cc1 gera movn (6-7 palavras diferentes) ou desvio extra (8 palavras); 3 formas	codegen
+FUN_0026a7c0	20261206-154452-001-fase8-001e5df8	duas chamadas virtuais encadeadas com float 0.0 em $f12: 7 palavras de diferença em 1 forma	near
+func_00273DD0	20261206-154452-001-fase8-001e5df8	ponteiro o->f4 em $v1 no cc1 contra $v0 no jogo (6 palavras, mesma causa de func_00273EB8)	registrador
+FUN_002a0df0	20261206-154452-002-fase8-00278430	2 palavras: o jogo usa beqz com daddu $v0,$zero no delay slot, o cc1 gera beql com o lw seguinte no slot; 8 formas de fonte e permuter 6 min (melhor 200) sem casar	near
+FUN_002a0ee8	20261206-154452-002-fase8-00278430	mesma forma de FUN_002a0df0 (tabela D_006CA758 + FUN_0025a298): 2 palavras de agendamento no desvio nulo	near
+FUN_002a0f28	20261206-154452-002-fase8-00278430	mesma forma de FUN_002a0df0 (tabela D_006CA758 + FUN_0025a298): 2 palavras de agendamento no desvio nulo	near
+FUN_002a1390	20261206-154452-002-fase8-00278430	mesma forma de FUN_002a0df0 (tabela D_006CA758 + FUN_0025a298): 2 palavras de agendamento no desvio nulo	near
+func_00384098	20261206-203633-001-fase8-00384070	mesma forma de func_00384070: sw $v0 não inicializado + nop antes de jr/nop	fragmento
+func_003840B8	20261206-203633-001-fase8-00384070	mesma forma de func_00384070: sw $v0 não inicializado + nop antes de jr/nop	fragmento
+func_003840E0	20261206-203633-001-fase8-00384070	mesma forma de func_00384070: sw $v0 não inicializado + nop antes de jr/nop	fragmento
+func_00384190	20261206-203633-001-fase8-00384070	mesma forma de func_00384070: sw $v0 não inicializado + nop antes de jr/nop	fragmento
+func_00384270	20261206-203633-001-fase8-00384070	mesma forma de func_00384070: sw $v0 não inicializado + nop antes de jr/nop	fragmento
+FUN_00386528	20261206-203633-001-fase8-00384070	laço de 22 stores de -1: cc1 faz redução de força (ponteiro) em 6 formas testadas (for/do/goto/índice); orig mantém sll por iteração	codegen
+FUN_0031afb8	20261206-203629-002-fase8-0031afb8	instruções COP2/VU0 macro (ctc2/lqc2/vcallms) sem equivalente em C; asm() só pode ter .extern/.set	asm_permanente
+FUN_0031afd8	20261206-203629-002-fase8-0031afb8	instruções COP2/VU0 macro (ctc2/lqc2/vcallms) sem equivalente em C; asm() só pode ter .extern/.set	asm_permanente
+FUN_0031c7c0	20261206-203629-002-fase8-0031afb8	mfc0 $v0,$9 (instrução de sistema sem equivalente em C; asm() só pode ter .extern/.set)	asm_permanente
+func_002A6BB8	20261206-154452-003-fase8-002a1760	near: leitura de 2 bytes com ponteiro pos-incrementado e 2 stores (1 em gp_rel); 4 palavras de agendamento (sb gp_rel cai no delay slot do jr em vez de lui/sb antes do subu)	near
+FUN_002b7d18	20261206-154452-003-fase8-002a1760	near: retorno de byte com ramo (b&1 ? ld : b&0xF9); jogo funde em $v0, cc1 usa $v1+move (5 palavras)	codegen
+FUN_002bcdc0	20261206-154452-003-fase8-002a1760	selecao de ponteiro com desvio (jogo) contra movz/movn (cc1): causa em aberto (ver CODEGEN_MAP); 4 variantes testadas	codegen
+FUN_002bcde8	20261206-154452-003-fase8-002a1760	booleano aninhado com sltiu/andi; jogo usa $a1/$v1 e cc1 $v0/$v1 (7 palavras de registro/ordem)	near
+FUN_002bce78	20261206-154452-003-fase8-002a1760	chamada virtual com 4 argumentos (a1 reescrito, a3=c&0xFFFF): jogo usa $v1 para o objeto e cc1 $t0; vcall-dup-branch deixa o teste (20 palavras)	registrador
+FUN_002bcff0	20261206-154452-003-fase8-002a1760	chamada virtual com 4 argumentos; objeto em $t0 igual, mas ordem de daddu de b/0 difere e $v0/$v1 trocados (6 palavras)	near
+FUN_002bd030	20261206-154452-003-fase8-002a1760	idem FUN_002bcff0 com ori $a3,2 (7 palavras de registro/ordem)	near
+func_002BD660	20261206-154452-003-fase8-002a1760	selecao de ponteiro com desvio e booleano temporario; cc1 gera movz em vez de desvio (5 palavras); mesma causa de FUN_002bcdc0	codegen
+func_0039EB48	20261207-022157-002-fase8-0039b1c0	trecho sem início de função (usa $v0 sem definir ou começa liberando pilha); C puro não gera a sequência (addiu $v0,$v0,0xC0 morto entre dois stores)	fragmento
+func_0039ECD8	20261207-022157-002-fase8-0039b1c0	trecho sem início de função (usa $v0 sem definir ou começa liberando pilha); C puro não gera a sequência (addiu $v0,$v0,0xC0 morto antes do jr)	fragmento
+FUN_0039ee68	20261207-022157-002-fase8-0039b1c0	instruções COP2/VU0 (lqc2/sqc2/vnop/vcallms) sem forma em C puro; asm() de instrução é proibido	asm_permanente
+FUN_0039ee80	20261207-022157-002-fase8-0039b1c0	instruções COP2/VU0 (lqc2/sqc2/vnop/vcallms) sem forma em C puro; asm() de instrução é proibido	asm_permanente
+FUN_0039ee98	20261207-022157-002-fase8-0039b1c0	instruções COP2/VU0 (lqc2/sqc2/vnop/vcallms) sem forma em C puro; asm() de instrução é proibido	asm_permanente
+FUN_0039eeb0	20261207-022157-002-fase8-0039b1c0	instruções COP2/VU0 (lqc2/sqc2/vnop/vcallms) sem forma em C puro; asm() de instrução é proibido	asm_permanente
+FUN_0039eed0	20261207-022157-002-fase8-0039b1c0	instruções COP2/VU0 (lqc2/sqc2/vnop/vcallms) sem forma em C puro; asm() de instrução é proibido	asm_permanente
+func_0039FC40	20261207-022157-002-fase8-0039b1c0	trecho sem início de função (usa $v0 sem definir ou começa liberando pilha); C puro não gera a sequência (grava $v0 não definido)	fragmento
+func_0039FFB8	20261207-022157-002-fase8-0039b1c0	trecho sem início de função (usa $v0 sem definir ou começa liberando pilha); C puro não gera a sequência (grava $v0 não definido por sd)	fragmento
+FUN_0038d0b8	20261206-203633-002-fase8-0038c988	laço de 1 passada com contador $a1 decrescente e nop de alinhamento antes da cabeça: a forma com goto dá tudo menos o nop (1 palavra); for/while/do-while mudam a alocação (13-14 palavras); salvo em docs/matching/near	codegen
+FUN_00100560	20261207-031139-001-fase8-00100000	flag set/clear: jogo não recarrega $a0 no 1º ramo e usa constante em registro (addiu+or); melhor forma 14 palavras	near
+FUN_00102170	20261207-031139-001-fase8-00100000	4 palavras (lb de D_003F7F39 via lui + nop no delay slot do bnez; cc1 puxa o jal); salvo em near/	near
+FUN_00102420	20261207-031139-001-fase8-00100000	6 palavras (flag set/clear: constante e recarga de $a0 no 1º ramo); salvo em near/	near
+func_00102C28	20261208-013054-001-fase8-repescagem	compara x<D_003F85F8 e descarta o resultado (slt + beqz sobre dois daddu); o cc1 elimina o if vazio, 18 palavras contra 24 em 3 formas	codegen
+FUN_00107290	20261208-013054-001-fase8-repescagem	laço com ponteiro induzido: mesmas 25 palavras, 12 de agendamento (addiu $v1,$a0,0xC fica após o sll no jogo); salva em near	near
+FUN_00108510	20261208-013054-001-fase8-repescagem	mesma forma de FUN_00107290 mais prólogo: o cc1 salva $ra antes do lw e acrescenta nop de alinhamento, 32 palavras contra 30 em 1 forma	codegen
+FUN_001087f8	20261208-013054-001-fase8-repescagem	blocos de erro compartilhado: o jogo põe o bloco D=4/return 4 logo após o bnez (jump threading), o cc1 duplica e gera 24-28 palavras contra 25 em 3 formas (goto, if aninhado, retorno antecipado)	codegen
+FUN_00109dc0	20261208-013054-001-fase8-repescagem	usa min.s do R5900 e mul.s encadeado; o cc1 não gera min.s a partir de C	codegen
+FUN_00116e50	20261208-013054-001-fase8-repescagem	quase-acerto já em near do lote anterior (nop de alinhamento antes do 2o laço); sem nova forma neste lote	near
+FUN_0011a368	20261208-013054-001-fase8-repescagem	laço com invariantes recarregados: com .extern de D_003F71DC o cc1 ordena as cargas ($gp antes de D_003FAA04) e aloca registradores diferentes, 18 palavras diferentes em 3 formas	codegen
+FUN_0011af50	20261208-013054-001-fase8-repescagem	mesmo laço de FUN_0011a368 com xor de D_003F71DC antes; não casa pela mesma razão de alocação	codegen
+FUN_0015dca0	20261207-035030-002-fase8-00144098	ordem do sw 0x54 no delay slot do jal; 2 palavras diferentes, tentativa em docs/matching/near	near
+FUN_001481d8	20261207-035030-002-fase8-00144098	exige a instrucao sync (asm de instrucao nao permitido)	asm_permanente
+FUN_00162de0	20261208-013054-001-fase8-repescagem	retorno antecipado do byte: 18 palavras iguais, 8 de registro (v em $a0 no cc1, $v1 no jogo); salva em near	near
+FUN_00165b00	20261208-013054-001-fase8-repescagem	usa min.s/max.s e cópia de 12 bytes com ldl/ldr/sdl/sdr; sem equivalente em C neste cc1 (35 palavras contra 29)	codegen
+FUN_00135728	20261207-035030-001-fase8-001311a0	`ori a1,v0,0x200` em vez de `addiu a1,0x200` + `or` no delay slot (23 x 24 palavras); salvo em near	near
+FUN_001484b0	20261207-035030-002-fase8-00144098	laco alinhado em 8 com tamanho 0x7c: .p2align 3 arredonda a secao C para 0x80 e o SHA falha (casa no diff_function.py; precisa ajuste em relocatable_c.py)	ferramenta
+FUN_00166820	20261207-035030-002-fase8-00144098	laco alinhado em 8 com tamanho 0x7c: .p2align 3 arredonda a secao C para 0x80 e o SHA falha (casa no diff_function.py; precisa ajuste em relocatable_c.py)	ferramenta
+FUN_0017cc90	20261207-052637-002-fase8-00179788	10 palavras: vtable em $v1 (jogo $v0) e ordem do laco; vcall-dup-branch duplica codigo; salvo em near	codegen
+FUN_0017cd00	20261207-052637-002-fase8-00179788	4 palavras: teste de intervalo gera desvio likely diferente do jogo; salvo em near	near
+FUN_00189298	20261207-052637-002-fase8-00179788	2 palavras de registro (y & mascara em $v1, jogo usa $v0); salvo em near	registrador
+FUN_00179788	20261207-052637-002-fase8-00179788	laco duplo: jogo recalcula mult/lui no corpo e mantem o limite em $t2; for/do reduz o indice e goto recarrega D_003FAE10 (23+ palavras)	codegen
+FUN_0017a258	20261207-052637-002-fase8-00179788	laco duplo: cc1 tira o lui das tabelas para fora do laco mesmo com goto (24 palavras)	codegen
+FUN_00182200	20261207-052637-002-fase8-00179788	laco duplo: cc1 tira o lui das tabelas para fora do laco mesmo com goto (23 palavras)	codegen
+FUN_00183dd8	20261207-052637-002-fase8-00179788	laco simples: cc1 tira o lui das duas tabelas para fora do laco (14 palavras)	codegen
+FUN_00183e20	20261207-052637-002-fase8-00179788	hash de string: jogo mantem lui/addiu de D_003F5A81 dentro do laco e cc1 o retira (16 palavras)	codegen
+FUN_0017be88	20261207-052637-002-fase8-00179788	busca em lista: jogo usa desvios likely onde cc1 gera movn e outro layout (18+ palavras)	codegen
+FUN_0017d9b0	20261207-052637-002-fase8-00179788	laco sobre mascara u64: jogo tem indice e ponteiro separados; cc1 funde os dois (22 x 27 palavras)	codegen
+FUN_0017da20	20261207-052637-002-fase8-00179788	jogo recalcula o endereco p[i] antes da 2a carga ld; cc1 reaproveita o registro (14 palavras)	codegen
+FUN_00180d78	20261207-052637-002-fase8-00179788	set/clear de bit: alocacao e delay slot do srl diferentes nos dois ramos (15 palavras)	near
+FUN_0017c618	20261207-052637-002-fase8-00179788	laco alinhado em 8 com tamanho 0x64: .p2align 3 arredonda a secao C para 0x68 (casa no diff_function.py; precisa ajuste em relocatable_c.py)	ferramenta
+FUN_0016cd10	20261208-013054-001-fase8-repescagem	elemento de 0x98 bytes: 14 palavras no cc1 contra 17 no jogo ($a1 reaproveitado pelo mult e dois returns 0 separados); near do lote anterior mantido	near
+FUN_001750a8	20261208-013054-001-fase8-repescagem	laço com lui dentro do corpo: limite do laço em $a2 vem de cópia de $v0 no jogo, o cc1 usa $a3 e guarda arg em outro registro (27 palavras contra 26)	registrador
+FUN_00177090	20261207-052637-001-fase8-00167038	3 palavras de agendamento (store do resultado antes da recarga do global); com do-while vazio casa no diff, mas o .p2align arredonda a seção de 0x4c para 0x50; salvo em near	ferramenta
+FUN_0019cd88	20261207-075746-002-fase8-0019a418	8 palavras: índice i*4 em $a0 no cc1 e em $v1 no jogo; laço com goto + do-while vazio; 12 formas	registrador
+FUN_0019d8e0	20261207-075746-002-fase8-0019a418	2 palavras de ordem (lui $v0 / ld $ra no retorno); com um só extern o cc1 guarda o endereço do objeto em $s0	near
+FUN_0019dc38	20261207-075746-002-fase8-0019a418	laço de hash com tolower: o cc1 tira o lui/addiu da tabela do laço e muda os registros (26-29 palavras); for/goto/do-while	codegen
+FUN_0019f268	20261207-075746-002-fase8-0019a418	laço duplo sobre tabela de 0x2A0: o cc1 tira o lui da tabela e a carga de o->0x300 dos laços (23 palavras contra 24); goto/do-while	codegen
+FUN_001a0e20	20261207-075746-002-fase8-0019a418	12 palavras só de registro/ordem do prólogo ($s1/$s2/$s3 permutados); 6 formas	registrador
+FUN_001a15f8	20261207-075746-002-fase8-0019a418	acesso a entradas de 0x34 em blocos de 0x1E8: o cc1 soma base e índices em outra ordem (24+ palavras); 12 formas	codegen
+FUN_001a1c38	20261207-075746-002-fase8-0019a418	laço com dois mult e lui/%lo dentro do corpo: o cc1 tira o endereço do laço (30+ palavras); for/goto/do-while	codegen
+FUN_001a2e68	20261207-075746-002-fase8-0019a418	laço de tabela de 0x14: o cc1 copia o argumento de $a0 e usa $a0 como temporário (14 palavras); mais de 25 formas	codegen
+FUN_001a2eb8	20261207-075746-002-fase8-0019a418	laço somando campo de tabela de 0x14: contador, soma e limite em outros registros (11-13 palavras); mais de 25 formas	registrador
+FUN_001a2f90	20261207-075746-002-fase8-0019a418	2 palavras de ordem (lw do global antes do 3º mul.s); mais de 70 formas	near
+FUN_001a4b10	20261207-075746-002-fase8-0019a418	dois laços de cópia de linha com teste no meio: o cc1 gira o laço e duplica o teste (24-36 palavras); mais de 30 formas	codegen
+FUN_001a5ff8	20261207-075746-002-fase8-0019a418	3 palavras: nop da espera ativa depois do jal no C e antes da cabeça do laço no jogo (regra loop6 + alinhamento); do-while/for dão 28 palavras	near
+FUN_001aa650	20261207-075746-002-fase8-0019a418	o cc1 copia $a0 (repassado à chamada) para $t0 e usa $a0 para o lh da tabela (24 palavras contra 22); mais de 40 formas	codegen
+FUN_001abe00	20261207-075746-002-fase8-0019a418	laço i<9 com dois mult e lui/%lo no corpo: o cc1 tira o endereço do laço ou reduz a força (16-18 palavras); 12 formas	codegen
+FUN_00189fa8	20261207-075746-001-fase8-00189f50	2 palavras de agendamento (addiu +0x28 da base antes do cvt.w.s)	near
+FUN_00192390	20261207-075746-001-fase8-00189f50	10 palavras só de registrador (ponteiro global em $a3 no jogo, $t0 no cc1)	registrador
+FUN_001923e0	20261207-075746-001-fase8-00189f50	10 palavras de alocação e agendamento no retorno de struct de dois float	near
+FUN_00193780	20261207-075746-001-fase8-00189f50	5 palavras de ordem no prólogo do laço de liberação de lista	near
+FUN_0018a0a8	20261207-075746-001-fase8-00189f50	cc1 tira lui da tabela para fora do laço em for, do e goto; jogo recalcula a cada passada	codegen
+FUN_0018c1b0	20261207-075746-001-fase8-00189f50	laço sobre tabela de 0x1038 bytes: cc1 move o endereço para fora do laço (27 palavras contra 25)	codegen
+FUN_0018edf8	20261207-075746-001-fase8-00189f50	validação de handle (par de FUN_0018e238): mesma cópia do argumento e layout diferente	codegen
+FUN_0018e3e8	20261207-075746-001-fase8-00189f50	dois laços de limpeza: cc1 tira os lui das tabelas para fora dos laços	codegen
+FUN_00191e40	20261207-075746-001-fase8-00189f50	forma da busca por -1 não reproduzida (jogo recarrega a constante dentro do laço)	codegen
+FUN_001934c8	20261207-075746-001-fase8-00189f50	inserção ordenada em lista: layout de blocos e registradores diferentes (23 palavras)	codegen
+FUN_00199e90	20261207-075746-001-fase8-00189f50	laço de construção de array de 0x18 bytes: indução em +0xC não reproduzida (16 palavras)	codegen
+FUN_00193d90	20261207-075746-001-fase8-00189f50	casa no diff_function.py (laço goto + do vazio), mas o .p2align 3 arredonda a seção do objeto C para múltiplo de 8 e o build ganharia 4 bytes	ferramenta
+FUN_001951a8	20261207-075746-001-fase8-00189f50	casa no diff_function.py (laço goto + do vazio), mas o .p2align 3 arredonda a seção do objeto C para múltiplo de 8 e o build ganharia 4 bytes	ferramenta
+FUN_001abf78	20261207-144320-001-fase8-001abf78	21 instruções iguais em número; mult/lbu em ordem e registradores diferentes (jogo lê o byte +2 em $a3 e +3 em $v1); tentados ponteiro acumulado, temporárias int/uchar, matriz [][10][11], expressão única e do-while(0)	registrador
+FUN_001abfd0	20261207-144320-001-fase8-001abf78	espelho de FUN_001abf78 (bytes +0/+1 do mesmo global): mesma ordem de mult/cargas e mesma troca de registradores; 13 palavras	registrador
+FUN_001acf48	20261207-144320-001-fase8-001abf78	o cc1 iça o lui de D_003D4C08 para $s1 (frame 0x30); o jogo refaz o lui a cada volta (frame 0x20); for, goto e goto-loop-align não impedem o içamento	codegen
+FUN_001ad688	20261207-144320-001-fase8-001abf78	laço duplo que recalcula base e índice a cada passada; for reduz força (ponteiro decrescente), goto com ou sem do-while(0) vazio ainda difere em 15 a 27 palavras	codegen
+FUN_001ae4a8	20261207-144320-001-fase8-001abf78	o jogo refaz lui/addiu de D_003A6460 dentro do laço; o cc1 mantém base ou %hi em registrador salvo (frame maior) com for, goto e goto-loop-align	codegen
+FUN_001aea70	20261207-144320-001-fase8-001abf78	5 palavras de registro na chamada virtual (this em $v1 no jogo, $a0/$a3 no cc1); tentados struct de vtable, reuse-temp, inline e volatile; ver near/	registrador
+func_001B3C98	20261207-144320-001-fase8-001abf78	laço de 2 voltas com índice escalado e ponteiro deslocado em -0x8000/+0x7FFF; o cc1 faz redução de força em todas as formas (for, do, goto)	codegen
+FUN_001b4ee8	20261207-144320-001-fase8-001abf78	laço goto-loop-align com 31 instruções iguais; i e o trocam $s0/$s1 e a constante 0x1C vai para $v1 em vez de $v0; for/do/while içam outra forma; fora de near/: fim em 0x001b4f64 seguido de duas lacunas deslocaria a imagem (como FUN_001ca3b0)	registrador
+FUN_001b4f70	20261207-144320-001-fase8-001abf78	29 instruções iguais; o cc1 copia o objeto para $v1 e o jogo para $a3, deslocando $v1/$a0/$a1; tentados inline, return antecipado, ponteiro local e long	registrador
+FUN_001b8e80	20261207-144320-001-fase8-001abf78	4 palavras: move $v0 do retorno deve vir antes da carga de D_003FB16C (em $v1); usados volatile e do-while(0); ver near/	near
+FUN_001bf668	20261207-144320-001-fase8-001abf78	o jogo faz três mult (0xB8 e 0x5AC duas vezes) sem CSE; o cc1 reaproveita o produto em toda forma tentada (índice, array de tamanho 2, do-while(0))	codegen
+FUN_001c0230	20261207-144320-001-fase8-001abf78	6 palavras de registro (i em $a1 e 0xFF em $a0 no jogo; $a2/$a1 no cc1); tentados int/uchar local, inline, switch e retorno int; ver near/	registrador
+FUN_001c0338	20261207-144320-001-fase8-001abf78	o cc1 troca (b & (1<<n)) != 0 por sra/andi; com if r=0 gera movz, mas inverte o desvio e usa outros registradores (14 palavras)	codegen
+FUN_001c4ef8	20261207-144320-001-fase8-001abf78	28 instruções iguais; constante 0xB8 e índice trocam $a0/$v1 e o byte do contador sai em $v1 em vez de $v0 (11 palavras); tentados ponteiro somado e índice local	registrador
+FUN_001c5430	20261207-144320-001-fase8-001abf78	o jogo recalcula i<<5 a cada volta; o cc1 cria ponteiro indutor em for/while/do e na forma goto (8 a 14 palavras)	codegen
+FUN_001c8d40	20261207-144320-001-fase8-001abf78	goto-loop-align reproduz o formato; restam 10-11 palavras com i e limite em $a2/$a3 em vez de $v1/$a2 e o campo lido em $v1	registrador
+FUN_001cc6b8	20261207-144320-001-fase8-001abf78	o jogo grava zero por swc1 de mtc1 repetido dentro do laço e mantém três cópias do endereço; o cc1 usa sw $zero e um só endereço	codegen
+FUN_001ccd58	20261207-144320-001-fase8-001abf78	o jogo soma 0x70 em addiu separado depois de %lo(D_006C2D60); o cc1 sempre dobra para %lo(sym+0x70) (5 formas de endereço)	codegen
+FUN_001d25b0	20261207-144320-002-fase8-001cd518	laco com limite count-1 recarregado: o jogo mantem a constante -1/12 dentro do laco e so a 1.0f fora; o cc1 move as duas para fora (for, while, do-while), 29 palavras	codegen
+FUN_001d50c0	20261207-144320-002-fase8-001cd518	chamada com (p+0xA8, info, 0x806, o, 0.1f): o jogo usa o parametro direto em $a3 e a soma em $v1; o cc1 copia para $t1/$t0 e emite 21 palavras em vez de 20; 18 formas de prototipo e ordem	registrador
+FUN_001e36a0	20261207-144320-002-fase8-001cd518	destruicao de array de 2 itens de 0x1FC: o jogo guarda so o %hi em $s1 e refaz addiu %lo a cada passada; o cc1 guarda o endereco inteiro (while, goto, array com e sem tamanho), 25 x 26 palavras	codegen
+FUN_001e7078	20261207-144320-002-fase8-001cd518	mesmas 22 instrucoes e ordem, so a alocacao difere (constante 0xB8 em $a1 e base em $v1 no jogo, $a3/$a1 no cc1), 14 palavras; indice e aritmetica de ponteiro testados	registrador
+FUN_001e7230	20261207-144320-002-fase8-001cd518	5 palavras no prologo: o jogo salva $s2 antes de $s1 e intercala sd $ra com a copia de $a2; ordem das stores, da soma e dos parametros testadas; salvo em near	near
+FUN_001e7a20	20261207-144320-002-fase8-001cd518	contagem de bits: o jogo recalcula n & 0xF dentro do laco e estende o short a cada passada; o cc1 tira os dois do laco (for, while, do-while, bitfield), 20 x 23 palavras	codegen
+FUN_001ca3b0	20261207-144320-001-fase8-001abf78	casa no diff_function.py (C no commit 4ce0ffd), mas o objeto sai com 0x80 bytes para fim em 0x001ca42c, seguido das lacunas 001ca42c e 001ca430: o link desloca a imagem em 8 bytes	ferramenta
+FUN_003749b0	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_00374a44	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_00374af0	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_00374bec	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_00374ca4	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_00374dd4	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_00374f74	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_003750c0	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_003751d8	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_00375320	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_003754d8	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_003756a0	newlib-1.8.2	mem*/str* com MMI da Sony: não vem do fonte do newlib	asm_permanente
+FUN_00375960	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00375a30	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00375ab8	newlib-1.8.2	__srefill: bytes diferem no endereço do mapa	codegen
+FUN_00375c20	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00375f58	newlib-1.8.2	__svfscanf: bytes diferem no endereço do mapa	codegen
+FUN_00376b60	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00376bd0	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00376be0	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00376ce8	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00376d38	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00376d80	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_003770c0	newlib-1.8.2	__malloc_lock: bytes diferem no endereço do mapa	codegen
+FUN_00377120	newlib-1.8.2	__malloc_unlock: bytes diferem no endereço do mapa	codegen
+FUN_00377b80	newlib-1.8.2	_strtod_r: dado próprio do objeto: .rodata	ferramenta
+FUN_00378d18	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00378da0	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00378eb8	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00378f30	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00378f68	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00378fd8	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00379050	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_003790f0	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_003796b0	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_003797b8	newlib-1.8.2	vfprintf: bytes diferem no endereço do mapa	codegen
+FUN_00379888	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037a8d0	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037aa80	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037ab88	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037ba90	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037bcf8	newlib-1.8.2	_malloc_r: bytes diferem no endereço do mapa	codegen
+FUN_0037c428	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037cb58	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037cc48	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037ce38	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037d280	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037d898	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037dd88	newlib-1.8.2	std: bytes diferem no endereço do mapa	codegen
+FUN_0037de80	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_0037deb0	newlib-1.8.2	fread: relocação para destino errado: memcpy esperado 0x00374a44, referência 0x0037de80	ferramenta
+FUN_0037dfc8	newlib-1.8.2	nenhuma função compilada do newlib 1.8.2 reproduz os bytes	codegen
+FUN_00106a88	20261208-013054-001-fase8-repescagem	fila de slots com 59 palavras (float 1/(dt*60) e dois ramos); não reescrita neste lote, sem forma C parecida casada	codegen
+FUN_00108660	20261208-013054-001-fase8-repescagem	tabela de 4 entradas com 59 palavras, quase-acerto já em near do lote anterior; sem nova tentativa melhor neste lote	near
+FUN_00108860	20261208-005159-001-fase8-valor	busca em lista com máscara de 1 bit: 1 palavra a menos (nop no delay do primeiro bnez; o rótulo do retorno 4 compartilhado impede o preenchimento), 5 formas tentadas; melhor tentativa em near/	near
+FUN_00137490	20261208-013054-001-fase8-repescagem	três swc1 de 0.0f com $v1/$a0 como cópias do endereço e laço de campos; 51 palavras sem forma C parecida, não reescrita neste lote	codegen
+FUN_00175c30	20261208-005159-001-fase8-valor	busca binária: o jogo usa bgez para o ramo c=1 com b + delay, o cc1 move o bloco c=1 para fora do laço (1 palavra a menos e desvios deslocados); melhor tentativa em near/	codegen
+FUN_0018ac88	20261208-005159-002-fase8-valor	15 palavras de registro/ordem: alocador de slots 0x1038 casa na estrutura (laço, ponteiro idp, aritmética char*), mas o jogo usa s0=base/s1=&id/s2=off e o cc1 s0=off/s2=base; 6 variantes de declaração sem efeito; melhor tentativa em near/	registrador
+FUN_0018de00	20261208-005159-002-fase8-valor	54 de 63 palavras: o jogo copia todos os argumentos para $t3-$t9 e guarda $a0 em $s0 antes do laço e usa 3 expressões de endereço separadas (char* + 0x400/0x404/0x40A); o cc1 só copia 2 e não usa $s0; 3 variantes (id via ponteiro short, lhu vs lw) sem chegar	codegen
+FUN_0019c588	20261208-005159-002-fase8-valor	4 palavras de agendamento no epílogo: jogo faz subu logo após mfc1 e depois lq/lq/ld; cc1 intercala lq $s0/ld $ra antes do subu; 3 formas do return/ternário iguais; melhor em near/	near
+FUN_0019d198	20261208-005159-002-fase8-valor	1 palavra: nop no delay slot do beqz da 1a faixa de ponteiro (jogo põe lui $v0,0x9000); if aninhado e && geram o mesmo nop; resto igual; melhor em near/	near
+FUN_0019f790	20261208-005159-002-fase8-valor	6 palavras: o jogo carrega lui da D_003F8990 em $a3 antes da tabela D_003A9DE8 em $a0 e o cc1 põe a tabela em $t0; movn reproduzido (lim em registrador); 5 formas de ordem de declaração; melhor em near/	near
+FUN_001a36b8	20261208-005159-002-fase8-valor	jogo passa o ponteiro do slot por cadeia $a1/$t0->$a3->$a2->$v0 (helpers inline aninhados que devolvem o ponteiro) e termina em jr sem v0 nos outros ramos; void e P* dão 34 e 37 palavras contra 38; 2 formas tentadas	codegen
+FUN_001d2628	20261208-005159-002-fase8-valor	has(m,mask) inline casa até 59 palavras (3 palavras de and/or invertidas); o jogo usa $a0 como máscara e $v1 como palavra, o cc1 o inverso; 5 variantes (ordem do &, temporária da máscara) sem efeito	registrador

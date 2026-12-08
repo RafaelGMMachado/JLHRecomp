@@ -1,0 +1,8 @@
+deslocamento	tipo	nome	descricao
+0x000	u32	class_ptr	class (vtable-like address; one value identifies enemies)
+0x02C	char *	type_name	pointer to the type name string (Ai_...)
+0x050	u32	flags	flags (alive and dead patterns differ)
+0x180	void *	ai_script	pointer to the AI script
+0x444	f32	health	health
+0x480	f32	time_scale	Time Shift scale (1.0 normal, 0.16 affected)
+0x7A4	u8	holding_object	hero actor: holding a scenery object (1/0); width is a hypothesis

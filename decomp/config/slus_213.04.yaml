@@ -1,0 +1,65 @@
+# SLUS_213.04 EE ELF segment map; offsets are relative to the PT_LOAD file image.
+name: Justice League Heroes (USA)
+sha1: c524214c504ad173b2181285d8c7fe53316de363
+options:
+  basename: SLUS_213.04
+  target_path: ../../local-data/build/splat/SLUS_213.04.rom
+  elf_path: ../../local-data/build/splat/SLUS_213.04.elf
+  base_path: .
+  platform: ps2
+  compiler: EEGCC
+  gp_value: 0x003FECF0
+  ld_gp_expression: cod_SDATA_START + 0x7FF0
+  asm_path: ../asm
+  src_path: src
+  build_path: build
+  ld_script_path: linker/SLUS_213.04.ld
+  ld_dependencies: True
+  ld_wildcard_sections: True
+  ld_bss_contains_common: True
+  create_asm_dependencies: True
+  find_file_boundaries: False
+  o_as_suffix: True
+  hasm_in_src_path: False
+  symbol_addrs_path:
+    - symbol_addrs.txt
+  reloc_addrs_path:
+    - reloc_addrs.txt
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  named_regs_for_c_funcs: False
+  section_order:
+    - .text
+    - .vutext
+    - .data
+    - .rodata
+    - .gcc_except_table
+    - .sdata
+    - .sbss
+    - .bss
+  auto_link_sections:
+    - .data
+    - .rodata
+    - .gcc_except_table
+    - .sdata
+    - .sbss
+    - .bss
+segments:
+  - name: cod
+    type: code
+    start: 0x000000
+    vram: 0x00100000
+    bss_size: 0x31BB9C
+    subalign: null
+    subsegments:
+      - [0x000000, asm, cod/000000] # .text at 0x00100000
+      - [0x29FFE0, hasm, cod/29FFE0] # .vutext at 0x0039FFE0; generated before splat
+      - [0x2A4D00, data, cod/2A4D00] # .data at 0x003A4D00
+      - [0x2C8200, rodata, cod/2C8200] # .rodata at 0x003C8200
+      - [0x2F6C80, gcc_except_table, cod/2F6C80] # .gcc_except_table at 0x003F6C80
+      - [0x2F6D00, sdata, cod/2F6D00] # .sdata at 0x003F6D00
+      - { type: sbss, vram: 0x003FA880, name: cod/003FA880 } # .sbss
+      - { type: bss, vram: 0x003FC300, name: cod/003FC300 } # .bss
+  - [0x2FA828]

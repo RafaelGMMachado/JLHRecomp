@@ -1,0 +1,20 @@
+{
+  "forbidden_path_segments": [
+    "local-data",
+    "game-derived",
+    "reference-media",
+    "captures",
+    "extracted",
+    "disc-image"
+  ],
+  "forbidden_names": [
+    "slus_213.04",
+    "system.cnf"
+  ],
+  "forbidden_suffixes": [
+    ".iso", ".bin", ".p2s", ".chd", ".cso", ".pbp", ".elf", ".irx",
+    ".rom", ".dump", ".raw", ".img", ".lmp", ".gob", ".tex", ".vat",
+    ".bik", ".vag", ".pss", ".tm2", ".adp"
+  ],
+  "require_utf8_text_blobs": true
+}

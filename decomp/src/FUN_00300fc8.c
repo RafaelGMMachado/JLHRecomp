@@ -1,0 +1,1 @@
+extern void FUN_00182110(void); struct S { char pad0[0xE8]; int a; int b; int c; char pad1[0xC]; int d; }; void FUN_00300fc8(struct S *o) { if (o->d) { o->b = -1; o->c = -1; o->a = 1; } else FUN_00182110(); }

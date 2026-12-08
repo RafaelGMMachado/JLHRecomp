@@ -1,0 +1,54 @@
+# Game-derived data and local files
+/local-data/
+/game-derived/
+/reference-media/
+/captures/
+/build/
+/dist/
+
+# Disc images, executable and memory captures
+*.iso
+*.bin
+*.p2s
+*.chd
+*.cso
+*.pbp
+*.elf
+*.irx
+*.rom
+*.dump
+*.raw
+*.img
+
+# Local tool state
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+
+# PS2 game and media containers
+*.irx
+*.lmp
+*.gob
+*.tex
+*.vat
+*.bik
+*.vag
+*.pss
+*.tm2
+*.adp
+
+# Extraction locations and this image's extensionless boot executable
+/extracted/
+/disc-image/
+/SLUS_213.04
+/SYSTEM.CNF
+
+
+# Asm do jogo: gerado por tools/setup.py a partir da copia de cada pessoa (nunca versionar)
+/decomp/asm/**/*.s
+/decomp/asm/**/.*.tmp
+
+# cache do m2c ao usar --context (gerado, nao versionar)
+decomp/include/*.m2c

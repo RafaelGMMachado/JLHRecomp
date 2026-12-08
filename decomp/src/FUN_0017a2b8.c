@@ -1,0 +1,9 @@
+extern int D_003FAECC, D_003FAED4, D_003FAEC8, D_003FAED0;
+
+void FUN_0017a2b8(void)
+{
+    D_003FAECC = 0;
+    D_003FAED4 = -1;
+    D_003FAEC8 = 0;
+    D_003FAED0 = 0;
+}

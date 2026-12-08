@@ -1,0 +1,1 @@
+# One aligned EE-referenced VU address per line; not populated until an EE-only scan is safe.

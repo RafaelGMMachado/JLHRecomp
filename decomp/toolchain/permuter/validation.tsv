@@ -1,0 +1,6 @@
+# Validação do permuter (Fase 7). Colunas separadas por TAB:
+# função	início	fim_exclusivo	fonte_inicial	fonte_encontrada	log_do_permuter
+# fonte_inicial = base.c entregue ao permuter (não casa); fonte_encontrada = saída do permuter (casa).
+FUN_0016b408	0x0016b408	0x0016b424	decomp/toolchain/permuter/FUN_0016b408/initial.c	decomp/toolchain/permuter/FUN_0016b408/found.c	decomp/toolchain/permuter/FUN_0016b408/permuter.log
+FUN_001328d8	0x001328d8	0x00132918	decomp/toolchain/permuter/FUN_001328d8/initial.c	decomp/toolchain/permuter/FUN_001328d8/found.c	decomp/toolchain/permuter/FUN_001328d8/permuter.log
+FUN_00110568	0x00110568	0x00110580	decomp/toolchain/permuter/FUN_00110568/initial.c	decomp/toolchain/permuter/FUN_00110568/found.c	decomp/toolchain/permuter/FUN_00110568/permuter.log

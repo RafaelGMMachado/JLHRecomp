@@ -1,0 +1,19 @@
+# Raízes da métrica de fechamento (decomp/tools/closure.py): nome, função raiz, descrição, evidência (TAB).
+# Linhas com o mesmo nome formam um só subsistema. Papéis são HIPÓTESES; a evidência é o fato observado.
+entrada	FUN_00117e68	Inicialização principal, chamada pelo ponto de entrada	_start (sdk, 0x0031BFB8) chama FUN_00117e68; referencia "preMainLoop %dk %dk" e "f:/jla/src/game/core.cpp"
+entrada	FUN_001171a8	Laço principal do jogo (hipótese)	chamado só por FUN_00117e68; referencia "preLevelStart", "to level %s", "gameMiscSync" e "flashPlayerRun"
+frontend	FUN_0032f908	Preparação do frontend e dos menus SWF (hipótese)	referencia "frontend.swb", "char_sel.swb", "pause.swb" e "Before Front End"; chamado por FUN_001752c0
+frontend	FUN_0032fcb8	Carga das telas de frontend, seleção de personagem e créditos (hipótese; origem unknown)	referencia "frontend.lmp", "frontend.swb", "char_sel.swb", "credits.lmp"
+frontend	FUN_0014fa38	Estado de abertura do frontend (hipótese)	referencia "frontbik.lmp"; chama FUN_0032fcb8; sem chamador por jal
+frontend	FUN_00335578	Despacho de comandos das telas de menu (hipótese)	chama FUN_00335898 (strings "GAME_DATA", "numPlayers") e FUN_00338800 (strings "APPLY_OPTIONS", "BUY_ITEM", "CHAR_VIEW")
+carga_de_fase	FUN_001154c0	Início de um novo mundo, chamado pelo laço principal	referencia ";Core start new world"; chama FUN_00160d58 e FUN_001c0d30
+carga_de_fase	FUN_00160d58	Carga dos dados da fase	referencia "Load World %s", "Level loaded %s" e "f:/jla/src/game/game.cpp"
+personagem	FUN_001c0d30	Criação e inicialização do jogador (a atualização por quadro não foi identificada)	referencia "Create player @ %f,%f,%f" e "Done player init for player %d"
+camera	FUN_001099e0	Atualização da câmera (hipótese)	chamado pelo laço principal FUN_001171a8; referencia ">>>  CAMERA FIRST TIME  <<<"; chama FUN_0010b060, que chama FUN_0010c830 ("Camera Info: Failed to obtain target")
+camera	FUN_00109ca8	Troca do modo de câmera	referencia "set camera mode to %d"
+render	FUN_00162070	Desenho do mundo e do automapa pelo jogo (hipótese)	chamado só pelo laço principal; marcadores "gameDrawWorld" e "gameDrawAutoMap"
+audio	FUN_001a2cc8	Inicialização do som do jogo	referencia "Sound Init..." e "Error Initialising sound"
+audio	FUN_001a2690	Atualização do som por quadro (hipótese)	chamado por FUN_001171a8 e FUN_00160d58; chama FUN_001a0cd8 ("soundFlushCommandBuffer(): Failed to transfer to IOP")
+audio	FUN_001a3750	Tocar um som pelo nome	referencia ">>>>  Playing sound '%s'" e "soundPlaySound() rejected"
+save	FUN_0031cf28	Serviço de comandos do memory card (save e load)	referencia "BASLUS-21304", "slot%d.bin", "MU_LOADSUMMARY", "muSaveNew"
+save	FUN_0019b298	Tarefa de criação do save (hipótese)	referencia "Save Task: Create Save Game"; sem chamador por jal

@@ -1,0 +1,365 @@
+# endereço	nome_do_jogo	símbolo_newlib	arquivo	resultado	motivo
+0x003749a0	FUN_003749a0	__errno	libc/errno/errno.c	casa	-
+0x00375878	FUN_00375878	_cleanup_r	libc/stdio/findfp.c	casa	-
+0x00375898	FUN_00375898	_cleanup	libc/stdio/findfp.c	casa	-
+0x003758c8	FUN_003758c8	_fwalk	libc/stdio/fwalk.c	casa	-
+0x00375cc8	FUN_00375cc8	siprintf	libc/stdio/siprintf.c	nao_casa	destino desconhecido: vfiprintf (referência 0x003797b8)
+0x00375cc8	FUN_00375cc8	sprintf	libc/stdio/sprintf.c	casa	-
+0x00375d50	FUN_00375d50	sscanf	libc/stdio/sscanf.c	casa	-
+0x00375de8	FUN_00375de8	__sread	libc/stdio/stdio.c	casa	-
+0x00375e50	FUN_00375e50	__swrite	libc/stdio/stdio.c	casa	-
+0x00375ed0	FUN_00375ed0	__sseek	libc/stdio/stdio.c	casa	-
+0x00375f38	FUN_00375f38	__sclose	libc/stdio/stdio.c	casa	-
+0x00376a68	FUN_00376a68	__sccl	libc/stdio/vfscanf.c	casa	-
+0x00376c80	FUN_00376c80	atof	libc/stdlib/atof.c	casa	-
+0x00376ca0	FUN_00376ca0	atoff	libc/stdlib/atoff.c	casa	-
+0x00376cc0	FUN_00376cc0	atoi	libc/stdlib/atoi.c	casa	-
+0x00377160	FUN_00377160	qsort	libc/stdlib/qsort.c	casa	-
+0x00377b40	FUN_00377b40	srand	libc/stdlib/rand.c	casa	-
+0x00377b50	FUN_00377b50	rand	libc/stdlib/rand.c	casa	-
+0x00377b80	FUN_00377b80	_strtod_r	libc/stdlib/strtod.c	nao_casa	dado próprio do objeto: .rodata
+0x00378a78	FUN_00378a78	setlocale	libc/locale/locale.c	nao_casa	destino desconhecido: _setlocale_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	signal	libc/signal/signal.c	nao_casa	destino desconhecido: _signal_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	fdopen	libc/stdio/fdopen.c	nao_casa	destino desconhecido: _fdopen_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	fopen	libc/stdio/fopen.c	nao_casa	destino desconhecido: _fopen_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	rename	libc/stdio/rename.c	nao_casa	destino desconhecido: _rename_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	tempnam	libc/stdio/tmpnam.c	nao_casa	destino desconhecido: _tempnam_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	calloc	libc/stdlib/calloc.c	nao_casa	relocação para destino errado: _calloc_r esperado 0x0037f100, referência 0x00377b80
+0x00378a78	FUN_00378a78	_findenv	libc/stdlib/getenv.c	nao_casa	destino desconhecido: _findenv_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	memalign	libc/stdlib/malign.c	nao_casa	destino desconhecido: _memalign_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	mallopt	libc/stdlib/mstats.c	nao_casa	destino desconhecido: _mallopt_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	realloc	libc/stdlib/realloc.c	nao_casa	destino desconhecido: _realloc_r (referência 0x00377b80)
+0x00378a78	FUN_00378a78	strtod	libc/stdlib/strtod.c	casa	-
+0x00378aa8	FUN_00378aa8	strtodf	libc/stdlib/strtod.c	casa	-
+0x00378aa8	FUN_00378aa8	ctime	libc/time/ctime.c	nao_casa	destino desconhecido: localtime (referência 0x00378a78)
+0x00378ad0	FUN_00378ad0	_strtoul_r	libc/stdlib/strtoul.c	casa	-
+0x00378ce0	FUN_00378ce0	strtoul	libc/stdlib/strtoul.c	casa	-
+0x00378e68	FUN_00378e68	strrchr	libc/string/strrchr.c	casa	-
+0x0037c720	FUN_0037c720	_malloc_trim_r	libc/stdlib/mallocr.c	casa	-
+0x0037c890	FUN_0037c890	_strtol_r	libc/stdlib/strtol.c	casa	-
+0x0037cac0	FUN_0037cac0	strtol	libc/stdlib/strtol.c	casa	-
+0x0037caf8	FUN_0037caf8	_tolower	libc/ctype/_tolower.c	nao_casa	ambíguo: mais de um símbolo no mesmo endereço
+0x0037caf8	FUN_0037caf8	tolower	libc/ctype/tolower.c	casa	-
+0x0037cb18	FUN_0037cb18	_localeconv_r	libc/locale/locale.c	casa	-
+0x0037cb30	FUN_0037cb30	localeconv	libc/locale/locale.c	casa	-
+0x0037da40	FUN_0037da40	_close_r	libc/reent/closer.c	casa	-
+0x0037da40	FUN_0037da40	_wait_r	libc/reent/execr.c	nao_casa	destino desconhecido: _wait (referência 0x0034eb20)
+0x0037da40	FUN_0037da40	_unlink_r	libc/reent/linkr.c	nao_casa	destino desconhecido: _unlink (referência 0x0034eb20)
+0x0037da98	FUN_0037da98	_fstat_r	libc/reent/fstatr.c	casa	-
+0x0037da98	FUN_0037da98	_link_r	libc/reent/linkr.c	nao_casa	destino desconhecido: _link (referência 0x0034ebe0)
+0x0037da98	FUN_0037da98	_kill_r	libc/reent/signalr.c	nao_casa	destino desconhecido: _kill (referência 0x0034ebe0)
+0x0037da98	FUN_0037da98	_stat_r	libc/reent/statr.c	nao_casa	destino desconhecido: _stat (referência 0x0034ebe0)
+0x0037da98	FUN_0037da98	_gettimeofday_r	libc/reent/timer.c	nao_casa	destino desconhecido: _gettimeofday (referência 0x0034ebe0)
+0x0037daf8	FUN_0037daf8	_lseek_r	libc/reent/lseekr.c	casa	-
+0x0037db58	FUN_0037db58	_read_r	libc/reent/readr.c	casa	-
+0x0037dbb8	FUN_0037dbb8	_sbrk_r	libc/reent/sbrkr.c	casa	-
+0x0037dc18	FUN_0037dc18	_write_r	libc/reent/writer.c	casa	-
+0x0037dc78	FUN_0037dc78	fflush	libc/stdio/fflush.c	casa	-
+0x0037ddf0	FUN_0037ddf0	__sinit	libc/stdio/findfp.c	casa	-
+0x0037deb0	FUN_0037deb0	fread	libc/stdio/fread.c	nao_casa	relocação para destino errado: memcpy esperado 0x00374a44, referência 0x0037de80
+0x0037e160	FUN_0037e160	_Balloc	libc/stdlib/mprec.c	casa	-
+0x0037e208	FUN_0037e208	_Bfree	libc/stdlib/mprec.c	casa	-
+0x0037e240	FUN_0037e240	_multadd	libc/stdlib/mprec.c	casa	-
+0x0037e348	FUN_0037e348	_s2b	libc/stdlib/mprec.c	casa	-
+0x0037e480	FUN_0037e480	_hi0bits	libc/stdlib/mprec.c	casa	-
+0x0037e508	FUN_0037e508	_lo0bits	libc/stdlib/mprec.c	casa	-
+0x0037e5c8	FUN_0037e5c8	_i2b	libc/stdlib/mprec.c	casa	-
+0x0037e600	FUN_0037e600	_multiply	libc/stdlib/mprec.c	casa	-
+0x0037e808	FUN_0037e808	_pow5mult	libc/stdlib/mprec.c	casa	-
+0x0037e908	FUN_0037e908	_lshift	libc/stdlib/mprec.c	casa	-
+0x0037ea60	FUN_0037ea60	__mcmp	libc/stdlib/mprec.c	casa	-
+0x0037eac8	FUN_0037eac8	__mdiff	libc/stdlib/mprec.c	casa	-
+0x0037ec58	FUN_0037ec58	_ulp	libc/stdlib/mprec.c	casa	-
+0x0037ed20	FUN_0037ed20	_b2d	libc/stdlib/mprec.c	casa	-
+0x0037eeb8	FUN_0037eeb8	_d2b	libc/stdlib/mprec.c	casa	-
+0x0037f038	FUN_0037f038	_ratio	libc/stdlib/mprec.c	casa	-
+0x0037f100	FUN_0037f100	_calloc_r	libc/stdlib/mallocr.c	casa	-
+-	-	_toupper	libc/ctype/_toupper.c	nao_casa	bytes não encontrados
+-	-	isalnum	libc/ctype/isalnum.c	nao_casa	bytes não encontrados
+-	-	isalpha	libc/ctype/isalpha.c	nao_casa	bytes não encontrados
+-	-	isascii	libc/ctype/isascii.c	nao_casa	bytes não encontrados
+-	-	iscntrl	libc/ctype/iscntrl.c	nao_casa	bytes não encontrados
+-	-	isdigit	libc/ctype/isdigit.c	nao_casa	bytes não encontrados
+-	-	islower	libc/ctype/islower.c	nao_casa	bytes não encontrados
+-	-	isgraph	libc/ctype/isprint.c	nao_casa	bytes não encontrados
+-	-	isprint	libc/ctype/isprint.c	nao_casa	bytes não encontrados
+-	-	ispunct	libc/ctype/ispunct.c	nao_casa	bytes não encontrados
+-	-	isspace	libc/ctype/isspace.c	nao_casa	bytes não encontrados
+-	-	isupper	libc/ctype/isupper.c	nao_casa	bytes não encontrados
+-	-	isxdigit	libc/ctype/isxdigit.c	nao_casa	bytes não encontrados
+-	-	toascii	libc/ctype/toascii.c	nao_casa	bytes não encontrados
+-	-	toupper	libc/ctype/toupper.c	nao_casa	bytes não encontrados
+-	-	_setlocale_r	libc/locale/locale.c	nao_casa	bytes não encontrados
+-	-	__dprintf	libc/misc/dprintf.c	nao_casa	bytes não encontrados
+-	-	get_number	libc/misc/dprintf.c	nao_casa	bytes não encontrados
+-	-	parse_number	libc/misc/dprintf.c	nao_casa	bytes não encontrados
+-	-	print_number	libc/misc/dprintf.c	nao_casa	bytes não encontrados
+-	-	write_char	libc/misc/dprintf.c	nao_casa	bytes não encontrados
+-	-	write_string	libc/misc/dprintf.c	nao_casa	bytes não encontrados
+-	-	ffs	libc/misc/ffs.c	nao_casa	bytes não encontrados
+-	-	creat	libc/posix/creat.c	nao_casa	bytes não encontrados
+-	-	execl	libc/posix/execl.c	nao_casa	bytes não encontrados
+-	-	execle	libc/posix/execle.c	nao_casa	bytes não encontrados
+-	-	execlp	libc/posix/execlp.c	nao_casa	bytes não encontrados
+-	-	execv	libc/posix/execv.c	nao_casa	bytes não encontrados
+-	-	execve	libc/posix/execve.c	nao_casa	bytes não encontrados
+-	-	execvp	libc/posix/execvp.c	nao_casa	bytes não encontrados
+-	-	strccpy	libc/posix/execvp.c	nao_casa	bytes não encontrados
+-	-	isatty	libc/posix/isatty.c	nao_casa	bytes não encontrados
+-	-	pclose	libc/posix/popen.c	nao_casa	bytes não encontrados
+-	-	popen	libc/posix/popen.c	nao_casa	bytes não encontrados
+-	-	_execve_r	libc/reent/execr.c	nao_casa	destino desconhecido: _execve (referência 0x0034ea28)
+-	-	_fork_r	libc/reent/execr.c	nao_casa	bytes não encontrados
+-	-	_open_r	libc/reent/openr.c	nao_casa	destino desconhecido: _open (referência 0x0034ea28)
+-	-	_reclaim_reent	libc/reent/reent.c	nao_casa	bytes não encontrados
+-	-	_wrapup_reent	libc/reent/reent.c	nao_casa	bytes não encontrados
+-	-	cleanup_glue	libc/reent/reent.c	nao_casa	bytes não encontrados
+-	-	_getpid_r	libc/reent/signalr.c	nao_casa	bytes não encontrados
+-	-	_times_r	libc/reent/timer.c	nao_casa	bytes não encontrados
+-	-	__sigtramp	libc/signal/signal.c	nao_casa	bytes não encontrados
+-	-	__sigtramp_r	libc/signal/signal.c	nao_casa	bytes não encontrados
+-	-	_init_signal	libc/signal/signal.c	nao_casa	destino desconhecido: _init_signal_r (referência 0x0037cb18)
+-	-	_init_signal_r	libc/signal/signal.c	nao_casa	bytes não encontrados
+-	-	_raise_r	libc/signal/signal.c	nao_casa	bytes não encontrados
+-	-	_signal_r	libc/signal/signal.c	nao_casa	bytes não encontrados
+-	-	raise	libc/signal/signal.c	nao_casa	bytes não encontrados
+-	-	clearerr	libc/stdio/clearerr.c	nao_casa	bytes não encontrados
+-	-	fclose	libc/stdio/fclose.c	nao_casa	bytes não encontrados
+-	-	_fdopen_r	libc/stdio/fdopen.c	nao_casa	bytes não encontrados
+-	-	feof	libc/stdio/feof.c	nao_casa	bytes não encontrados
+-	-	ferror	libc/stdio/ferror.c	nao_casa	bytes não encontrados
+-	-	fgetc	libc/stdio/fgetc.c	nao_casa	bytes não encontrados
+-	-	fgetpos	libc/stdio/fgetpos.c	nao_casa	bytes não encontrados
+-	-	fgets	libc/stdio/fgets.c	nao_casa	bytes não encontrados
+-	-	fileno	libc/stdio/fileno.c	nao_casa	bytes não encontrados
+-	-	__sfmoreglue	libc/stdio/findfp.c	nao_casa	bytes não encontrados
+-	-	__sfp	libc/stdio/findfp.c	nao_casa	bytes não encontrados
+-	FUN_0037dd88	std	libc/stdio/findfp.c	nao_casa	bytes diferem no endereço do mapa
+-	-	fiprintf	libc/stdio/fiprintf.c	nao_casa	bytes não encontrados
+-	-	__sflags	libc/stdio/flags.c	nao_casa	bytes não encontrados
+-	-	_fopen_r	libc/stdio/fopen.c	nao_casa	bytes não encontrados
+-	-	fprintf	libc/stdio/fprintf.c	nao_casa	bytes não encontrados
+-	-	fputc	libc/stdio/fputc.c	nao_casa	bytes não encontrados
+-	-	fputs	libc/stdio/fputs.c	nao_casa	bytes não encontrados
+-	-	freopen	libc/stdio/freopen.c	nao_casa	bytes não encontrados
+-	-	fscanf	libc/stdio/fscanf.c	nao_casa	bytes não encontrados
+-	-	fseek	libc/stdio/fseek.c	nao_casa	bytes não encontrados
+-	-	fsetpos	libc/stdio/fsetpos.c	nao_casa	bytes não encontrados
+-	-	ftell	libc/stdio/ftell.c	nao_casa	bytes não encontrados
+-	-	__sfvwrite	libc/stdio/fvwrite.c	nao_casa	bytes não encontrados
+-	-	fwrite	libc/stdio/fwrite.c	nao_casa	bytes não encontrados
+-	-	getc	libc/stdio/getc.c	nao_casa	bytes não encontrados
+-	-	_getchar_r	libc/stdio/getchar.c	nao_casa	bytes não encontrados
+-	-	getchar	libc/stdio/getchar.c	nao_casa	destino desconhecido: _getchar_r (referência 0x0037cb18)
+-	-	_gets_r	libc/stdio/gets.c	nao_casa	bytes não encontrados
+-	-	gets	libc/stdio/gets.c	nao_casa	bytes não encontrados
+-	-	_iprintf_r	libc/stdio/iprintf.c	nao_casa	bytes não encontrados
+-	-	iprintf	libc/stdio/iprintf.c	nao_casa	bytes não encontrados
+-	-	__smakebuf	libc/stdio/makebuf.c	nao_casa	bytes não encontrados
+-	-	_gettemp	libc/stdio/mktemp.c	nao_casa	bytes não encontrados
+-	-	_mkstemp_r	libc/stdio/mktemp.c	nao_casa	bytes não encontrados
+-	-	_mktemp_r	libc/stdio/mktemp.c	nao_casa	bytes não encontrados
+-	-	mkstemp	libc/stdio/mktemp.c	nao_casa	bytes não encontrados
+-	-	mktemp	libc/stdio/mktemp.c	nao_casa	bytes não encontrados
+-	-	_perror_r	libc/stdio/perror.c	nao_casa	bytes não encontrados
+-	-	perror	libc/stdio/perror.c	nao_casa	bytes não encontrados
+-	-	_printf_r	libc/stdio/printf.c	nao_casa	bytes não encontrados
+-	-	printf	libc/stdio/printf.c	nao_casa	bytes não encontrados
+-	-	putc	libc/stdio/putc.c	nao_casa	bytes não encontrados
+-	-	_putchar_r	libc/stdio/putchar.c	nao_casa	bytes não encontrados
+-	-	putchar	libc/stdio/putchar.c	nao_casa	bytes não encontrados
+-	-	_puts_r	libc/stdio/puts.c	nao_casa	bytes não encontrados
+-	-	puts	libc/stdio/puts.c	nao_casa	bytes não encontrados
+-	FUN_00375ab8	__srefill	libc/stdio/refill.c	nao_casa	bytes diferem no endereço do mapa
+-	-	lflush	libc/stdio/refill.c	nao_casa	bytes não encontrados
+-	-	_remove_r	libc/stdio/remove.c	nao_casa	bytes não encontrados
+-	-	remove	libc/stdio/remove.c	nao_casa	bytes não encontrados
+-	-	_rename_r	libc/stdio/rename.c	nao_casa	bytes não encontrados
+-	-	rewind	libc/stdio/rewind.c	nao_casa	bytes não encontrados
+-	-	__srget	libc/stdio/rget.c	nao_casa	bytes não encontrados
+-	-	_scanf_r	libc/stdio/scanf.c	nao_casa	bytes não encontrados
+-	-	scanf	libc/stdio/scanf.c	nao_casa	bytes não encontrados
+-	-	setbuf	libc/stdio/setbuf.c	nao_casa	bytes não encontrados
+-	-	setvbuf	libc/stdio/setvbuf.c	nao_casa	bytes não encontrados
+-	-	_snprintf_r	libc/stdio/snprintf.c	nao_casa	bytes não encontrados
+-	-	snprintf	libc/stdio/snprintf.c	nao_casa	bytes não encontrados
+-	-	_sprintf_r	libc/stdio/sprintf.c	nao_casa	bytes não encontrados
+-	-	eofread	libc/stdio/sscanf.c	nao_casa	bytes diferem no endereço do mapa
+-	-	_tmpfile_r	libc/stdio/tmpfile.c	nao_casa	bytes não encontrados
+-	-	tmpfile	libc/stdio/tmpfile.c	nao_casa	destino desconhecido: _tmpfile_r (referência 0x0037cb18)
+-	-	_tempnam_r	libc/stdio/tmpnam.c	nao_casa	bytes não encontrados
+-	-	_tmpnam_r	libc/stdio/tmpnam.c	nao_casa	bytes não encontrados
+-	-	tmpnam	libc/stdio/tmpnam.c	nao_casa	bytes não encontrados
+-	-	worker	libc/stdio/tmpnam.c	nao_casa	bytes não encontrados
+-	-	__submore	libc/stdio/ungetc.c	nao_casa	bytes não encontrados
+-	-	ungetc	libc/stdio/ungetc.c	nao_casa	bytes não encontrados
+-	-	__sbprintf	libc/stdio/vfprintf.c	nao_casa	bytes não encontrados
+-	-	__sbprintf	libc/stdio/vfprintf.c	nao_casa	bytes não encontrados
+-	-	__sprint	libc/stdio/vfprintf.c	nao_casa	bytes não encontrados
+-	-	__sprint	libc/stdio/vfprintf.c	nao_casa	bytes não encontrados
+-	-	_vfiprintf_r	libc/stdio/vfprintf.c	nao_casa	bytes não encontrados
+-	-	_vfprintf_r	libc/stdio/vfprintf.c	nao_casa	bytes não encontrados
+-	-	cvt	libc/stdio/vfprintf.c	nao_casa	bytes não encontrados
+-	-	exponent	libc/stdio/vfprintf.c	nao_casa	bytes não encontrados
+-	-	vfiprintf	libc/stdio/vfprintf.c	nao_casa	bytes não encontrados
+-	FUN_003797b8	vfprintf	libc/stdio/vfprintf.c	nao_casa	bytes diferem no endereço do mapa
+-	FUN_00375f58	__svfscanf	libc/stdio/vfscanf.c	nao_casa	bytes diferem no endereço do mapa
+-	-	vprintf	libc/stdio/vprintf.c	nao_casa	bytes não encontrados
+-	-	vsnprintf	libc/stdio/vsnprintf.c	nao_casa	bytes não encontrados
+-	-	vsnprintf_r	libc/stdio/vsnprintf.c	nao_casa	bytes não encontrados
+-	-	vsprintf	libc/stdio/vsprintf.c	nao_casa	bytes não encontrados
+-	-	vsprintf_r	libc/stdio/vsprintf.c	nao_casa	bytes não encontrados
+-	-	__swbuf	libc/stdio/wbuf.c	nao_casa	bytes não encontrados
+-	-	__swsetup	libc/stdio/wsetup.c	nao_casa	bytes não encontrados
+-	-	__adjust	libc/stdlib/__adjust.c	nao_casa	bytes não encontrados
+-	-	__exp10	libc/stdlib/__exp10.c	nao_casa	bytes não encontrados
+-	-	__ten_mul	libc/stdlib/__ten_mu.c	nao_casa	bytes não encontrados
+-	-	abort	libc/stdlib/abort.c	nao_casa	bytes não encontrados
+-	-	abs	libc/stdlib/abs.c	nao_casa	bytes não encontrados
+-	-	__assert	libc/stdlib/assert.c	nao_casa	bytes não encontrados
+-	-	atexit	libc/stdlib/atexit.c	nao_casa	bytes não encontrados
+-	-	atol	libc/stdlib/atol.c	nao_casa	bytes não encontrados
+-	-	bsearch	libc/stdlib/bsearch.c	nao_casa	bytes não encontrados
+-	-	div	libc/stdlib/div.c	nao_casa	bytes não encontrados
+-	-	_dtoa_r	libc/stdlib/dtoa.c	nao_casa	bytes não encontrados
+-	-	quorem	libc/stdlib/dtoa.c	nao_casa	bytes não encontrados
+-	-	__dtoa	libc/stdlib/dtoastub.c	nao_casa	bytes não encontrados
+-	-	_dcvt	libc/stdlib/ecvtbuf.c	nao_casa	bytes não encontrados
+-	-	_gcvt	libc/stdlib/ecvtbuf.c	nao_casa	bytes não encontrados
+-	-	ecvtbuf	libc/stdlib/ecvtbuf.c	nao_casa	bytes não encontrados
+-	-	fcvtbuf	libc/stdlib/ecvtbuf.c	nao_casa	bytes não encontrados
+-	-	print_e	libc/stdlib/ecvtbuf.c	nao_casa	bytes não encontrados
+-	-	print_f	libc/stdlib/ecvtbuf.c	nao_casa	bytes não encontrados
+-	-	ecvt	libc/stdlib/efgcvt.c	nao_casa	bytes não encontrados
+-	-	ecvtf	libc/stdlib/efgcvt.c	nao_casa	bytes não encontrados
+-	-	fcvt	libc/stdlib/efgcvt.c	nao_casa	bytes não encontrados
+-	-	fcvtf	libc/stdlib/efgcvt.c	nao_casa	bytes não encontrados
+-	-	gcvt	libc/stdlib/efgcvt.c	nao_casa	bytes não encontrados
+-	-	gcvtf	libc/stdlib/efgcvt.c	nao_casa	bytes não encontrados
+-	-	__env_lock	libc/stdlib/envlock.c	nao_casa	bytes não encontrados
+-	-	__env_unlock	libc/stdlib/envlock.c	nao_casa	bytes não encontrados
+-	-	__eprintf	libc/stdlib/eprintf.c	nao_casa	bytes não encontrados
+-	-	exit	libc/stdlib/exit.c	nao_casa	bytes não encontrados
+-	-	getenv	libc/stdlib/getenv.c	nao_casa	bytes não encontrados
+-	-	_findenv_r	libc/stdlib/getenv_r.c	nao_casa	bytes não encontrados
+-	-	_getenv_r	libc/stdlib/getenv_r.c	nao_casa	bytes não encontrados
+-	-	getopt	libc/stdlib/getopt.c	nao_casa	bytes não encontrados
+-	-	labs	libc/stdlib/labs.c	nao_casa	bytes não encontrados
+-	-	ldiv	libc/stdlib/ldiv.c	nao_casa	bytes não encontrados
+-	-	free	libc/stdlib/malloc.c	nao_casa	bytes não encontrados
+-	-	malloc	libc/stdlib/malloc.c	nao_casa	bytes não encontrados
+-	-	__malloc_update_mallinfo	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	_free_r	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	_mallinfo_r	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	FUN_0037bcf8	_malloc_r	libc/stdlib/mallocr.c	nao_casa	bytes diferem no endereço do mapa
+-	-	_malloc_stats_r	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	_malloc_usable_size_r	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	_mallopt_r	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	_memalign_r	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	_pvalloc_r	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	_realloc_r	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	_valloc_r	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	cfree	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	malloc_extend_top	libc/stdlib/mallocr.c	nao_casa	bytes não encontrados
+-	-	mblen	libc/stdlib/mblen.c	nao_casa	bytes não encontrados
+-	-	_mblen_r	libc/stdlib/mblen_r.c	nao_casa	bytes não encontrados
+-	-	mbstowcs	libc/stdlib/mbstowcs.c	nao_casa	bytes não encontrados
+-	-	_mbstowcs_r	libc/stdlib/mbstowcs_r.c	nao_casa	bytes não encontrados
+-	-	mbtowc	libc/stdlib/mbtowc.c	nao_casa	bytes não encontrados
+-	-	_mbtowc_r	libc/stdlib/mbtowc_r.c	nao_casa	bytes não encontrados
+-	FUN_003770c0	__malloc_lock	libc/stdlib/mlock.c	nao_casa	bytes diferem no endereço do mapa
+-	FUN_00377120	__malloc_unlock	libc/stdlib/mlock.c	nao_casa	bytes diferem no endereço do mapa
+-	-	_mprec_log10	libc/stdlib/mprec.c	nao_casa	bytes não encontrados
+-	-	malloc_usable_size	libc/stdlib/msize.c	nao_casa	bytes não encontrados
+-	-	_mstats_r	libc/stdlib/mstats.c	nao_casa	bytes não encontrados
+-	-	mallinfo	libc/stdlib/mstats.c	nao_casa	bytes não encontrados
+-	-	malloc_stats	libc/stdlib/mstats.c	nao_casa	destino desconhecido: _malloc_stats_r (referência 0x0037cb18)
+-	-	mstats	libc/stdlib/mstats.c	nao_casa	bytes não encontrados
+-	-	malloc_trim	libc/stdlib/mtrim.c	nao_casa	bytes não encontrados
+-	-	putenv	libc/stdlib/putenv.c	nao_casa	bytes não encontrados
+-	-	rand_r	libc/stdlib/rand_r.c	nao_casa	bytes não encontrados
+-	-	setenv	libc/stdlib/setenv.c	nao_casa	destino desconhecido: _setenv_r (referência 0x0037c890)
+-	-	unsetenv	libc/stdlib/setenv.c	nao_casa	bytes não encontrados
+-	-	_setenv_r	libc/stdlib/setenv_r.c	nao_casa	bytes não encontrados
+-	-	unsetenv_r	libc/stdlib/setenv_r.c	nao_casa	bytes não encontrados
+-	-	strdup	libc/stdlib/strdup.c	nao_casa	bytes não encontrados
+-	-	_system_r	libc/stdlib/system.c	nao_casa	bytes não encontrados
+-	-	system	libc/stdlib/system.c	nao_casa	bytes não encontrados
+-	-	pvalloc	libc/stdlib/valloc.c	nao_casa	bytes não encontrados
+-	-	valloc	libc/stdlib/valloc.c	nao_casa	bytes não encontrados
+-	-	wcstombs	libc/stdlib/wcstombs.c	nao_casa	bytes não encontrados
+-	-	_wcstombs_r	libc/stdlib/wcstombs_r.c	nao_casa	bytes não encontrados
+-	-	wctomb	libc/stdlib/wctomb.c	nao_casa	bytes não encontrados
+-	-	_wctomb_r	libc/stdlib/wctomb_r.c	nao_casa	bytes não encontrados
+-	-	bcmp	libc/string/bcmp.c	nao_casa	bytes não encontrados
+-	-	bcopy	libc/string/bcopy.c	nao_casa	bytes não encontrados
+-	-	bzero	libc/string/bzero.c	nao_casa	bytes não encontrados
+-	-	index	libc/string/index.c	nao_casa	bytes não encontrados
+-	-	memchr	libc/string/memchr.c	nao_casa	bytes não encontrados
+-	-	memcmp	libc/string/memcmp.c	nao_casa	bytes não encontrados
+-	FUN_00374a44	memcpy	libc/string/memcpy.c	nao_casa	bytes diferem no endereço do mapa
+-	-	memmove	libc/string/memmove.c	nao_casa	bytes não encontrados
+-	FUN_00374bec	memset	libc/string/memset.c	nao_casa	bytes diferem no endereço do mapa
+-	-	rindex	libc/string/rindex.c	nao_casa	bytes não encontrados
+-	-	strcasecmp	libc/string/strcasecmp.c	nao_casa	bytes não encontrados
+-	-	strcat	libc/string/strcat.c	nao_casa	bytes não encontrados
+-	-	strchr	libc/string/strchr.c	nao_casa	bytes não encontrados
+-	-	strcmp	libc/string/strcmp.c	nao_casa	bytes não encontrados
+-	-	strcoll	libc/string/strcoll.c	nao_casa	bytes não encontrados
+-	-	strcpy	libc/string/strcpy.c	nao_casa	bytes não encontrados
+-	-	strcspn	libc/string/strcspn.c	nao_casa	bytes não encontrados
+-	-	strerror	libc/string/strerror.c	nao_casa	bytes não encontrados
+-	FUN_003751d8	strlen	libc/string/strlen.c	nao_casa	bytes diferem no endereço do mapa
+-	-	strlwr	libc/string/strlwr.c	nao_casa	bytes não encontrados
+-	-	strncasecmp	libc/string/strncasecmp.c	nao_casa	bytes não encontrados
+-	-	strncat	libc/string/strncat.c	nao_casa	bytes não encontrados
+-	-	strncmp	libc/string/strncmp.c	nao_casa	bytes não encontrados
+-	-	strncpy	libc/string/strncpy.c	nao_casa	bytes não encontrados
+-	-	strpbrk	libc/string/strpbrk.c	nao_casa	bytes não encontrados
+-	-	strspn	libc/string/strspn.c	nao_casa	bytes não encontrados
+-	-	strstr	libc/string/strstr.c	nao_casa	bytes não encontrados
+-	-	strtok	libc/string/strtok.c	nao_casa	bytes não encontrados
+-	-	strtok_r	libc/string/strtok_r.c	nao_casa	bytes não encontrados
+-	-	strupr	libc/string/strupr.c	nao_casa	bytes não encontrados
+-	-	strxfrm	libc/string/strxfrm.c	nao_casa	bytes não encontrados
+-	-	_user_strerror	libc/string/u_strerr.c	nao_casa	bytes não encontrados
+-	-	close	libc/syscalls/sysclose.c	nao_casa	bytes não encontrados
+-	-	execve	libc/syscalls/sysexecve.c	nao_casa	bytes não encontrados
+-	-	fcntl	libc/syscalls/sysfcntl.c	nao_casa	bytes não encontrados
+-	-	fork	libc/syscalls/sysfork.c	nao_casa	bytes não encontrados
+-	-	fstat	libc/syscalls/sysfstat.c	nao_casa	bytes não encontrados
+-	-	getpid	libc/syscalls/sysgetpid.c	nao_casa	bytes não encontrados
+-	-	gettimeofday	libc/syscalls/sysgettod.c	nao_casa	bytes não encontrados
+-	-	kill	libc/syscalls/syskill.c	nao_casa	bytes não encontrados
+-	-	link	libc/syscalls/syslink.c	nao_casa	bytes não encontrados
+-	-	lseek	libc/syscalls/syslseek.c	nao_casa	bytes não encontrados
+-	-	open	libc/syscalls/sysopen.c	nao_casa	bytes não encontrados
+-	-	read	libc/syscalls/sysread.c	nao_casa	bytes não encontrados
+-	-	sbrk	libc/syscalls/syssbrk.c	nao_casa	bytes não encontrados
+-	-	stat	libc/syscalls/sysstat.c	nao_casa	bytes não encontrados
+-	-	times	libc/syscalls/systimes.c	nao_casa	bytes não encontrados
+-	-	unlink	libc/syscalls/sysunlink.c	nao_casa	bytes não encontrados
+-	-	wait	libc/syscalls/syswait.c	nao_casa	bytes não encontrados
+-	-	write	libc/syscalls/syswrite.c	nao_casa	bytes não encontrados
+-	-	asctime	libc/time/asctime.c	nao_casa	bytes não encontrados
+-	-	asctime_r	libc/time/asctime_r.c	nao_casa	bytes não encontrados
+-	-	clock	libc/time/clock.c	nao_casa	bytes não encontrados
+-	-	ctime_r	libc/time/ctime_r.c	nao_casa	bytes não encontrados
+-	-	difftime	libc/time/difftime.c	nao_casa	bytes não encontrados
+-	-	gmtime	libc/time/gmtime.c	nao_casa	bytes não encontrados
+-	-	gmtime_r	libc/time/gmtime_r.c	nao_casa	bytes não encontrados
+-	-	localtime	libc/time/lcltime.c	nao_casa	bytes não encontrados
+-	-	localtime_r	libc/time/lcltime_r.c	nao_casa	bytes não encontrados
+-	-	mktime	libc/time/mktime.c	nao_casa	bytes não encontrados
+-	-	validate_structure	libc/time/mktime.c	nao_casa	bytes não encontrados
+-	-	strftime	libc/time/strftime.c	nao_casa	bytes não encontrados
+-	-	endpwent	libc/unix/getpwent.c	nao_casa	bytes não encontrados
+-	-	getpwent	libc/unix/getpwent.c	nao_casa	bytes não encontrados
+-	-	getpwnam	libc/unix/getpwent.c	nao_casa	bytes não encontrados
+-	-	getpwuid	libc/unix/getpwent.c	nao_casa	bytes não encontrados
+-	-	setpwent	libc/unix/getpwent.c	nao_casa	bytes não encontrados
+-	-	sigaddset	libc/unix/sigset.c	nao_casa	bytes não encontrados
+-	-	sigdelset	libc/unix/sigset.c	nao_casa	bytes não encontrados
+-	-	sigemptyset	libc/unix/sigset.c	nao_casa	bytes não encontrados
+-	-	sigfillset	libc/unix/sigset.c	nao_casa	bytes não encontrados
+-	-	sigismember	libc/unix/sigset.c	nao_casa	bytes não encontrados

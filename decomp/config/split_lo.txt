@@ -1,0 +1,63 @@
+# Metades baixas (%lo) que o spimdisasm deixou como numero cru porque o %hi foi
+# carregado antes de um salto (case de tabela de saltos, loop), copiado para outro
+# registrador ou salvo na pilha e recarregado depois de uma chamada.
+# O build relocavel (decomp/tools/relocatable_link.py) reescreve o imediato de cada
+# instrucao como %lo(D_<alvo>), conferindo antes que o valor cru e o %lo do alvo.
+# Formato: endereco_da_instrucao  alvo  # funcao e instrucao original
+0x0015d504  0x005743a8  # FUN_0015d448: sb $v0, 0x43A8($a2)
+0x0015d520  0x005743a8  # FUN_0015d448: addiu $v1, $a2, 0x43A8
+0x0017a430  0x005cdb40  # FUN_0017a2e0: addiu $s0, $s0, -0x24C0
+0x0017a470  0x005cdb40  # FUN_0017a2e0: lw $v1, -0x24C0($s0)
+0x0017a47c  0x005cdb40  # FUN_0017a2e0: addiu $a0, $s0, -0x24C0
+0x0017a49c  0x005cdb40  # FUN_0017a2e0: addiu $v0, $s0, -0x24C0
+0x0017a4b8  0x005cdb40  # FUN_0017a2e0: addiu $v0, $s0, -0x24C0
+0x0017a4d8  0x005cdb40  # FUN_0017a2e0: addiu $s0, $s0, -0x24C0
+0x0017a510  0x005cdb40  # FUN_0017a2e0: addiu $s0, $s0, -0x24C0
+0x0017a558  0x005cdb40  # FUN_0017a2e0: addiu $s0, $s0, -0x24C0
+0x0017a588  0x005cdb40  # FUN_0017a2e0: addiu $s0, $s0, -0x24C0
+0x0017a5c8  0x005cdb40  # FUN_0017a2e0: addiu $s0, $s0, -0x24C0
+0x0017a5f8  0x005cdb40  # FUN_0017a2e0: addiu $s0, $s0, -0x24C0
+0x0017a628  0x005cdb40  # FUN_0017a2e0: addiu $s0, $s0, -0x24C0
+0x0017a660  0x005cdb40  # FUN_0017a2e0: addiu $s0, $s0, -0x24C0
+0x0017a694  0x005cdb40  # FUN_0017a2e0: addiu $v0, $s0, -0x24C0
+0x001a87d8  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a87e4  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a87f0  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a87fc  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a8808  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a8814  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a886c  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a8878  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a8884  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a8890  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a889c  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001a88a8  0x0069df60  # FUN_001a84e8: sb $v0, -0x20A0($a3)
+0x001be294  0x006bf160  # FUN_001bdf10: addiu $v0, $s1, -0xEA0
+0x003330c8  0x006d54d0  # FUN_00332e40: addiu $s1, $a3, 0x54D0
+0x00333110  0x006d54d0  # FUN_00332e40: addiu $s1, $a3, 0x54D0
+0x003331e0  0x006d54d0  # FUN_00332e40: addiu $s1, $a3, 0x54D0
+0x00333250  0x006d54d0  # FUN_00332e40: addiu $s1, $a3, 0x54D0
+0x00333298  0x006d54d0  # FUN_00332e40: addiu $s0, $a3, 0x54D0
+0x003392cc  0x003fa658  # FUN_00338800: addiu $a1, $s3, -0x59A8
+0x003392e0  0x003fa658  # FUN_00338800: addiu $a1, $s3, -0x59A8
+0x00339304  0x003fa658  # FUN_00338800: addiu $a1, $s3, -0x59A8
+0x00339348  0x003fa658  # FUN_00338800: addiu $a1, $s3, -0x59A8
+0x0033935c  0x003fa658  # FUN_00338800: addiu $a1, $s3, -0x59A8
+0x00339380  0x003fa658  # FUN_00338800: addiu $a1, $s3, -0x59A8
+0x003393ec  0x003fa6a0  # FUN_00338800: addiu $a1, $s5, -0x5960
+0x0033941c  0x003fa6a0  # FUN_00338800: addiu $a1, $s5, -0x5960
+0x00339448  0x003fa658  # FUN_00338800: addiu $a1, $s3, -0x59A8
+0x003394ac  0x003fa6a0  # FUN_00338800: addiu $a1, $s5, -0x5960
+0x003394c0  0x003fa658  # FUN_00338800: addiu $a1, $s3, -0x59A8
+0x0035d330  0x003aee00  # FUN_0035d198: lw $v0, -0x1200($t5)
+0x0035d334  0x003aee00  # FUN_0035d198: addiu $a1, $t5, -0x1200
+0x0035d37c  0x003aee00  # FUN_0035d198: addiu $a3, $t5, -0x1200
+0x0035d3fc  0x003aee00  # FUN_0035d198: addiu $a1, $t5, -0x1200
+0x0035d4c4  0x003aee00  # FUN_0035d198: addiu $v0, $t5, -0x1200
+0x0035d4c8  0x003aee00  # FUN_0035d198: lw $a2, -0x1200($t5)
+0x0035d528  0x003aee00  # FUN_0035d198: sw $a2, -0x1200($t5)
+0x0035dd60  0x003aee00  # FUN_0035d6d8: sw $t0, -0x1200($t2)
+0x0035df30  0x003aee00  # FUN_0035d6d8: sw $t0, -0x1200($t2)
+0x0035e048  0x003aee00  # FUN_0035d6d8: sw $t0, -0x1200($t2)
+0x0035e0cc  0x003aee00  # FUN_0035d6d8: lw $v1, -0x1200($t4)
+0x0035e118  0x003aee00  # FUN_0035d6d8: sw $v1, -0x1200($t4)

@@ -1,0 +1,409 @@
+endereco	tipo	nome	descricao	confianca	fonte
+0x003A5450	u32	story_progress_word_1	Progresso da historia - bitmask de eventos (ver bits acima). No ep. 11 (e11l3) = 0xFFFFFFFF (32 eventos) | Story progress flags (word 1, bits 0-7). Never cleared in New Game +; all set after the credits; bit0 = New game started (set at boot, before the title); bit1 = City Streets started; bit2 = City Streets complete; bit3 = Above the City complete; bit4 = Lobby reached (before the Enforcer Bot...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5451	u8	story_progress_flags_word_1_bits_8_15	Story progress flags (word 1, bits 8-15). Never cleared in New Game +; all set after the credits; bit0 = The Park complete; bit1 = Brownstones complete; bit2 = Queen Bee fight started; bit3 = Queen Bee defeated - end of Episode 2; bit4 = Arctic Communications Facility complete; bit5 = Submarine Pens complete; bit6 = Storage Area reached; bit7 = The Key fight started	confirmado	notas_codigo.txt
+0x003A5452	u8	story_progress_flags_word_1_bits_16_23	Story progress flags (word 1, bits 16-23). Never cleared in New Game +; all set after the credits; bit0 = The Key defeated - end of Episode 3; bit1 = Episode 4 started; bit2 = Base Tunnels complete; bit3 = Killer Frost fight started; bit4 = Killer Frost defeated - end of Episode 4; bit5 = Episode 5 started; bit6 = Mars Cave complete; bit7 = White Martian Leader defeated - end of Episode 5	confirmado	notas_codigo.txt
+0x003A5453	u8	story_progress_flags_word_1_bits_24_31	Story progress flags (word 1, bits 24-31). Never cleared in New Game +; all set after the credits; bit0 = Episode 6 hero select (set ~4 s after it opens); bit1 = Grodd fight started (set after bit 26); bit2 = Just Outside Earth's Orbit (e7l1) reached; bit3 = Earthquake Machine shut down - end of Episode 6; bit4 = End of Episode 7 (set ~5 s after the hero select opens); bit5 = Watchtower Defence...	confirmado	notas_codigo.txt
+0x003A5454	u32	story_progress_flags_word_2	Progresso da historia - 2a palavra (0 ate o ep. 8; 0xFFFFFFFF ja no inicio do ep. 9) | Story progress flags word 2; 0x00000000 until the Doomsday Clone dies; 0xffffffff from then until Darkseid's defeat (cleared again)	hipotese	mapa.txt+notas_codigo.txt
+0x003A5458	u32	story_progress_word_3	Progresso da historia - 3a palavra (eps. 9-11): bit0 inicio ep9 ... bits3-5 Brainiac (fim ep9), bits7-10 fim ep10 | Story progress flags (word 3, bits 0-7); bit0 = Episode 9 hero select (set ~6 s after it opens); bit1 = Brainiac's Base (2nd visit) complete; bit2 = Brainiac's Headquarters reached; bit3 = Brainiac fight started (e9l5); bit4 = Brainiac defeated - end of Episode 9; bit5 = Episode 1...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5459	u8	story_progress_flags_word_3_bits_8_15	Story progress flags (word 3, bits 8-15); bit0 = Another Dimension: e10l5 reached; bit1 = Beast defeated - end of Episode 10; bit2 = Episode 11 hero select (set ~6 s after it opens); bit3 = Superman rescued (e11l1); bit4 = Darkened City complete; bit5 = Darkseid's Fortress complete; bit6 = Darkseid fight started; bit7 = Darkseid defeated (bits 15-31 all set together)	confirmado	notas_codigo.txt
+0x003A5461	u32	last_stage_completed_text	Ultima fase concluida? - texto ("", "1l1b", "1l1b", "1l3")	hipotese	mapa.txt
+0x003A5471	u32	story_section	Secao da historia - texto 'sNN' (s00 intro ... s37 Darkseid's Fortress, s38 trono, s40 pos-creditos) | Story section ('sNN' + optional letter): advances with every story bit; s00 intro ... s04 Episode 2 ... s08 Ep 3 ... s14 Ep 4 ... s18 Ep 5 ... s22 Ep 6 ... s26 Ep 7 ... s27 Ep 8 ... s29 Ep 9 ... s31 Ep 10 ... s35 Ep 11; s34a = Beast defeated, s38 = throne room, s39 = Darkseid fight, s40 = cred...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5472	u16	story_section_number	Story section number (the two 'NN' digits of 'sNN' at 0x3a5471), used by Rich Presence	confirmado	notas_codigo.txt
+0x003A5CE0	u8	superman_locked	Superman - bloqueado (1) / liberado (0) | Hero data: Superman; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7 Speed (0 = empty)...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5CE1	u8	superman_skins	Superman - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A5CE2	u8	superman_newest_skin	Superman - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A5CE3	u8	superman_level	Superman - Nivel | Superman: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5CE4	u8	superman_power_points	Superman - Pontos de poder | Superman: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A5CE8	f32	superman_xp_current	Superman - XP no nivel atual	confirmado	mapa.txt
+0x003A5CEC	f32	superman_xp_to_next_level	Superman - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A5CF0	f32	superman_xp_total	Superman - XP total	confirmado	mapa.txt
+0x003A5CF4	u8	superman_power_0_rank	Superman - Rank Super Punch | Superman: power 0: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5CF6	u8	superman_power_0_boost_slot_1_quality	Superman: power 0, Boost slot 1: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5CF8	u8	superman_power_0_boost_slot_2_quality	Superman: power 0, Boost slot 2: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5CFA	u8	superman_power_0_boost_slot_3_quality	Superman: power 0, Boost slot 3: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5CFC	u8	superman_power_0_boost_slot_4_quality	Superman: power 0, Boost slot 4: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5CFE	u8	superman_power_0_boost_slot_5_quality	Superman: power 0, Boost slot 5: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5CFF	u8	superman_power_1_rank	Superman - Rank Heat Vision | Superman: power 1: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D01	u8	superman_power_1_boost_slot_1_quality	Superman: power 1, Boost slot 1: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D03	u8	superman_power_1_boost_slot_2_quality	Superman: power 1, Boost slot 2: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D05	u8	superman_power_1_boost_slot_3_quality	Superman: power 1, Boost slot 3: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D07	u8	superman_power_1_boost_slot_4_quality	Superman: power 1, Boost slot 4: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D09	u8	superman_power_1_boost_slot_5_quality	Superman: power 1, Boost slot 5: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D0A	u8	superman_power_2_rank	Superman - Rank Super Breath | Superman: power 2: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D0C	u8	superman_power_2_boost_slot_1_quality	Superman: power 2, Boost slot 1: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D0E	u8	superman_power_2_boost_slot_2_quality	Superman: power 2, Boost slot 2: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D10	u8	superman_power_2_boost_slot_3_quality	Superman: power 2, Boost slot 3: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D12	u8	superman_power_2_boost_slot_4_quality	Superman: power 2, Boost slot 4: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D14	u8	superman_power_2_boost_slot_5_quality	Superman: power 2, Boost slot 5: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D15	u8	superman_power_3_rank	Superman - Rank Man of Steel | Superman: power 3: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D17	u8	superman_power_3_boost_slot_1_quality	Superman: power 3, Boost slot 1: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D19	u8	superman_power_3_boost_slot_2_quality	Superman: power 3, Boost slot 2: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D1B	u8	superman_power_3_boost_slot_3_quality	Superman: power 3, Boost slot 3: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D1D	u8	superman_power_3_boost_slot_4_quality	Superman: power 3, Boost slot 4: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D1F	u8	superman_power_3_boost_slot_5_quality	Superman: power 3, Boost slot 5: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D20	u8	superman_power_4_rank	Superman - Rank Flying Strike | Superman: power 4: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D22	u8	superman_power_4_boost_slot_1_quality	Superman: power 4, Boost slot 1: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D24	u8	superman_power_4_boost_slot_2_quality	Superman: power 4, Boost slot 2: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D26	u8	superman_power_4_boost_slot_3_quality	Superman: power 4, Boost slot 3: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D28	u8	superman_power_4_boost_slot_4_quality	Superman: power 4, Boost slot 4: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D2A	u8	superman_power_4_boost_slot_5_quality	Superman: power 4, Boost slot 5: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D2B	u8	superman_power_5_rank	Superman - Rank Combat | Superman: power 5: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D2D	u8	superman_power_5_boost_slot_1_quality	Superman: power 5, Boost slot 1: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D2F	u8	superman_power_5_boost_slot_2_quality	Superman: power 5, Boost slot 2: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D31	u8	superman_power_5_boost_slot_3_quality	Superman: power 5, Boost slot 3: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D33	u8	superman_power_5_boost_slot_4_quality	Superman: power 5, Boost slot 4: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D35	u8	superman_power_5_boost_slot_5_quality	Superman: power 5, Boost slot 5: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D36	u8	superman_power_6_rank	Superman - Rank Health | Superman: power 6: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D38	u8	superman_power_6_boost_slot_1_quality	Superman: power 6, Boost slot 1: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D3A	u8	superman_power_6_boost_slot_2_quality	Superman: power 6, Boost slot 2: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D3C	u8	superman_power_6_boost_slot_3_quality	Superman: power 6, Boost slot 3: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D3E	u8	superman_power_6_boost_slot_4_quality	Superman: power 6, Boost slot 4: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D40	u8	superman_power_6_boost_slot_5_quality	Superman: power 6, Boost slot 5: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D41	u8	superman_power_7_rank	Superman - Rank Energy | Superman: power 7: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D43	u8	superman_power_7_boost_slot_1_quality	Superman: power 7, Boost slot 1: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D45	u8	superman_power_7_boost_slot_2_quality	Superman: power 7, Boost slot 2: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D47	u8	superman_power_7_boost_slot_3_quality	Superman: power 7, Boost slot 3: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D49	u8	superman_power_7_boost_slot_4_quality	Superman: power 7, Boost slot 4: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D4B	u8	superman_power_7_boost_slot_5_quality	Superman: power 7, Boost slot 5: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D4C	u8	superman_power_8_rank	Superman - Rank Recovery | Superman: power 8: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D4E	u8	superman_power_8_boost_slot_1_quality	Superman: power 8, Boost slot 1: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D50	u8	superman_power_8_boost_slot_2_quality	Superman: power 8, Boost slot 2: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D52	u8	superman_power_8_boost_slot_3_quality	Superman: power 8, Boost slot 3: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D54	u8	superman_power_8_boost_slot_4_quality	Superman: power 8, Boost slot 4: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D56	u8	superman_power_8_boost_slot_5_quality	Superman: power 8, Boost slot 5: quality (1-7)	confirmado	notas_codigo.txt
+0x003A5D58	u8	martian_manhunter_locked	Martian Manhunter - bloqueado (1) / liberado (0) | Hero data: Martian Manhunter; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D59	u8	martian_manhunter_skins	Martian Manhunter - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A5D5A	u8	martian_manhunter_newest_skin	Martian Manhunter - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A5D5B	u8	martian_manhunter_level	Martian Manhunter - Nivel | Martian Manhunter: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D5C	u8	martian_manhunter_power_points	Martian Manhunter - Pontos de poder | Martian Manhunter: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D60	f32	martian_manhunter_xp_current	Martian Manhunter - XP no nivel atual	confirmado	mapa.txt
+0x003A5D64	f32	martian_manhunter_xp_to_next_level	Martian Manhunter - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A5D68	f32	martian_manhunter_xp_total	Martian Manhunter - XP total	confirmado	mapa.txt
+0x003A5D6C	u8	martian_manhunter_power_0_rank	Martian Manhunter - Rank Psychic Pulse | Martian Manhunter: power 0: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D77	u8	martian_manhunter_power_1_rank	Martian Manhunter - Rank Phase Charge | Martian Manhunter: power 1: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D82	u8	martian_manhunter_power_2_rank	Martian Manhunter - Rank Shadow Shift | Martian Manhunter: power 2: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D8D	u8	martian_manhunter_power_3_rank	Martian Manhunter - Rank Mind Burst | Martian Manhunter: power 3: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5D98	u8	martian_manhunter_power_4_rank	Martian Manhunter - Rank Shape Shift | Martian Manhunter: power 4: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DA3	u8	martian_manhunter_power_5_rank	Martian Manhunter - Rank Combat | Martian Manhunter: power 5: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DAE	u8	martian_manhunter_power_6_rank	Martian Manhunter - Rank Health | Martian Manhunter: power 6: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DB9	u8	martian_manhunter_power_7_rank	Martian Manhunter - Rank Energy | Martian Manhunter: power 7: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DC4	u8	martian_manhunter_power_8_rank	Martian Manhunter - Rank Recovery | Martian Manhunter: power 8: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DD0	u8	batman_locked	Batman - bloqueado (1) / liberado (0) | Hero data: Batman; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7 Speed (0 = empty); qu...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DD1	u8	batman_skins	Batman - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A5DD2	u8	batman_newest_skin	Batman - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A5DD3	u8	batman_level	Batman - Nivel | Batman: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DD4	u8	batman_power_points	Batman - Pontos de poder | Batman: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DD8	f32	batman_xp_current	Batman - XP no nivel atual	confirmado	mapa.txt
+0x003A5DDC	f32	batman_xp_to_next_level	Batman - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A5DE0	f32	batman_xp_total	Batman - XP total	confirmado	mapa.txt
+0x003A5DE4	u8	batman_power_0_rank	Batman - Rank Batarang | Batman: power 0: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DEF	u8	batman_power_1_rank	Batman - Rank Grapple Claw | Batman: power 1: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5DFA	u8	batman_power_2_rank	Batman - Rank The Dark Knight | Batman: power 2: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E05	u8	batman_power_3_rank	Batman - Rank Flash Bang | Batman: power 3: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E10	u8	batman_power_4_rank	Batman - Rank Bat Swarm | Batman: power 4: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E1B	u8	batman_power_5_rank	Batman - Rank Combat | Batman: power 5: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E26	u8	batman_power_6_rank	Batman - Rank Health | Batman: power 6: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E31	u8	batman_power_7_rank	Batman - Rank Energy | Batman: power 7: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E3C	u8	batman_power_8_rank	Batman - Rank Recovery | Batman: power 8: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E48	u8	wonder_woman_locked	Wonder Woman - bloqueado (1) / liberado (0) | Hero data: Wonder Woman; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7 Speed (0...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E49	u8	wonder_woman_skins	Wonder Woman - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A5E4A	u8	wonder_woman_newest_skin	Wonder Woman - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A5E4B	u8	wonder_woman_level	Wonder Woman - Nivel | Wonder Woman: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E4C	u8	wonder_woman_power_points	Wonder Woman - Pontos de poder | Wonder Woman: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E50	f32	wonder_woman_xp_current	Wonder Woman - XP no nivel atual	confirmado	mapa.txt
+0x003A5E54	f32	wonder_woman_xp_to_next_level	Wonder Woman - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A5E58	f32	wonder_woman_xp_total	Wonder Woman - XP total	confirmado	mapa.txt
+0x003A5E5C	u8	wonder_woman_power_0_rank	Wonder Woman - Rank Ricochet | Wonder Woman: power 0: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E67	u8	wonder_woman_power_1_rank	Wonder Woman - Rank Lasso Capture | Wonder Woman: power 1: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E72	u8	wonder_woman_power_2_rank	Wonder Woman - Rank Lasso Snare | Wonder Woman: power 2: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E7D	u8	wonder_woman_power_3_rank	Wonder Woman - Rank Lasso Spin | Wonder Woman: power 3: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E88	u8	wonder_woman_power_4_rank	Wonder Woman - Rank Flying Charge | Wonder Woman: power 4: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E93	u8	wonder_woman_power_5_rank	Wonder Woman - Rank Combat | Wonder Woman: power 5: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5E9E	u8	wonder_woman_power_6_rank	Wonder Woman - Rank Health | Wonder Woman: power 6: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5EA9	u8	wonder_woman_power_7_rank	Wonder Woman - Rank Energy | Wonder Woman: power 7: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5EB4	u8	wonder_woman_power_8_rank	Wonder Woman - Rank Recovery | Wonder Woman: power 8: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5EC0	u8	flash_locked	Flash - bloqueado (1) / liberado (0) | Hero data: Flash; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7 Speed (0 = empty); qual...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5EC1	u8	flash_skins	Flash - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A5EC2	u8	flash_newest_skin	Flash - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A5EC3	u8	flash_level	Flash - Nivel | Flash: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5EC4	u8	flash_power_points	Flash - Pontos de poder | Flash: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A5EC8	f32	flash_xp_current	Flash - XP no nivel atual	confirmado	mapa.txt
+0x003A5ECC	f32	flash_xp_to_next_level	Flash - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A5ED0	f32	flash_xp_total	Flash - XP total	confirmado	mapa.txt
+0x003A5ED4	u8	flash_power_0_rank	Flash - Rank Charge | Flash: power 0: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5EDF	u8	flash_power_1_rank	Flash - Rank Pinball Attack | Flash: power 1: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5EEA	u8	flash_power_2_rank	Flash - Rank Whirlwind | Flash: power 2: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5EF5	u8	flash_power_3_rank	Flash - Rank Speed Force | Flash: power 3: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F00	u8	flash_power_4_rank	Flash - Rank Supersonic Evade | Flash: power 4: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F0B	u8	flash_power_5_rank	Flash - Rank Combat | Flash: power 5: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F16	u8	flash_power_6_rank	Flash - Rank Health | Flash: power 6: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F21	u8	flash_power_7_rank	Flash - Rank Energy | Flash: power 7: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F2C	u8	flash_power_8_rank	Flash - Rank Recovery | Flash: power 8: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F38	u8	green_lantern_locked	Green Lantern - bloqueado (1) / liberado (0) | Hero data: Green Lantern (John Stewart); +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 R...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F39	u8	green_lantern_skins	Green Lantern - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A5F3A	u8	green_lantern_newest_skin	Green Lantern - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A5F3B	u8	green_lantern_john_stewart_level	Green Lantern - Nivel | Green Lantern (John Stewart): level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F3C	u8	green_lantern_john_stewart_power_points	Green Lantern - Pontos de poder | Green Lantern (John Stewart): power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F40	f32	green_lantern_xp_current	Green Lantern - XP no nivel atual	confirmado	mapa.txt
+0x003A5F44	f32	green_lantern_xp_to_next_level	Green Lantern - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A5F48	f32	green_lantern_xp_total	Green Lantern - XP total	confirmado	mapa.txt
+0x003A5F4C	u8	green_lantern_john_stewart_power_0_rank	Green Lantern - Rank Plasma Bolt | Green Lantern (John Stewart): power 0: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F57	u8	green_lantern_john_stewart_power_1_rank	Green Lantern - Rank Detention | Green Lantern (John Stewart): power 1: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F62	u8	green_lantern_john_stewart_power_2_rank	Green Lantern - Rank Sledgehammer | Green Lantern (John Stewart): power 2: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F6D	u8	green_lantern_john_stewart_power_3_rank	Green Lantern - Rank Protection Dome | Green Lantern (John Stewart): power 3: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F78	u8	green_lantern_john_stewart_power_4_rank	Green Lantern - Rank Grinder | Green Lantern (John Stewart): power 4: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F83	u8	green_lantern_john_stewart_power_5_rank	Green Lantern - Rank Combat | Green Lantern (John Stewart): power 5: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F8E	u8	green_lantern_john_stewart_power_6_rank	Green Lantern - Rank Health | Green Lantern (John Stewart): power 6: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5F99	u8	green_lantern_john_stewart_power_7_rank	Green Lantern - Rank Energy | Green Lantern (John Stewart): power 7: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FA4	u8	green_lantern_john_stewart_power_8_rank	Green Lantern - Rank Recovery | Green Lantern (John Stewart): power 8: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FB0	u8	zatanna_locked	Zatanna - bloqueado (1) / liberado (0) | Hero data: Zatanna; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7 Speed (0 = empty);...	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FB1	u8	zatanna_skins	Zatanna - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A5FB2	u8	zatanna_newest_skin	Zatanna - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A5FB3	u8	zatanna_level	Zatanna - Nivel | Zatanna: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FB4	u8	zatanna_power_points	Zatanna - Pontos de poder | Zatanna: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FB8	f32	zatanna_xp_current	Zatanna - XP no nivel atual	confirmado	mapa.txt
+0x003A5FBC	f32	zatanna_xp_to_next_level	Zatanna - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A5FC0	f32	zatanna_xp_total	Zatanna - XP total	confirmado	mapa.txt
+0x003A5FC4	u8	zatanna_power_0_rank	Zatanna - Rank Fire Bolt | Zatanna: power 0: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FCF	u8	zatanna_power_1_rank	Zatanna - Rank Heal | Zatanna: power 1: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FDA	u8	zatanna_power_2_rank	Zatanna - Rank Polymorph | Zatanna: power 2: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FE5	u8	zatanna_power_3_rank	Zatanna - Rank Protect | Zatanna: power 3: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FF0	u8	zatanna_power_4_rank	Zatanna - Rank Time Shift | Zatanna: power 4: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A5FFB	u8	zatanna_power_5_rank	Zatanna - Rank Combat | Zatanna: power 5: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A6006	u8	zatanna_power_6_rank	Zatanna - Rank Health | Zatanna: power 6: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A6011	u8	zatanna_power_7_rank	Zatanna - Rank Energy | Zatanna: power 7: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A601C	u8	zatanna_power_8_rank	Zatanna - Rank Recovery | Zatanna: power 8: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A6028	u8	green_lantern_kyle_rayner_locked	Green Lantern Kyle Rayner - bloqueado (1) / liberado (0) | Hero data: Green Lantern (Kyle Rayner); +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency,...	confirmado	mapa.txt+notas_codigo.txt
+0x003A6029	u8	green_lantern_kyle_rayner_skins	Green Lantern Kyle Rayner - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A602A	u8	green_lantern_kyle_rayner_newest_skin	Green Lantern Kyle Rayner - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A602B	u8	green_lantern_kyle_rayner_level	Green Lantern Kyle Rayner - Nivel | Green Lantern (Kyle Rayner): level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A602C	u8	green_lantern_kyle_rayner_power_points	Green Lantern Kyle Rayner - Pontos de poder | Green Lantern (Kyle Rayner): power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A6030	f32	green_lantern_kyle_rayner_xp_current	Green Lantern Kyle Rayner - XP no nivel atual	confirmado	mapa.txt
+0x003A6034	f32	green_lantern_kyle_rayner_xp_to_next_level	Green Lantern Kyle Rayner - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A6038	f32	green_lantern_kyle_rayner_xp_total	Green Lantern Kyle Rayner - XP total	confirmado	mapa.txt
+0x003A603C	u8	green_lantern_kyle_rayner_power_0_rank	Green Lantern Kyle Rayner - Rank Plasma Bolt (presumido = GL) | Green Lantern (Kyle Rayner): power 0: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A6047	u8	green_lantern_kyle_rayner_power_1_rank	Green Lantern Kyle Rayner - Rank Detention (presumido = GL) | Green Lantern (Kyle Rayner): power 1: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A6052	u8	green_lantern_kyle_rayner_power_2_rank	Green Lantern Kyle Rayner - Rank Sledgehammer (presumido = GL) | Green Lantern (Kyle Rayner): power 2: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A605D	u8	green_lantern_kyle_rayner_power_3_rank	Green Lantern Kyle Rayner - Rank Protection Dome (presumido = GL) | Green Lantern (Kyle Rayner): power 3: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A6068	u8	green_lantern_kyle_rayner_power_4_rank	Green Lantern Kyle Rayner - Rank Grinder (presumido = GL) | Green Lantern (Kyle Rayner): power 4: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A6073	u8	green_lantern_kyle_rayner_power_5_rank	Green Lantern Kyle Rayner - Rank Combat | Green Lantern (Kyle Rayner): power 5: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A607E	u8	green_lantern_kyle_rayner_power_6_rank	Green Lantern Kyle Rayner - Rank Health | Green Lantern (Kyle Rayner): power 6: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A6089	u8	green_lantern_kyle_rayner_power_7_rank	Green Lantern Kyle Rayner - Rank Energy | Green Lantern (Kyle Rayner): power 7: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A6094	u8	green_lantern_kyle_rayner_power_8_rank	Green Lantern Kyle Rayner - Rank Recovery | Green Lantern (Kyle Rayner): power 8: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A60A0	u8	green_lantern_hal_jordan_locked	Green Lantern Hal Jordan - bloqueado (1) / liberado (0) | Hero data: Green Lantern (Hal Jordan); +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5...	confirmado	mapa.txt+notas_codigo.txt
+0x003A60A1	u8	green_lantern_hal_jordan_skins	Green Lantern Hal Jordan - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A60A2	u8	green_lantern_hal_jordan_newest_skin	Green Lantern Hal Jordan - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A60A3	u8	green_lantern_hal_jordan_level	Green Lantern Hal Jordan - Nivel | Green Lantern (Hal Jordan): level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A60A4	u8	green_lantern_hal_jordan_power_points	Green Lantern Hal Jordan - Pontos de poder | Green Lantern (Hal Jordan): power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A60A8	f32	green_lantern_hal_jordan_xp_current	Green Lantern Hal Jordan - XP no nivel atual	confirmado	mapa.txt
+0x003A60AC	f32	green_lantern_hal_jordan_xp_to_next_level	Green Lantern Hal Jordan - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A60B0	f32	green_lantern_hal_jordan_xp_total	Green Lantern Hal Jordan - XP total	confirmado	mapa.txt
+0x003A60B4	u8	green_lantern_hal_jordan_power_0_rank	Green Lantern Hal Jordan - Rank Plasma Bolt (presumido = GL) | Green Lantern (Hal Jordan): power 0: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A60BF	u8	green_lantern_hal_jordan_power_1_rank	Green Lantern Hal Jordan - Rank Detention (presumido = GL) | Green Lantern (Hal Jordan): power 1: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A60CA	u8	green_lantern_hal_jordan_power_2_rank	Green Lantern Hal Jordan - Rank Sledgehammer (presumido = GL) | Green Lantern (Hal Jordan): power 2: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A60D5	u8	green_lantern_hal_jordan_power_3_rank	Green Lantern Hal Jordan - Rank Protection Dome (presumido = GL) | Green Lantern (Hal Jordan): power 3: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A60E0	u8	green_lantern_hal_jordan_power_4_rank	Green Lantern Hal Jordan - Rank Grinder (presumido = GL) | Green Lantern (Hal Jordan): power 4: rank (0-5)	hipotese	mapa.txt+notas_codigo.txt
+0x003A60EB	u8	green_lantern_hal_jordan_power_5_rank	Green Lantern Hal Jordan - Rank Combat | Green Lantern (Hal Jordan): power 5: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A60F6	u8	green_lantern_hal_jordan_power_6_rank	Green Lantern Hal Jordan - Rank Health | Green Lantern (Hal Jordan): power 6: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A6101	u8	green_lantern_hal_jordan_power_7_rank	Green Lantern Hal Jordan - Rank Energy | Green Lantern (Hal Jordan): power 7: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A610C	u8	green_lantern_hal_jordan_power_8_rank	Green Lantern Hal Jordan - Rank Recovery | Green Lantern (Hal Jordan): power 8: rank (0-5)	confirmado	mapa.txt+notas_codigo.txt
+0x003A6118	u8	green_arrow_locked	Green Arrow - bloqueado (1) / liberado (0) | Hero data: Green Arrow; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7 Speed (0 =...	confirmado	mapa.txt+notas_codigo.txt
+0x003A6119	u8	green_arrow_skins	Green Arrow - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A611A	u8	green_arrow_newest_skin	Green Arrow - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A611B	u8	green_arrow_level	Green Arrow - Nivel | Green Arrow: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A611C	u8	green_arrow_power_points	Green Arrow - Pontos de poder | Green Arrow: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A6120	f32	green_arrow_xp_current	Green Arrow - XP no nivel atual	confirmado	mapa.txt
+0x003A6124	f32	green_arrow_xp_to_next_level	Green Arrow - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A6128	f32	green_arrow_xp_total	Green Arrow - XP total	confirmado	mapa.txt
+0x003A612C	u8	green_arrow_power_0_rank	Green Arrow: power 0: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6137	u8	green_arrow_power_1_rank	Green Arrow: power 1: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6142	u8	green_arrow_power_2_rank	Green Arrow: power 2: rank (0-5)	confirmado	notas_codigo.txt
+0x003A614D	u8	green_arrow_power_3_rank	Green Arrow: power 3: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6158	u8	green_arrow_power_4_rank	Green Arrow: power 4: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6163	u8	green_arrow_power_5_rank	Green Arrow: power 5: rank (0-5)	confirmado	notas_codigo.txt
+0x003A616E	u8	green_arrow_power_6_rank	Green Arrow: power 6: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6179	u8	green_arrow_power_7_rank	Green Arrow: power 7: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6184	u8	green_arrow_power_8_rank	Green Arrow: power 8: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6190	u8	aquaman_locked	Aquaman - bloqueado (1) / liberado (0) | Hero data: Aquaman; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7 Speed (0 = empty);...	confirmado	mapa.txt+notas_codigo.txt
+0x003A6191	u8	aquaman_skins	Aquaman - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A6192	u8	aquaman_newest_skin	Aquaman - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A6193	u8	aquaman_level	Aquaman - Nivel | Aquaman: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A6194	u8	aquaman_power_points	Aquaman - Pontos de poder | Aquaman: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A6198	f32	aquaman_xp_current	Aquaman - XP no nivel atual	confirmado	mapa.txt
+0x003A619C	f32	aquaman_xp_to_next_level	Aquaman - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A61A0	f32	aquaman_xp_total	Aquaman - XP total	confirmado	mapa.txt
+0x003A61A4	u8	aquaman_power_0_rank	Aquaman: power 0: rank (0-5)	confirmado	notas_codigo.txt
+0x003A61AF	u8	aquaman_power_1_rank	Aquaman: power 1: rank (0-5)	confirmado	notas_codigo.txt
+0x003A61BA	u8	aquaman_power_2_rank	Aquaman: power 2: rank (0-5)	confirmado	notas_codigo.txt
+0x003A61C5	u8	aquaman_power_3_rank	Aquaman: power 3: rank (0-5)	confirmado	notas_codigo.txt
+0x003A61D0	u8	aquaman_power_4_rank	Aquaman: power 4: rank (0-5)	confirmado	notas_codigo.txt
+0x003A61DB	u8	aquaman_power_5_rank	Aquaman: power 5: rank (0-5)	confirmado	notas_codigo.txt
+0x003A61E6	u8	aquaman_power_6_rank	Aquaman: power 6: rank (0-5)	confirmado	notas_codigo.txt
+0x003A61F1	u8	aquaman_power_7_rank	Aquaman: power 7: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6208	u8	hawkgirl_locked	Hawkgirl - bloqueado (1) / liberado (0) | Hero data: Hawkgirl; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7 Speed (0 = empty)...	confirmado	mapa.txt+notas_codigo.txt
+0x003A6209	u8	hawkgirl_skins	Hawkgirl - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A620A	u8	hawkgirl_newest_skin	Hawkgirl - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A620B	u8	hawkgirl_level	Hawkgirl - Nivel | Hawkgirl: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A620C	u8	hawkgirl_power_points	Hawkgirl - Pontos de poder | Hawkgirl: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A6210	f32	hawkgirl_xp_current	Hawkgirl - XP no nivel atual	confirmado	mapa.txt
+0x003A6214	f32	hawkgirl_xp_to_next_level	Hawkgirl - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A6218	f32	hawkgirl_xp_total	Hawkgirl - XP total	confirmado	mapa.txt
+0x003A621C	u8	hawkgirl_power_0_rank	Hawkgirl: power 0: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6227	u8	hawkgirl_power_1_rank	Hawkgirl: power 1: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6232	u8	hawkgirl_power_2_rank	Hawkgirl: power 2: rank (0-5)	confirmado	notas_codigo.txt
+0x003A623D	u8	hawkgirl_power_3_rank	Hawkgirl: power 3: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6248	u8	hawkgirl_power_4_rank	Hawkgirl: power 4: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6253	u8	hawkgirl_power_5_rank	Hawkgirl: power 5: rank (0-5)	confirmado	notas_codigo.txt
+0x003A625E	u8	hawkgirl_power_6_rank	Hawkgirl: power 6: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6269	u8	hawkgirl_power_7_rank	Hawkgirl: power 7: rank (0-5)	confirmado	notas_codigo.txt
+0x003A6280	u8	huntress_locked	Huntress - bloqueado (1) / liberado (0) | Hero data: Huntress; +0x00 = locked flag; +0x01 = skins owned; +0x03 = level (max 20); +0x04 = power points; +0x08 = XP (float); +0x0c = XP to next level (float); +0x10 = total XP (float); +0x14 + 0x0b*N = power N (0-8): rank (0-5), then 5 Boost slots of (type, quality); Slot type: 2 Damage, 3 Duration, 4 Efficiency, 5 Luck, 6 Range, 7 Speed (0 = empty)...	confirmado	mapa.txt+notas_codigo.txt
+0x003A6281	u8	huntress_skins	Huntress - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	confirmado	mapa.txt
+0x003A6282	u8	huntress_newest_skin	Huntress - ultima skin comprada? (marcador de novo; 255 = nenhuma)	confirmado	mapa.txt
+0x003A6283	u8	huntress_level	Huntress - Nivel | Huntress: level (max 20)	confirmado	mapa.txt+notas_codigo.txt
+0x003A6284	u8	huntress_power_points	Huntress - Pontos de poder | Huntress: power points	confirmado	mapa.txt+notas_codigo.txt
+0x003A6288	f32	huntress_xp_current	Huntress - XP no nivel atual	confirmado	mapa.txt
+0x003A628C	f32	huntress_xp_to_next_level	Huntress - XP p/ proximo nivel	confirmado	mapa.txt
+0x003A6290	f32	huntress_xp_total	Huntress - XP total	confirmado	mapa.txt
+0x003A6294	u8	huntress_power_0_rank	Huntress: power 0: rank (0-5)	confirmado	notas_codigo.txt
+0x003A629F	u8	huntress_power_1_rank	Huntress: power 1: rank (0-5)	confirmado	notas_codigo.txt
+0x003A62AA	u8	huntress_power_2_rank	Huntress: power 2: rank (0-5)	confirmado	notas_codigo.txt
+0x003A62B5	u8	huntress_power_3_rank	Huntress: power 3: rank (0-5)	confirmado	notas_codigo.txt
+0x003A62C0	u8	huntress_power_4_rank	Huntress: power 4: rank (0-5)	confirmado	notas_codigo.txt
+0x003A62CB	u8	huntress_power_5_rank	Huntress: power 5: rank (0-5)	confirmado	notas_codigo.txt
+0x003A62D6	u8	huntress_power_6_rank	Huntress: power 6: rank (0-5)	confirmado	notas_codigo.txt
+0x003A62E1	u8	huntress_power_7_rank	Huntress: power 7: rank (0-5)	confirmado	notas_codigo.txt
+0x003A62F8	u8	hero_13_locked	Heroi 13 - bloqueado (1) / liberado (0)	hipotese	mapa.txt
+0x003A62F9	u8	hero_13_skins	Heroi 13 - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	hipotese	mapa.txt
+0x003A62FA	u8	hero_13_newest_skin	Heroi 13 - ultima skin comprada? (marcador de novo; 255 = nenhuma)	hipotese	mapa.txt
+0x003A62FB	u8	hero_13_level	Heroi 13 - Nivel	hipotese	mapa.txt
+0x003A62FC	u8	hero_13_power_points	Heroi 13 - Pontos de poder	hipotese	mapa.txt
+0x003A6300	f32	hero_13_xp_current	Heroi 13 - XP no nivel atual	hipotese	mapa.txt
+0x003A6304	f32	hero_13_xp_to_next_level	Heroi 13 - XP p/ proximo nivel	hipotese	mapa.txt
+0x003A6308	f32	hero_13_xp_total	Heroi 13 - XP total	hipotese	mapa.txt
+0x003A6370	u8	hero_14_locked	Heroi 14 - bloqueado (1) / liberado (0)	hipotese	mapa.txt
+0x003A6371	u8	hero_14_skins	Heroi 14 - skins (bits 4-7 compradas: b4 padrao b5 skin1 b6 skin2 b7 skin3; bits 0-3 skin em uso: 0 padrao 1-3)	hipotese	mapa.txt
+0x003A6372	u8	hero_14_newest_skin	Heroi 14 - ultima skin comprada? (marcador de novo; 255 = nenhuma)	hipotese	mapa.txt
+0x003A6373	u8	hero_14_level	Heroi 14 - Nivel	hipotese	mapa.txt
+0x003A6374	u8	hero_14_power_points	Heroi 14 - Pontos de poder	hipotese	mapa.txt
+0x003A6378	f32	hero_14_xp_current	Heroi 14 - XP no nivel atual	hipotese	mapa.txt
+0x003A637C	f32	hero_14_xp_to_next_level	Heroi 14 - XP p/ proximo nivel	hipotese	mapa.txt
+0x003A6380	f32	hero_14_xp_total	Heroi 14 - XP total	hipotese	mapa.txt
+0x003A63E8	u8	unlockables_shop_martian_manhunter_true_form_skin	Loja - comprado: skin Martian Manhunter True Form (15 shields) | Unlockables shop: Martian Manhunter True Form skin (15) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63E9	u8	unlockables_shop_flash_jay_garrick_skin	Loja - comprado: skin Flash Jay Garrick (21 shields) | Unlockables shop: Flash Jay Garrick skin (21) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63EA	u8	unlockables_shop_green_lantern_retro_skin	Loja - comprado: skin Green Lantern retro (23 shields) | Unlockables shop: Green Lantern Retro skin (23) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63EB	u8	unlockables_shop_zatanna_classic_blue_skin	Loja - comprado: skin Zatanna Classic Blue (25 shields) | Unlockables shop: Zatanna Classic Blue skin (25) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63EC	u8	unlockables_shop_aquaman	Loja - comprado: Aquaman (27 shields) | Unlockables shop: Aquaman (27) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63ED	u8	unlockables_shop_martian_manhunter_modern_look_skin	Loja - comprado: skin Martian Manhunter Modern Look (29 shields) | Unlockables shop: Martian Manhunter Modern Look skin (29) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63EE	u8	unlockables_shop_green_lantern_bald_skin	Loja - comprado: skin Green Lantern Bald (30 shields) | Unlockables shop: Green Lantern Bald skin (30) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63EF	u8	unlockables_shop_superman_recovery_suit_skin	Loja - comprado: skin Superman Recovery Suit (32 shields) | Unlockables shop: Superman Recovery Suit skin (32) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F0	u8	unlockables_shop_zatanna_identity_crisis_skin	Loja - comprado: skin Zatanna Identity Crisis (38 shields) | Unlockables shop: Zatanna Identity Crisis skin (38) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F1	u8	unlockables_shop_wonder_woman_toga_skin	Loja - comprado: skin Wonder Woman Toga (44 shields) | Unlockables shop: Wonder Woman Toga skin (44) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F2	u8	unlockables_shop_flash_wally_west_skin	Loja - comprado: skin Flash Wally West (48 shields) | Unlockables shop: Flash Wally West skin (48) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F3	u8	unlockables_shop_huntress	Loja - comprado: Huntress (53 shields) | Unlockables shop: Huntress (53) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F4	u8	unlockables_shop_green_lantern_kyle_rayner	Loja - comprado: Green Lantern Kyle Rayner (55 shields) | Unlockables shop: Green Lantern Kyle Rayner (55) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F5	u8	unlockables_shop_batman_classic_blue_skin	Loja - comprado: skin Batman Classic Blue (59 shields) | Unlockables shop: Batman Classic Blue skin (59) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F6	u8	unlockables_shop_wonder_woman_biker_style_skin	Loja - comprado: skin Wonder Woman Biker Style (61 shields) | Unlockables shop: Wonder Woman Biker Style skin (61) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F7	u8	unlockables_shop_superman_earth_2_skin	Loja - comprado: skin Superman Earth 2 (65 shields) | Unlockables shop: Superman Earth 2 skin (65) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F8	u8	unlockables_shop_hawkgirl	Loja - comprado: Hawkgirl (70 shields) | Unlockables shop: Hawkgirl (70) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63F9	u8	unlockables_shop_batman_infiltration_suit_skin	Loja - comprado: skin Batman Infiltration Suit (74 shields) | Unlockables shop: Batman Infiltration Suit skin (74) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63FA	u8	unlockables_shop_green_arrow	Loja - comprado: Green Arrow (76 shields) | Unlockables shop: Green Arrow (76) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63FB	u8	unlockables_shop_green_lantern_hal_jordan	Loja - comprado: Green Lantern Hal Jordan (84 shields) | Unlockables shop: Green Lantern Hal Jordan (84) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003A63FC	u8	unlockables_shop_superman_kandor_skin	Loja - comprado: skin Superman Kandor (91 shields) | Unlockables shop: Superman Kandor skin (91) shields - 1 = bought (written when leaving the shop)	confirmado	mapa.txt+notas_codigo.txt
+0x003F6E40	u32	debug_infinite_energy	Energia infinita (debug, nunca gravado; 0)	confirmado	mapa.txt
+0x003F6E44	u32	debug_invincibility	Invencibilidade (debug, nunca gravado; 0)	confirmado	mapa.txt
+0x003F6F50	u32	stage_load_counter	Contador de CARREGAMENTOS DE FASE (sobe 1 a cada fase carregada, inclusive a recarga do game over | Stage load counter (+1 on every stage load, including the reload after a game over)	confirmado	mapa.txt+notas_codigo.txt
+0x003F731C	u8	not_two_player_flag_a	NAO e modo 2 jogadores: alterna 0/1 dentro do quadro e vale 0 nos savestates de 2P (96-99)	hipotese	mapa.txt
+0x003F7604	u32	difficulty	Dificuldade (1 = Easy, 2 = Medium, 3 = Hard, 4 = Elite, 5 = Superhero) | Difficulty; 1 = Easy; 2 = Medium; 3 = Hard; 4 = Elite; 5 = Superhero	confirmado	mapa.txt+notas_codigo.txt
+0x003F786C	u8	in_a_menu	Em menu (1 = pausa e TODOS os submenus: boosts, equipar, power, bio, log, loja; 0 = jogando). | In a menu; 0 = gameplay; 1 = pause menu and all sub-menus (Boosts, Power, Bio, Log, Unlockables); Drops to 0 for ~3 s while switching screens	confirmado	mapa.txt+notas_codigo.txt
+0x003FA19C	u32	game_completed_candidate_a	Jogo zerado / Elite+Superhero liberados (0 antes, 1 depois dos creditos) - candidato	hipotese	mapa.txt
+0x003FA214	u32	new_game_continued_play_flag	Continued Play (0 na 1a partida, 1 na Continued Play) - CONFUNDIDO com dificuldade Superhero (so 1 savestate) | New Game + (Continued Play) flag; 0 = first playthrough; 1 = Continued Play	hipotese	mapa.txt+notas_codigo.txt
+0x003FAB48	u32	game_completed_candidate_b	Jogo zerado / Elite+Superhero liberados - candidato (liga junto com 0x3FA19C)	hipotese	mapa.txt
+0x003FABCC	u32	heroes_standing	Herois de pe (2 = os dois, 1 = um caido, 0 = GAME OVER - confirmado em 1P e 2P; copias em 0x3FABD0 e 0x3FABD4) | Heroes standing; 2 = both; 1 = one knocked out; 0 = game over (stage reloads ~4 s later)	confirmado	mapa.txt+notas_codigo.txt
+0x003FABF0	u32	number_of_human_players	Numero de jogadores HUMANOS (1 / 2): 2 so com o 2o controle jogando; volta a 1 se o player 2 desconectar | Number of human players; 1 = one player (also when player 2 disconnects and the AI takes over); 2 = two players	confirmado	mapa.txt+notas_codigo.txt
+0x003FABF4	u32	human_players_with_a_hero_standing	Jogadores humanos com heroi de pe (2P: cai 1 por jogador caido; 1P: fica 1 enquanto um dos dois | Human players with a hero standing (0 = game over)	confirmado	mapa.txt+notas_codigo.txt
+0x003FAC30	u16	left_hero_down_timer	Temporizador do heroi da esquerda (240 -> 0 em ~4 s apos cair; 180 ao voltar)	confirmado	mapa.txt
+0x003FAC32	u16	right_hero_down_timer	Temporizador do heroi da direita (240 -> 0 em ~4 s apos cair; 180 ao voltar)	confirmado	mapa.txt
+0x003FAC4C	u8	main_pause_screen_open	Menu de pausa aberto (1 = tela de pausa; 0 = jogando, submenus, titulo) | Main pause screen open (0 in sub-menus)	confirmado	mapa.txt+notas_codigo.txt
+0x003FACB8	u32	left_hero_down	Heroi da ESQUERDA caido (1 = sim; PISCA 1 em derrubadas sem morte (visto ao vivo) - usar vida 0 ou 0x3FABCC)	confirmado	mapa.txt
+0x003FACBC	u32	right_hero_down	Heroi da DIREITA caido (1 = sim; PISCA 1 em derrubadas sem morte (visto ao vivo) - usar vida 0 ou 0x3FABCC)	confirmado	mapa.txt
+0x003FAD40	u32	hud_target_health_bar_node	Ponteiro -> no de lista; [no+0xC] = ATOR do inimigo atingido (10/10 capturas em estados/alvo) | HUD target health bar node; [this + 0xc] = enemy actor shown in the bar; Enemy actor (class 0x3c2ca0): +0x444 = health (float), +0x180 = AI script, +0x480 = Time Shift scale	confirmado	mapa.txt+notas_codigo.txt
+0x003FAD8C	u32	inventory_number_of_entries_in_the_list	Inventario - numero de itens na lista (contador) | Inventory: number of entries in the list at 0x575dd0	confirmado	mapa.txt+notas_codigo.txt
+0x003FAF78	u32	stage_counter_unknown	Contador da fase (11 na Storage Area e3l4, 7 na e3l3): cai 1 de vez em quando perto de explosoes	hipotese	mapa.txt
+0x003FB004	u32	game_completed_candidate_c	Jogo zerado / Elite+Superhero liberados - candidato (liga junto com 0x3FA19C)	hipotese	mapa.txt
+0x003FB114	u8	not_two_player_flag_b	NAO e modo 2 jogadores: muda o tempo todo (0-15) e vale 0 nos savestates de 2P	hipotese	mapa.txt
+0x003FB1C8	u8	controlling_right_hero	Controlando o heroi da DIREITA (1 = sim)	confirmado	mapa.txt
+0x003FB1C9	u8	controlling_left_hero	Controlando o heroi da ESQUERDA (1 = sim)	confirmado	mapa.txt
+0x003FBB98	u32	boss_health_bar_node	Ponteiro -> no; [no+0xC] = ATOR DO CHEFE da barra de vida fixa (0 sem chefe). Visto: Control Room Doors	confirmado	mapa.txt
+0x004C0120	u8	active_cheats	Cheats ativos (bits: 0 one-hit, 1 invencivel, 2 energia, 3 todos herois, 4 dano x2, 5 unlock all, 6 menos dano, 7 max abilities)	confirmado	mapa.txt
+0x00575DD0	u16	inventory_item_1_code	Inventario - item 1 - codigo (0x2A = shields) | Inventory list: 33 entries of (16-bit item code, 16-bit quantity), compacted (no fixed slots); Boost code = 7 * type + (quality - 1); types: 0 Luck, 1 Speed, 2 Efficiency, 3 Duration, 4 Range, 5 Damage; 0x2a = Shields	confirmado	mapa.txt+notas_codigo.txt
+0x00575DD2	u16	inventory_item_1_quantity	Inventario - item 1 - quantidade | Inventory entry 1/33: quantity	confirmado	mapa.txt+notas_codigo.txt
+0x00575DD4	u16	inventory_item_2_code	Inventario - item 2 - codigo	confirmado	mapa.txt
+0x00575DD6	u16	inventory_item_2_quantity	Inventario - item 2 - quantidade | Inventory entry 2/33: quantity	confirmado	mapa.txt+notas_codigo.txt
+0x00575DD8	u16	inventory_item_3_code	Inventario - item 3 - codigo	confirmado	mapa.txt
+0x00575DDA	u16	inventory_item_3_quantity	Inventario - item 3 - quantidade | Inventory entry 3/33: quantity	confirmado	mapa.txt+notas_codigo.txt
+0x00575DDC	u16	inventory_item_4_code	Inventario - item 4 - codigo	confirmado	mapa.txt
+0x00575DDE	u16	inventory_item_4_quantity	Inventario - item 4 - quantidade | Inventory entry 4/33: quantity	confirmado	mapa.txt+notas_codigo.txt
+0x00575DE2	u16	inventory_item_5_quantity	Inventory entry 5/33: quantity	confirmado	notas_codigo.txt
+0x00575DE6	u16	inventory_item_6_quantity	Inventory entry 6/33: quantity	confirmado	notas_codigo.txt
+0x00575DEA	u16	inventory_item_7_quantity	Inventory entry 7/33: quantity	confirmado	notas_codigo.txt
+0x00575DEE	u16	inventory_item_8_quantity	Inventory entry 8/33: quantity	confirmado	notas_codigo.txt
+0x00575DF2	u16	inventory_item_9_quantity	Inventory entry 9/33: quantity	confirmado	notas_codigo.txt
+0x00575DF6	u16	inventory_item_10_quantity	Inventory entry 10/33: quantity	confirmado	notas_codigo.txt
+0x00575DFA	u16	inventory_item_11_quantity	Inventory entry 11/33: quantity	confirmado	notas_codigo.txt
+0x00575DFE	u16	inventory_item_12_quantity	Inventory entry 12/33: quantity	confirmado	notas_codigo.txt
+0x00575E02	u16	inventory_item_13_quantity	Inventory entry 13/33: quantity	confirmado	notas_codigo.txt
+0x00575E06	u16	inventory_item_14_quantity	Inventory entry 14/33: quantity	confirmado	notas_codigo.txt
+0x00575E0A	u16	inventory_item_15_quantity	Inventory entry 15/33: quantity	confirmado	notas_codigo.txt
+0x00575E0E	u16	inventory_item_16_quantity	Inventory entry 16/33: quantity	confirmado	notas_codigo.txt
+0x00575E12	u16	inventory_item_17_quantity	Inventory entry 17/33: quantity	confirmado	notas_codigo.txt
+0x00575E16	u16	inventory_item_18_quantity	Inventory entry 18/33: quantity	confirmado	notas_codigo.txt
+0x00575E1A	u16	inventory_item_19_quantity	Inventory entry 19/33: quantity	confirmado	notas_codigo.txt
+0x00575E1E	u16	inventory_item_20_quantity	Inventory entry 20/33: quantity	confirmado	notas_codigo.txt
+0x00575E22	u16	inventory_item_21_quantity	Inventory entry 21/33: quantity	confirmado	notas_codigo.txt
+0x00575E26	u16	inventory_item_22_quantity	Inventory entry 22/33: quantity	confirmado	notas_codigo.txt
+0x00575E2A	u16	inventory_item_23_quantity	Inventory entry 23/33: quantity	confirmado	notas_codigo.txt
+0x00575E2E	u16	inventory_item_24_quantity	Inventory entry 24/33: quantity	confirmado	notas_codigo.txt
+0x00575E32	u16	inventory_item_25_quantity	Inventory entry 25/33: quantity	confirmado	notas_codigo.txt
+0x00575E36	u16	inventory_item_26_quantity	Inventory entry 26/33: quantity	confirmado	notas_codigo.txt
+0x00575E3A	u16	inventory_item_27_quantity	Inventory entry 27/33: quantity	confirmado	notas_codigo.txt
+0x00575E3E	u16	inventory_item_28_quantity	Inventory entry 28/33: quantity	confirmado	notas_codigo.txt
+0x00575E42	u16	inventory_item_29_quantity	Inventory entry 29/33: quantity	confirmado	notas_codigo.txt
+0x00575E46	u16	inventory_item_30_quantity	Inventory entry 30/33: quantity	confirmado	notas_codigo.txt
+0x00575E4A	u16	inventory_item_31_quantity	Inventory entry 31/33: quantity	confirmado	notas_codigo.txt
+0x00575E4E	u16	inventory_item_32_quantity	Inventory entry 32/33: quantity	confirmado	notas_codigo.txt
+0x00575E52	u16	inventory_item_33_quantity	Inventory entry 33/33: quantity	confirmado	notas_codigo.txt
+0x005ADD48	u32	current_stage_file	Fase carregada - 4 primeiros chars (e1l1 = 0x316C3165, e1l2 = 0x326C3165, e1l3 = 0x336C3165, e1l4 = 0x346C3165, e1l6 = 0x366C3165, e1l7 = 0x376C3165, e2l1 = 0x316C3265) | Current stage file (first 4 ASCII chars of the .lmp name); 0x00000000 = Booting (before the title); 0x72746e69 = Title screen / main menu (intro.lmp); 0x72747461 = Title screen demo (attract.lmp); 0x72616863 = Hero select (cha...	confirmado	mapa.txt+notas_codigo.txt
+0x005ADD49	u8	stage_key_used_by_rich_presence	Fase carregada - episodio (ASCII: 0x31 = 1; eps. 10/11 = 1 + 0/1 em 0x5ADD4A). Como u32 = chave da area no Rich Presence | Stage key used by Rich Presence (4 ASCII chars after the 'e', e.g. '1l1a', '2l3.', '10l1'); As 8-bit: episode digit (ASCII '1'-'9'; Episodes 10/11 = '1' followed by '0'/'1' at 0x5add4a)	confirmado	mapa.txt+notas_codigo.txt
+0x005ADD4B	u8	stage_level_char	Fase carregada - level (ASCII: 0x31 = '1', 0x32 = '2', 0x33 = '3')	confirmado	mapa.txt
+0x005ADD4C	u8	stage_file_5th_char	Fase carregada - sub-fase (0x61 'a', 0x62 'b', 0x2E '.' = sem letra) | Stage file 5th char; Episodes 1-9: sub-stage letter (0x61 'a', 0x62 'b', 0x63 'c', 0x2e '.' = none); Episodes 10-11: stage number (ASCII '1'-'5')	confirmado	mapa.txt+notas_codigo.txt
+0x0066794C	u8	difficulty_checkpoint_copy	Dificuldade - copia do CHECKPOINT (bloco 0x667940): igual a 0x3F7604 em 9 savestates (Easy/Medium/	confirmado	mapa.txt
+0x00667B7C	u8	hero_table_snapshot	Snapshot da tabela de herois (inicio da fase/checkpoint?) - mesmo formato de 0x3A5CE0	hipotese	mapa.txt
+0x006973E0	f32	effect_intensity	Efeito - abertura/intensidade (sobe 2 -> 59 em ~1 s ao ativar)	hipotese	mapa.txt
+0x006973FC	u32	continuous_effect_active	Efeito continuo ativo (1 = algum efeito; NAO separa Time Shift de Protect quando os dois estao ativos)	confirmado	mapa.txt
+0x006C2D60	u8	hero_on_the_field_left_side	Jogador Esq - Heroi em campo (indice 0-14 da tabela de herois: 0 Superman, 1 MM, 2 Batman, 6 Zatanna...) | Hero on the field (left side); 0x00 = Superman; 0x01 = Martian Manhunter; 0x02 = Batman; 0x03 = Wonder Woman; 0x04 = Flash; 0x05 = Green Lantern (John Stewart); 0x06 = Zatanna; 0x07 = Green Lantern (Kyle Rayner); 0x08 = Green Lantern (Hal Jordan); 0x09 = Green Arrow; 0x0a = Aquaman; 0x0b =...	confirmado	mapa.txt+notas_codigo.txt
+0x006C2D64	u8	left_player_hero_level	Jogador Esq - Nivel REAL do heroi em campo (copia em 0x6C2D65); o jogo usa este ao subir de nivel	confirmado	mapa.txt
+0x006C2D66	u8	left_player_super_meter	Jogador Esq - Barra de super (0..100)	confirmado	mapa.txt
+0x006C2D6C	f32	left_player_health	Jogador Esq - Vida	confirmado	mapa.txt
+0x006C2D70	f32	left_player_max_health	Jogador Esq - Vida maxima (sobe com boosts no poder Health)	hipotese	mapa.txt
+0x006C2D74	f32	left_player_shown_health	Jogador Esq - Vida exibida na barra (anima ate a vida atual)	hipotese	mapa.txt
+0x006C2DA4	f32	left_player_energy	Jogador Esq - Energia	confirmado	mapa.txt
+0x006C2DA8	f32	left_player_max_energy	Jogador Esq - Energia maxima	hipotese	mapa.txt
+0x006C2DCC	Actor *	hero_actor_of_the_left_player	Hero actor of the left player (class 0x3b67d8); +0x7a4 = holding an object from the scenery (1 = holding, 0 = empty hands)	confirmado	notas_codigo.txt
+0x006C2DD0	u32	left_player_ai_pointer	Jogador Esq - ponteiro de IA (0 = controlado pelo jogador)	hipotese	mapa.txt
+0x006C2E18	u8	hero_on_the_field_right_side	Jogador Dir - Heroi em campo (indice 0-14 da tabela de herois) | Hero on the field (right side); 0x00 = Superman; 0x01 = Martian Manhunter; 0x02 = Batman; 0x03 = Wonder Woman; 0x04 = Flash; 0x05 = Green Lantern (John Stewart); 0x06 = Zatanna; 0x07 = Green Lantern (Kyle Rayner); 0x08 = Green Lantern (Hal Jordan); 0x09 = Green Arrow; 0x0a = Aquaman; 0x0b = Hawkgirl; 0x0c = Huntress	confirmado	mapa.txt+notas_codigo.txt
+0x006C2E1C	u8	right_player_hero_level	Jogador Dir - Nivel REAL do heroi em campo (copia em 0x6C2E1D); o jogo usa este ao subir de nivel	confirmado	mapa.txt
+0x006C2E1E	u8	right_player_super_meter	Jogador Dir - Barra de super (0..100)	confirmado	mapa.txt
+0x006C2E24	f32	right_player_health	Jogador Dir - Vida	confirmado	mapa.txt
+0x006C2E28	f32	right_player_max_health	Jogador Dir - Vida maxima	hipotese	mapa.txt
+0x006C2E2C	f32	right_player_shown_health	Jogador Dir - Vida exibida na barra	hipotese	mapa.txt
+0x006C2E5C	f32	right_player_energy	Jogador Dir - Energia	confirmado	mapa.txt
+0x006C2E60	f32	right_player_max_energy	Jogador Dir - Energia maxima	hipotese	mapa.txt
+0x006C2E84	Actor *	hero_actor_of_the_right_player	Hero actor of the right player (class 0x3b67d8); +0x7a4 = holding an object from the scenery (1 = holding, 0 = empty hands)	confirmado	notas_codigo.txt
+0x006C2E88	u32	right_player_ai_pointer	Jogador Dir - ponteiro de IA (0 = controlado pelo jogador)	hipotese	mapa.txt
+0x006C349C	f32	left_hero_ai_range	IA do heroi da esquerda - distancia/alcance do modo (72 neutro, 96 atacar, 48 seguir)	confirmado	mapa.txt
+0x006C34A0	u32	left_hero_ai_mode	IA do heroi da esquerda - modo (0 = neutro, 1 = atacar, 2 = seguir)	confirmado	mapa.txt
+0x006C3698	f32	right_hero_ai_range	IA do heroi da direita - distancia/alcance do modo (72 neutro, 96 atacar, 48 seguir)	confirmado	mapa.txt
+0x006C369C	u32	right_hero_ai_mode	IA do heroi da direita - modo (0 = neutro, 1 = atacar, 2 = seguir)	confirmado	mapa.txt
+0x014F40BC	u32	e3l5_panels_remaining	e3l5 - PAINEIS RESTANTES (2 -> 1 -> 0). So cai com o codigo CERTO; volta a 2 no game over; ~0,2 s em 0	confirmado	mapa.txt
+0x01DF3EE2	u16	discarded_not_health	NAO e vida: alterna 111/479 sozinho (descartar)	hipotese	mapa.txt
+0x01E263A2	u16	health_copy_candidate	Vida (Batman? Jogador Dir?) - copia?	hipotese	mapa.txt

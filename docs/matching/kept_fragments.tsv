@@ -1,0 +1,3 @@
+# nome	prova
+FUN_001b1908	função real: %hi/%lo(FUN_001b1908) em 0x001AF278/0x001AF284 apontam para o prólogo addiu $sp,$sp,-0x1D0; termina em b .L001B1998 (laço), por isso não há jr no fim
+FUN_001e45f8	função real: jal em 0x001E4360 chama a primeira instrução (lhu $v1,0x24($a0)) e o corpo termina em jr $ra; sem resto no começo, o pulo é só dificuldade de campos de bits

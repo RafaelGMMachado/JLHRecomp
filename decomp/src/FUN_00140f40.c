@@ -1,0 +1,6 @@
+extern void FUN_0013fb68(int, int);
+
+void FUN_00140f40(void)
+{
+    FUN_0013fb68(1, 0xFFFF);
+}

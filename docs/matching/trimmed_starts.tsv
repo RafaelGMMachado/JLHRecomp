@@ -1,0 +1,70 @@
+# antigo	novo	novo início	prova
+func_0011E9D0	func_0011E9F0	0x0011e9f0	0x0011E9D0..0x0011E9F0: 8 instr. de resto sem referência; %hi/%lo(func_0011E9D0 + 0x20) em 0x0011EDD8/0x0011EDE4
+func_0015E7B8	func_0015E7C8	0x0015e7c8	0x0015E7B8..0x0015E7C8: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B605C aponta para 0x0015E7C8
+func_00167EC0	func_00167EC8	0x00167ec8	0x00167EC0..0x00167EC8: 2 instr. de resto sem referência; %hi/%lo(func_00167EC0 + 0x8) em 0x00169B04/0x00169B10 (FUN_00169b00)
+func_00169498	func_001694A0	0x001694a0	0x00169498..0x001694A0: 2 instr. de resto sem referência; %hi/%lo(func_00169498 + 0x8) em 0x00169B44/0x00169B50 e 0x00169B94/0x00169BA0
+func_00169DC0	func_00169DD0	0x00169dd0	0x00169DC0..0x00169DD0: 4 instr. de resto sem referência; %hi/%lo(D_00169DD0) em 0x00169B14/0x00169B24
+func_001831C8	func_001831D8	0x001831d8	0x001831C8..0x001831D8: 4 instr. de resto sem referência; %hi/%lo(D_001831D8) em 0x00181C48/0x00181C60
+func_001A7578	func_001A7588	0x001a7588	0x001A7578..0x001A7588: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B747C aponta para 0x001A7588
+func_001B36E0	func_001B36E8	0x001b36e8	0x001B36E0..0x001B36E8: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B1068 aponta para 0x001B36E8
+func_001C1CC0	func_001C1CC8	0x001c1cc8	0x001C1CC0..0x001C1CC8: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B689C aponta para 0x001C1CC8
+func_001CA430	func_001CA438	0x001ca438	0x001CA430..0x001CA438: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B69B4 aponta para 0x001CA438
+func_001D3E00	func_001D3E08	0x001d3e08	0x001D3E00..0x001D3E08: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B7D2C aponta para 0x001D3E08
+func_001EAF40	func_001EAF48	0x001eaf48	0x001EAF40..0x001EAF48: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B8844 aponta para 0x001EAF48
+func_001F55B8	func_001F55C0	0x001f55c0	0x001F55B8..0x001F55C0: 2 instr. de resto sem referência; prólogo addiu $sp,$sp,-0x90 de corpo que termina em jr $ra; sem referência externa à entrada
+func_001F6B30	func_001F6B38	0x001f6b38	0x001F6B30..0x001F6B38: 2 instr. de resto sem referência; corpo coerente (sltiu $a1 + tabela jtbl_003DA580) que termina em jr $ra; sem referência externa à entrada
+func_001F6CA8	func_001F6CB0	0x001f6cb0	0x001F6CA8..0x001F6CB0: 2 instr. de resto sem referência; prólogo addiu $sp,$sp,-0x260 de corpo que termina em jr $ra; sem referência externa à entrada
+func_00274478	func_00274480	0x00274480	0x00274478..0x00274480: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003BD5BC aponta para 0x00274480
+func_00274C00	func_00274C10	0x00274c10	0x00274C00..0x00274C10: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003BD58C aponta para 0x00274C10
+func_00275E10	func_00275E18	0x00275e18	0x00275E10..0x00275E18: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B68D4 aponta para 0x00275E18
+func_00276DB8	func_00276DC0	0x00276dc0	0x00276DB8..0x00276DC0: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B697C aponta para 0x00276DC0
+func_00319C90	func_00319CA0	0x00319ca0	0x00319C90..0x00319CA0: 4 instr. de resto sem referência; %hi/%lo(D_00319CA0) em 0x0031948C/0x0031949C
+func_00326340	func_00326350	0x00326350	0x00326340..0x00326350: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003AA42C aponta para 0x00326350
+func_00380C40	func_00380C48	0x00380c48	0x00380C40..0x00380C48: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B18FC aponta para 0x00380C48
+func_003838B0	func_003838C0	0x003838c0	0x003838B0..0x003838C0: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B5684 aponta para 0x003838C0
+func_00383980	func_00383988	0x00383988	0x00383980..0x00383988: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B52EC aponta para 0x00383988
+func_00383CE0	func_00383CE8	0x00383ce8	0x00383CE0..0x00383CE8: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B47EC aponta para 0x00383CE8
+func_00383F98	func_00383FA0	0x00383fa0	0x00383F98..0x00383FA0: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B3C6C aponta para 0x00383FA0
+func_00383FB8	func_00383FC0	0x00383fc0	0x00383FB8..0x00383FC0: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B3BB4 aponta para 0x00383FC0
+func_00383FD8	func_00383FE0	0x00383fe0	0x00383FD8..0x00383FE0: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B3AFC aponta para 0x00383FE0
+func_00383FF8	func_00384000	0x00384000	0x00383FF8..0x00384000: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B3A44 aponta para 0x00384000
+func_00384018	func_00384020	0x00384020	0x00384018..0x00384020: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B39AC aponta para 0x00384020
+func_00384030	func_00384038	0x00384038	0x00384030..0x00384038: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B38D4 aponta para 0x00384038
+func_00384050	func_00384058	0x00384058	0x00384050..0x00384058: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B381C aponta para 0x00384058
+func_00384070	func_00384078	0x00384078	0x00384070..0x00384078: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B3764 aponta para 0x00384078
+func_003847B0	func_003847B8	0x003847b8	0x003847B0..0x003847B8: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B5E74 aponta para 0x003847B8
+func_003848F8	func_00384920	0x00384920	0x003848F8..0x00384920: 10 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B5B94 aponta para 0x00384920
+func_00384A90	func_00384A98	0x00384a98	0x00384A90..0x00384A98: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B5EEC aponta para 0x00384A98
+func_003860F0	func_00386120	0x00386120	0x003860F0..0x00386120: 12 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B603C aponta para 0x00386120
+func_00386A70	func_00386A78	0x00386a78	0x00386A70..0x00386A78: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B6594 aponta para 0x00386A78
+func_00386AC0	func_00386AC8	0x00386ac8	0x00386AC0..0x00386AC8: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B64DC aponta para 0x00386AC8
+func_00386B10	func_00386B18	0x00386b18	0x00386B10..0x00386B18: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B641C aponta para 0x00386B18
+func_003873D0	func_003873D8	0x003873d8	0x003873D0..0x003873D8: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B69A4 aponta para 0x003873D8
+func_003888B8	func_003888C8	0x003888c8	0x003888B8..0x003888C8: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B193C aponta para 0x003888C8
+func_0038AD48	func_0038AD50	0x0038ad50	0x0038AD48..0x0038AD50: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B723C aponta para 0x0038AD50
+func_0038ADB0	func_0038ADD8	0x0038add8	0x0038ADB0..0x0038ADD8: 10 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B7304 aponta para 0x0038ADD8
+func_0038D9E0	func_0038D9E8	0x0038d9e8	0x0038D9E0..0x0038D9E8: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B7E4C aponta para 0x0038D9E8
+func_0038DFB8	func_0038DFC8	0x0038dfc8	0x0038DFB8..0x0038DFC8: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B80AC aponta para 0x0038DFC8
+func_0038E1D0	func_0038E1D8	0x0038e1d8	0x0038E1D0..0x0038E1D8: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B8214 aponta para 0x0038E1D8
+func_0038E390	func_0038E398	0x0038e398	0x0038E390..0x0038E398: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B8C84 aponta para 0x0038E398
+func_0038E8E0	func_0038E8E8	0x0038e8e8	0x0038E8E0..0x0038E8E8: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B890C aponta para 0x0038E8E8
+func_0038E950	func_0038E958	0x0038e958	0x0038E950..0x0038E958: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B8EEC aponta para 0x0038E958
+func_0038EA28	func_0038EA38	0x0038ea38	0x0038EA28..0x0038EA38: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003B8D3C aponta para 0x0038EA38
+func_00394A18	func_00394A20	0x00394a20	0x00394A18..0x00394A20: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003BCEF4 aponta para 0x00394A20
+func_00395028	func_00395030	0x00395030	0x00395028..0x00395030: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003BDF64 aponta para 0x00395030
+func_00395B18	func_00395B28	0x00395b28	0x00395B18..0x00395B28: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003BE7CC aponta para 0x00395B28
+func_00396D90	func_00396D98	0x00396d98	0x00396D90..0x00396D98: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003BF534 aponta para 0x00396D98
+func_00397B40	func_00397B58	0x00397b58	0x00397B40..0x00397B58: 6 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003BEAAC aponta para 0x00397B58
+func_00398768	func_00398770	0x00398770	0x00398768..0x00398770: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C1784 aponta para 0x00398770
+func_00399300	func_00399308	0x00399308	0x00399300..0x00399308: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C24EC aponta para 0x00399308
+func_00399458	func_00399460	0x00399460	0x00399458..0x00399460: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C201C aponta para 0x00399460
+func_00399550	func_00399558	0x00399558	0x00399550..0x00399558: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C190C aponta para 0x00399558
+func_00399958	func_00399968	0x00399968	0x00399958..0x00399968: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C0754 aponta para 0x00399968
+func_003999F0	func_00399A00	0x00399a00	0x003999F0..0x00399A00: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C04B4 aponta para 0x00399A00
+func_0039ADC0	func_0039ADD0	0x0039add0	0x0039ADC0..0x0039ADD0: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C4454 aponta para 0x0039ADD0
+func_0039B068	func_0039B078	0x0039b078	0x0039B068..0x0039B078: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C4FF4 aponta para 0x0039B078
+func_0039B0D8	func_0039B0E0	0x0039b0e0	0x0039B0D8..0x0039B0E0: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C4E84 aponta para 0x0039B0E0
+func_0039BB38	func_0039BB40	0x0039bb40	0x0039BB38..0x0039BB40: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C58E4 aponta para 0x0039BB40
+func_0039F2D0	func_0039F2E8	0x0039f2e8	0x0039F2D0..0x0039F2E8: 6 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C7264 aponta para 0x0039F2E8
+func_0039F3F0	func_0039F400	0x0039f400	0x0039F3F0..0x0039F400: 4 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C7944 aponta para 0x0039F400
+func_0039FF58	func_0039FF60	0x0039ff60	0x0039FF58..0x0039FF60: 2 instr. de resto sem referência; ponteiro em .data/.rodata no endereço 0x003C80CC aponta para 0x0039FF60

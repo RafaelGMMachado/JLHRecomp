@@ -1,0 +1,85 @@
+# Palavras de dados que o splat simbolizou como ponteiro, mas que NAO sao ponteiros.
+# O build relocavel (decomp/tools/relocatable_link.py symbolize-words --literals) as reemite como
+# numero, usando os bytes registrados no comentario de cada linha. Faixas (INICIO-FIM, fim
+# exclusivo) sao blocos opacos: o gate de deslocamento exige que fiquem identicos.
+# Ponteiros reais escondidos ficam em decomp/config/pointer_words.txt.
+0x003ad708-0x003adeb0  # rotina copiada para o kernel (0x8007xxxx): codigo MIPS, nao ponteiros
+0x003aded0-0x003ae638  # rotina copiada para o kernel (0x8007xxxx): codigo MIPS, nao ponteiros
+0x003ae6a0-0x003aea18  # rotina copiada para o kernel (0x8007xxxx): codigo MIPS, nao ponteiros
+0x003f0bc0-0x003f2840  # modulo IRX do IOP embutido (ELF tipo 0xFF80): bytes intactos
+0x003f2840-0x003f4c80  # tabelas numericas (valores de 16/32 bits que so parecem endereco); 0x003f4c80 e a tabela de saltos jtbl_003F4C80 (ponteiros reais)
+0x003f50a0-0x003f51a8  # tabela 2/pi da fdlibm (__ieee754_rem_pio2): numeros
+0x003a6614  # valor desalinhado 0x004e0049, texto 'I.N.'
+0x003a661c  # valor desalinhado 0x004e0052, texto 'R.N.'
+0x003a6620  # valor desalinhado 0x004c0041, texto 'A.L.'
+0x003ab5b4  # valor desalinhado 0x00686501, texto '.eh.'
+0x003cf210  # valor desalinhado 0x00666976, texto 'vif.'
+0x003d9bc0  # valor desalinhado 0x00646e75, texto 'und.'
+0x003ed428  # valor desalinhado 0x006d6e61, texto 'anm.'
+0x003ed440  # valor desalinhado 0x006d6e61, texto 'anm.'
+0x003f6108  # valor desalinhado 0x00666e49, texto 'Inf.'
+0x003f6110  # valor desalinhado 0x004e614e, texto 'NaN.'
+0x003f7e24  # valor desalinhado 0x00676e6f, texto 'ong.'
+0x003f7e34  # valor desalinhado 0x006e6f69, texto 'ion.'
+0x003f7e4c  # valor desalinhado 0x00676e6f, texto 'ong.'
+0x003f7e5c  # valor desalinhado 0x006e6f69, texto 'ion.'
+0x003f7e74  # valor desalinhado 0x00676e6f, texto 'ong.'
+0x003f7e84  # valor desalinhado 0x006e6f69, texto 'ion.'
+0x003f819c  # valor desalinhado 0x00687369, texto 'ish.'
+0x003f81a4  # valor desalinhado 0x00687369, texto 'ish.'
+0x003f81b4  # valor desalinhado 0x006e6169, texto 'ian.'
+0x003f9308  # valor desalinhado 0x006e6362, texto 'bcn.'
+0x003f9310  # valor desalinhado 0x006f7862, texto 'bxo.'
+0x003f9318  # valor desalinhado 0x006f7962, texto 'byo.'
+0x003f9320  # valor desalinhado 0x006f7a62, texto 'bzo.'
+0x003f9388  # valor desalinhado 0x00617762, texto 'bwa.'
+0x003f9390  # valor desalinhado 0x00616662, texto 'bfa.'
+# --- Achados no teste de boot dos builds deslocados (valores que so parecem endereco) ---
+0x003aea60-0x003aecd0  # tabelas de TLB do runtime (PageMask/EntryHi/EntryLo: 0x1fe000, 0x400000, 0x600000...)
+0x003a660c  # texto UTF-16 ' !' (0x00210020)
+0x003a6618  # texto UTF-16 'TE' (0x00450054)
+0x003aa418  # constante 0x00200000 (tamanho), alvo no meio de funcao
+0x003aa694  # registro compactado 0x001d0c40 (vizinhos 0x78010001/0x001f4009)
+0x003aa734  # registro compactado 0x001d0c40
+0x003aab44  # registro compactado 0x001d0c40
+0x003aafc4  # registro compactado 0x001d0c40
+0x003aa884  # instrucoes CFA DWARF (0x00149000), nao ponteiro
+0x003aabc8  # instrucoes CFA DWARF (0x00109200)
+0x003ab428  # instrucoes CFA DWARF (0x00129100)
+0x003cf200  # fim de string 'ass.lmp'
+0x003cf518  # fim de string 'btn(l1)'
+0x003cf530  # fim de string 'btn(l2)'
+0x003cf548  # fim de string 'btn(l3)'
+0x003f757c  # fim de string 'key.lmp'
+0x003f8854  # fim de string '...spend_1'
+0x003f886c  # fim de string 'key.lmp'
+0x003f8be4  # fim de string 'key.lmp'
+0x003f8d54  # fim de string 'key.lmp'
+0x003f9894  # fim de string 'key.lmp'
+0x003f9abc  # fim de string 'key.lmp'
+0x003f9b7c  # fim de string 'key.lmp'
+0x003f9bac  # fim de string 'key.lmp'
+0x003f9d2c  # fim de string 'key.lmp'
+0x003f9d3c  # fim de string 'key.lmp'
+0x003f9da4  # fim de string 'key.lmp'
+0x003f92a0  # extensao 'psg'
+0x003f92a8  # extensao 'psb'
+0x003f92b0  # extensao 'psa'
+0x003f92c0  # extensao 'peg'
+0x003f92c8  # extensao 'peb'
+0x003f92d0  # extensao 'pea'
+0x003f92f0  # extensao 'plf'
+0x003f92f8  # extensao 'prm'
+0x003f9398  # extensao 'pap'
+0x003f93b0  # extensao 'lrc'
+0x003f93c8  # extensao 'lsg'
+0x003f93d0  # extensao 'lsb'
+0x003f93d8  # extensao 'lsa'
+0x003f93f0  # extensao 'hlg'
+0x003f93f8  # extensao 'hlb'
+0x003f9400  # extensao 'hla'
+0x003f9410  # extensao 'hlf'
+0x003f9418  # extensao 'hzb'
+0x003f9420  # extensao 'lap'
+0x003f97c8  # halfwords {0x64, 0x64} (0x00640064)
+0x003f99c8  # retangulo/cor em halfwords {0x0000, 0x0064, 0x00ff, 0x00dc}: o codigo copia os 8 bytes com ldl/ldr

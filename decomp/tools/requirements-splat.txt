@@ -1,0 +1,14 @@
+# Install in <tools>/splat-venv (see docs/SETUP.md); review performed 2026-12-05; GitHub Advisory pagination is pending (rate limit); see docs/DEPENDENCY_REVIEW.md.
+splat64==0.50.1
+spimdisasm==1.43.0
+rabbitizer==1.16.2
+PyYAML==6.0.3
+intervaltree==3.1.0
+sortedcontainers==2.4.0
+tqdm==4.67.1
+pylibyaml==0.1.0
+crunch64==0.6.2
+n64img==0.3.3
+pygfxd==1.0.5
+pypng==0.20220715.0
+colorama==0.4.6

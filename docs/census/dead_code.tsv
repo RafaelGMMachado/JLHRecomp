@@ -1,0 +1,357 @@
+# Trechos dead_code do .text: instruções órfãs entre funções que o splat rotulou como função.
+# Colunas (TAB): início, tamanho em bytes, nota. Lido por decomp/tools/census.py.
+# Critério: 1 a 13 instruções sem prólogo e sem jr $ra, logo após o jr $ra + delay slot da
+# função anterior; nenhum desvio, salto, jal ou ponteiro aponta para elas (decomp/asm, decomp/asm).
+# Os bytes continuam no build; só deixam de ser função.
+# 3ª rodada: restos no começo de funções (docs/matching/trimmed_starts.tsv) e trechos só de restos;
+# nessas entradas o tamanho pode passar de 13 instruções.
+0x00104a28	0x4	resto órfão após jr $ra de FUN_001049e0 (era func_00104A28, 1 instr.); o compilador não gera
+0x00107fc0	0x4	resto órfão após jr $ra de FUN_00107ef8 (era func_00107FC0, 1 instr.); o compilador não gera
+0x00108af0	0x4	resto órfão após jr $ra de FUN_00108ad0 (era func_00108AF0, 1 instr.); o compilador não gera; FUN_00108ad0 casa em C sem estes bytes
+0x00109498	0x4	resto órfão após jr $ra de FUN_00109388 (era func_00109498, 1 instr.); o compilador não gera
+0x00109ea0	0x4	resto órfão após jr $ra de FUN_00109e68 (era func_00109EA0, 1 instr.); o compilador não gera; FUN_00109e68 casa em C sem estes bytes
+0x0010a8a8	0x4	resto órfão após jr $ra de FUN_0010a780 (era func_0010A8A8, 1 instr.); o compilador não gera
+0x0010a8f0	0x4	resto órfão após jr $ra de FUN_0010a8b0 (era func_0010A8F0, 1 instr.); o compilador não gera
+0x00110800	0x4	resto órfão após jr $ra de FUN_00110760 (era func_00110800, 1 instr.); o compilador não gera
+0x00111790	0x4	resto órfão após jr $ra de FUN_00111780 (era func_00111790, 1 instr.); o compilador não gera; FUN_00111780 casa em C sem estes bytes
+0x00115330	0xc	resto órfão após jr $ra de FUN_00115310 (era func_00115330, 3 instr.); o compilador não gera; FUN_00115310 casa em C sem estes bytes
+0x00116eb8	0x4	resto órfão após jr $ra de FUN_00116e50 (era func_00116EB8, 1 instr.); o compilador não gera
+0x00117e40	0x4	resto órfão após jr $ra de FUN_001171a8 (era func_00117E40, 1 instr.); o compilador não gera
+0x001182c8	0x4	resto órfão após jr $ra de FUN_00118290 (era func_001182C8, 1 instr.); o compilador não gera; FUN_00118290 casa em C sem estes bytes
+0x0011b250	0x4	resto órfão após jr $ra de FUN_0011b000 (era func_0011B250, 1 instr.); o compilador não gera
+0x0011dd28	0xc	resto órfão após jr $ra de FUN_0011dcf8 (era func_0011DD28, 3 instr.); o compilador não gera; FUN_0011dcf8 casa em C sem estes bytes
+0x0011e9d0	0x20	restos antes de func_0011E9F0 (era o começo de func_0011E9D0, 8 instr.); sem referência
+0x00121f88	0x14	resto órfão após jr $ra de func_00121F80 (era func_00121F88, 5 instr.); o compilador não gera; func_00121F80 casa em C sem estes bytes
+0x00124918	0x4	resto órfão após jr $ra de FUN_00124568 (era func_00124918, 1 instr.); o compilador não gera
+0x00126050	0x14	resto órfão após jr $ra de FUN_001255b8 (era func_00126050, 5 instr.); o compilador não gera
+0x00129bc0	0xc	resto órfão após jr $ra de FUN_00129830 (era func_00129BC0, 3 instr.); o compilador não gera
+0x001412d0	0x4	resto órfão após jr $ra de FUN_001411b8 (era func_001412D0, 1 instr.); o compilador não gera
+0x001419e0	0x4	resto órfão após jr $ra de FUN_001417d8 (era func_001419E0, 1 instr.); o compilador não gera
+0x00142a08	0x4	resto órfão após jr $ra de FUN_00142930 (era func_00142A08, 1 instr.); o compilador não gera
+0x00142c58	0x4	resto órfão após jr $ra de FUN_00142bb0 (era func_00142C58, 1 instr.); o compilador não gera
+0x00142f90	0x4	resto órfão após jr $ra de FUN_00142e28 (era func_00142F90, 1 instr.); o compilador não gera
+0x00143e40	0x4	resto órfão após jr $ra de FUN_00143d68 (era func_00143E40, 1 instr.); o compilador não gera
+0x00143ed8	0x4	resto órfão após jr $ra de FUN_00143e48 (era func_00143ED8, 1 instr.); o compilador não gera
+0x00144540	0x4	resto órfão após jr $ra de func_001442A8 (era func_00144540, 1 instr.); o compilador não gera
+0x00145c50	0x4	resto órfão após jr $ra de FUN_001457f8 (era func_00145C50, 1 instr.); o compilador não gera
+0x00147760	0x4	resto órfão após jr $ra de FUN_00147710 (era func_00147760, 1 instr.); o compilador não gera
+0x00148660	0x4	resto órfão após jr $ra de FUN_00148630 (era func_00148660, 1 instr.); o compilador não gera; FUN_00148630 casa em C sem estes bytes
+0x001486a8	0x4	resto órfão após jr $ra de FUN_00148668 (era func_001486A8, 1 instr.); o compilador não gera; FUN_00148668 casa em C sem estes bytes
+0x0014b598	0x4	resto órfão após jr $ra de FUN_0014b578 (era func_0014B598, 1 instr.); o compilador não gera; FUN_0014b578 casa em C sem estes bytes
+0x0014dbc8	0xc	resto órfão após jr $ra de FUN_0014da78 (era func_0014DBC8, 3 instr.); o compilador não gera
+0x00150998	0x4	resto órfão após jr $ra de FUN_00150668 (era func_00150998, 1 instr.); o compilador não gera
+0x00154ac0	0x4	resto órfão após jr $ra de FUN_001509a0 (era func_00154AC0, 1 instr.); o compilador não gera
+0x001578b0	0x4	resto órfão após jr $ra de FUN_00157498 (era func_001578B0, 1 instr.); o compilador não gera
+0x00157d80	0x1c	resto órfão após jr $ra de FUN_001578e0 (era func_00157D80, 7 instr.); o compilador não gera
+0x001581d0	0x24	resto órfão após jr $ra de FUN_00157fb8 (era func_001581D0, 9 instr.); o compilador não gera
+0x001583d8	0x4	resto órfão após jr $ra de FUN_00158368 (era func_001583D8, 1 instr.); o compilador não gera
+0x00158e20	0x1c	resto órfão após jr $ra de FUN_001583e0 (era func_00158E20, 7 instr.); o compilador não gera
+0x001594e8	0x4	resto órfão após jr $ra de FUN_001594b8 (era func_001594E8, 1 instr.); o compilador não gera; FUN_001594b8 casa em C sem estes bytes
+0x0015afa0	0xc	resto órfão após jr $ra de FUN_0015af78 (era func_0015AFA0, 3 instr.); o compilador não gera; FUN_0015af78 casa em C sem estes bytes
+0x0015b2f0	0x4	resto órfão após jr $ra de FUN_0015afb0 (era func_0015B2F0, 1 instr.); o compilador não gera
+0x0015e118	0x4	resto órfão após jr $ra de FUN_0015dd88 (era func_0015E118, 1 instr.); o compilador não gera
+0x0015e470	0x4	resto órfão após jr $ra de FUN_0015e1e0 (era func_0015E470, 1 instr.); o compilador não gera
+0x0015e640	0xc	resto órfão após jr $ra de FUN_0015e4f0 (era func_0015E640, 3 instr.); o compilador não gera
+0x0015e698	0x4	resto órfão após jr $ra de FUN_0015e650 (era func_0015E698, 1 instr.); o compilador não gera
+0x0015e7b8	0x10	restos antes de func_0015E7C8 (era o começo de func_0015E7B8, 4 instr.); sem referência
+0x00161e48	0x4	resto órfão após jr $ra de FUN_00161d90 (era func_00161E48, 1 instr.); o compilador não gera
+0x001623d0	0x4	resto órfão após jr $ra de FUN_001622d8 (era func_001623D0, 1 instr.); o compilador não gera
+0x00162e28	0xc	resto órfão após jr $ra de FUN_00162de0 (era func_00162E28, 3 instr.); o compilador não gera
+0x00164e08	0x4	resto órfão após jr $ra de FUN_00164d40 (era func_00164E08, 1 instr.); o compilador não gera
+0x00164e98	0xc	resto órfão após jr $ra de FUN_00164e58 (era func_00164E98, 3 instr.); o compilador não gera
+0x001651a0	0xc	resto órfão após jr $ra de FUN_00164ea8 (era func_001651A0, 3 instr.); o compilador não gera
+0x00167030	0x4	resto órfão após jr $ra de FUN_00166b68 (era func_00167030, 1 instr.); o compilador não gera
+0x001671f8	0xc	resto órfão após jr $ra de FUN_00167090 (era func_001671F8, 3 instr.); o compilador não gera
+0x00167ec0	0x8	restos antes de func_00167EC8 (era o começo de func_00167EC0, 2 instr.); sem referência
+0x00167fa8	0x4	resto órfão após jr $ra de FUN_00167f80 (era func_00167FA8, 1 instr.); o compilador não gera; FUN_00167f80 casa em C sem estes bytes
+0x00169498	0x8	restos antes de func_001694A0 (era o começo de func_00169498, 2 instr.); sem referência
+0x00169c20	0x34	resto órfão após jr $ra de FUN_00169bc0 (era func_00169C20, 13 instr.); o compilador não gera
+0x00169dc0	0x10	restos antes de func_00169DD0 (era o começo de func_00169DC0, 4 instr.); sem referência
+0x0016a1a8	0x4	resto órfão após jr $ra de FUN_0016a160 (era func_0016A1A8, 1 instr.); o compilador não gera
+0x0016b5a8	0x14	resto órfão após jr $ra de FUN_0016b588 (era func_0016B5A8, 5 instr.); o compilador não gera; FUN_0016b588 casa em C sem estes bytes
+0x0016cd08	0x4	resto órfão após jr $ra de FUN_0016ccd8 (era func_0016CD08, 1 instr.); o compilador não gera
+0x00171e10	0x4	resto órfão após jr $ra de FUN_00171d90 (era func_00171E10, 1 instr.); o compilador não gera
+0x00172048	0x4	resto órfão após jr $ra de FUN_00172018 (era func_00172048, 1 instr.); o compilador não gera
+0x00172ab8	0x4	resto órfão após jr $ra de FUN_00172a08 (era func_00172AB8, 1 instr.); o compilador não gera
+0x00174bc0	0x4	resto órfão após jr $ra de FUN_00174b78 (era func_00174BC0, 1 instr.); o compilador não gera
+0x00174c50	0x4	resto órfão após jr $ra de FUN_00174bc8 (era func_00174C50, 1 instr.); o compilador não gera
+0x00175110	0x4	resto órfão após jr $ra de FUN_001750a8 (era func_00175110, 1 instr.); o compilador não gera
+0x00176500	0x4	resto órfão após jr $ra de FUN_00176468 (era func_00176500, 1 instr.); o compilador não gera
+0x00176550	0x4	resto órfão após jr $ra de FUN_00176508 (era func_00176550, 1 instr.); o compilador não gera
+0x00176ce8	0xc	resto órfão após jr $ra de FUN_00176c10 (era func_00176CE8, 3 instr.); o compilador não gera
+0x00179980	0x4	resto órfão após jr $ra de FUN_00179960 (era func_00179980, 1 instr.); o compilador não gera; FUN_00179960 casa em C sem estes bytes
+0x001799f8	0xc	resto órfão após jr $ra de FUN_001799b8 (era func_001799F8, 3 instr.); o compilador não gera
+0x00179b68	0x4	resto órfão após jr $ra de FUN_00179a10 (era func_00179B68, 1 instr.); o compilador não gera
+0x00179cc8	0x4	resto órfão após jr $ra de FUN_00179c80 (era func_00179CC8, 1 instr.); o compilador não gera
+0x00179db0	0xc	resto órfão após jr $ra de FUN_00179d48 (era func_00179DB0, 3 instr.); o compilador não gera
+0x00179e78	0xc	resto órfão após jr $ra de FUN_00179e10 (era func_00179E78, 3 instr.); o compilador não gera
+0x00179ec0	0x24	resto órfão após jr $ra de FUN_00179eb8 (era func_00179EC0, 9 instr.); o compilador não gera
+0x0017a108	0x4	resto órfão após jr $ra de FUN_0017a030 (era func_0017A108, 1 instr.); o compilador não gera
+0x0017b3e8	0x4	resto órfão após jr $ra de FUN_0017b3d8 (era func_0017B3E8, 1 instr.); o compilador não gera
+0x0017b4d8	0x4	resto órfão após jr $ra de FUN_0017b4b8 (era func_0017B4D8, 1 instr.); o compilador não gera
+0x0017b500	0x4	resto órfão após jr $ra de FUN_0017b4e0 (era func_0017B500, 1 instr.); o compilador não gera
+0x0017c380	0x4	resto órfão após jr $ra de FUN_0017c2a8 (era func_0017C380, 1 instr.); o compilador não gera
+0x0017c608	0xc	resto órfão após jr $ra de FUN_0017c548 (era func_0017C608, 3 instr.); o compilador não gera
+0x0017c680	0x4	resto órfão após jr $ra de FUN_0017c618 (era func_0017C680, 1 instr.); o compilador não gera
+0x0017c718	0x4	resto órfão após jr $ra de FUN_0017c708 (era func_0017C718, 1 instr.); o compilador não gera
+0x0017c768	0xc	resto órfão após jr $ra de FUN_0017c738 (era func_0017C768, 3 instr.); o compilador não gera
+0x0017c7c8	0x1c	resto órfão após jr $ra de FUN_0017c7a0 (era func_0017C7C8, 7 instr.); o compilador não gera
+0x0017c828	0xc	resto órfão após jr $ra de FUN_0017c808 (era func_0017C828, 3 instr.); o compilador não gera
+0x0017d2c8	0x4	resto órfão após jr $ra de FUN_0017d1e8 (era func_0017D2C8, 1 instr.); o compilador não gera
+0x0017d598	0x4	resto órfão após jr $ra de FUN_0017d578 (era func_0017D598, 1 instr.); o compilador não gera
+0x0017d718	0x4	resto órfão após jr $ra de FUN_0017d680 (era func_0017D718, 1 instr.); o compilador não gera
+0x0017d848	0x4	resto órfão após jr $ra de FUN_0017d818 (era func_0017D848, 1 instr.); o compilador não gera
+0x0017da78	0xc	resto órfão após jr $ra de FUN_0017da20 (era func_0017DA78, 3 instr.); o compilador não gera
+0x0017ea08	0x4	resto órfão após jr $ra de FUN_0017e9c8 (era func_0017EA08, 1 instr.); o compilador não gera
+0x0017ea78	0xc	resto órfão após jr $ra de FUN_0017ea50 (era func_0017EA78, 3 instr.); o compilador não gera
+0x00180d30	0x14	resto órfão após jr $ra de FUN_00180560 (era func_00180D30, 5 instr.); o compilador não gera
+0x00181528	0x4	resto órfão após jr $ra de FUN_00181338 (era func_00181528, 1 instr.); o compilador não gera
+0x00182108	0x4	resto órfão após jr $ra de FUN_00181f50 (era func_00182108, 1 instr.); o compilador não gera
+0x001826f8	0x4	resto órfão após jr $ra de FUN_00182690 (era func_001826F8, 1 instr.); o compilador não gera
+0x001831c8	0x10	restos antes de func_001831D8 (era o começo de func_001831C8, 4 instr.); sem referência
+0x001881b8	0x4	resto órfão após jr $ra de FUN_00187f28 (era func_001881B8, 1 instr.); o compilador não gera
+0x00188c58	0x4	resto órfão após jr $ra de FUN_00188b10 (era func_00188C58, 1 instr.); o compilador não gera
+0x0018a7f8	0x4	resto órfão após jr $ra de FUN_0018a700 (era func_0018A7F8, 1 instr.); o compilador não gera
+0x0018df48	0x1c	resto órfão após jr $ra de FUN_0018df00 (era func_0018DF48, 7 instr.); o compilador não gera
+0x00191290	0x4	resto órfão após jr $ra de FUN_00191238 (era func_00191290, 1 instr.); o compilador não gera
+0x001929d8	0x4	resto órfão após jr $ra de FUN_001929a8 (era func_001929D8, 1 instr.); o compilador não gera
+0x00193b30	0x4	resto órfão após jr $ra de FUN_00193ab0 (era func_00193B30, 1 instr.); o compilador não gera
+0x001951a0	0x4	resto órfão após jr $ra de FUN_00194ed0 (era func_001951A0, 1 instr.); o compilador não gera
+0x00195210	0x24	resto órfão após jr $ra de FUN_001951a8 (era func_00195210, 9 instr.); o compilador não gera
+0x00196688	0xc	resto órfão após jr $ra de FUN_00196668 (era func_00196688, 3 instr.); o compilador não gera
+0x00196900	0x4	resto órfão após jr $ra de FUN_001968b0 (era func_00196900, 1 instr.); o compilador não gera
+0x0019a068	0xc	resto órfão após jr $ra de FUN_0019a040 (era func_0019A068, 3 instr.); o compilador não gera
+0x0019d148	0x4	resto órfão após jr $ra de FUN_0019d108 (era func_0019D148, 1 instr.); o compilador não gera
+0x0019d190	0x4	resto órfão após jr $ra de FUN_0019d150 (era func_0019D190, 1 instr.); o compilador não gera
+0x0019dc30	0x4	resto órfão após jr $ra de FUN_0019db60 (era func_0019DC30, 1 instr.); o compilador não gera
+0x0019e4e0	0x4	resto órfão após jr $ra de FUN_0019e4a0 (era func_0019E4E0, 1 instr.); o compilador não gera
+0x001a0f78	0xc	resto órfão após jr $ra de FUN_001a0ed0 (era func_001A0F78, 3 instr.); o compilador não gera
+0x001a1d88	0xc	resto órfão após jr $ra de FUN_001a1cb8 (era func_001A1D88, 3 instr.); o compilador não gera
+0x001a2818	0x4	resto órfão após jr $ra de FUN_001a2690 (era func_001A2818, 1 instr.); o compilador não gera
+0x001a4878	0x4	resto órfão após jr $ra de FUN_001a4840 (era func_001A4878, 1 instr.); o compilador não gera
+0x001a5bc8	0x4	resto órfão após jr $ra de FUN_001a5b60 (era func_001A5BC8, 1 instr.); o compilador não gera
+0x001a5e00	0xc	resto órfão após jr $ra de FUN_001a5de0 (era func_001A5E00, 3 instr.); o compilador não gera
+0x001a7578	0x10	restos antes de func_001A7588 (era o começo de func_001A7578, 4 instr.); sem referência
+0x001abce8	0x4	resto órfão após jr $ra de FUN_001abb80 (era func_001ABCE8, 1 instr.); o compilador não gera
+0x001abdf8	0x4	resto órfão após jr $ra de FUN_001abd20 (era func_001ABDF8, 1 instr.); o compilador não gera
+0x001aea68	0x4	resto órfão após jr $ra de FUN_001ae990 (era func_001AEA68, 1 instr.); o compilador não gera
+0x001b01b8	0x4	resto órfão após jr $ra de FUN_001afa90 (era func_001B01B8, 1 instr.); o compilador não gera
+0x001b3380	0xc	resto órfão após jr $ra de FUN_001b3338 (era func_001B3380, 3 instr.); o compilador não gera
+0x001b3448	0x4	resto órfão após jr $ra de FUN_001b3410 (era func_001B3448, 1 instr.); o compilador não gera
+0x001b34a0	0x4	resto órfão após jr $ra de FUN_001b3470 (era func_001B34A0, 1 instr.); o compilador não gera
+0x001b3528	0x4	resto órfão após jr $ra de FUN_001b3520 (era func_001B3528, 1 instr.); o compilador não gera
+0x001b35b0	0x4	resto órfão após jr $ra de FUN_001b3560 (era func_001B35B0, 1 instr.); o compilador não gera
+0x001b36e0	0x8	restos antes de func_001B36E8 (era o começo de func_001B36E0, 2 instr.); sem referência
+0x001b40a8	0x4	resto órfão após jr $ra de FUN_001b3fb8 (era func_001B40A8, 1 instr.); o compilador não gera
+0x001b4f68	0x4	resto órfão após jr $ra de FUN_001b4ee8 (era func_001B4F68, 1 instr.); o compilador não gera
+0x001b4fe8	0x4	resto órfão após jr $ra de FUN_001b4f70 (era func_001B4FE8, 1 instr.); o compilador não gera
+0x001b55f0	0xc	resto órfão após jr $ra de FUN_001b5360 (era func_001B55F0, 3 instr.); o compilador não gera
+0x001b74b8	0x24	resto órfão após jr $ra de FUN_001b6ee0 (era func_001B74B8, 9 instr.); o compilador não gera
+0x001bbdc8	0x4	resto órfão após jr $ra de FUN_001bb878 (era func_001BBDC8, 1 instr.); o compilador não gera
+0x001bd8d8	0x4	resto órfão após jr $ra de FUN_001bd680 (era func_001BD8D8, 1 instr.); o compilador não gera
+0x001bf700	0x4	resto órfão após jr $ra de FUN_001bf6d0 (era func_001BF700, 1 instr.); o compilador não gera
+0x001bf738	0xc	resto órfão após jr $ra de FUN_001bf708 (era func_001BF738, 3 instr.); o compilador não gera
+0x001c0470	0x4	resto órfão após jr $ra de FUN_001c0450 (era func_001C0470, 1 instr.); o compilador não gera
+0x001c1cc0	0x8	restos antes de func_001C1CC8 (era o começo de func_001C1CC0, 2 instr.); sem referência
+0x001ca430	0x8	restos antes de func_001CA438 (era o começo de func_001CA430, 2 instr.); sem referência
+0x001cd148	0xc	resto órfão após jr $ra de FUN_001cd120 (era func_001CD148, 3 instr.); o compilador não gera
+0x001d3e00	0x8	restos antes de func_001D3E08 (era o começo de func_001D3E00, 2 instr.); sem referência
+0x001df6f8	0x4	resto órfão após jr $ra de FUN_001df698 (era func_001DF6F8, 1 instr.); o compilador não gera
+0x001e0220	0x4	resto órfão após jr $ra de FUN_001e0188 (era func_001E0220, 1 instr.); o compilador não gera
+0x001e5e18	0x4	resto órfão após jr $ra de FUN_001e5df8 (era func_001E5E18, 1 instr.); o compilador não gera
+0x001e6148	0x1c	só restos após FUN_001e6128 (era func_001E6148, 7 instr.): sem função real; sem referência
+0x001e6278	0x4	resto órfão após jr $ra de FUN_001e6168 (era func_001E6278, 1 instr.); o compilador não gera
+0x001e6938	0x4	resto órfão após jr $ra de FUN_001e6930 (era func_001E6938, 1 instr.); o compilador não gera
+0x001eaf40	0x8	restos antes de func_001EAF48 (era o começo de func_001EAF40, 2 instr.); sem referência
+0x001f55b8	0x8	restos antes de func_001F55C0 (era o começo de func_001F55B8, 2 instr.); sem referência
+0x001f5860	0x4	resto órfão após jr $ra de func_001F55B8 (era func_001F5860, 1 instr.); o compilador não gera
+0x001f5e38	0xc	resto órfão após jr $ra de FUN_001f5c48 (era func_001F5E38, 3 instr.); o compilador não gera
+0x001f6b30	0x8	restos antes de func_001F6B38 (era o começo de func_001F6B30, 2 instr.); sem referência
+0x001f6ca8	0x8	restos antes de func_001F6CB0 (era o começo de func_001F6CA8, 2 instr.); sem referência
+0x001f7048	0x2c	só restos após func_001F6CA8 (era func_001F7048, 11 instr.): sem função real; sem referência
+0x001f8010	0x4	resto órfão após jr $ra de FUN_001f7f20 (era func_001F8010, 1 instr.); o compilador não gera
+0x0021ba08	0x4	resto órfão após jr $ra de FUN_0021b390 (era func_0021BA08, 1 instr.); o compilador não gera
+0x0022e330	0x4	resto órfão após jr $ra de FUN_0022e290 (era func_0022E330, 1 instr.); o compilador não gera
+0x00232f08	0x4	resto órfão após jr $ra de FUN_002323b8 (era func_00232F08, 1 instr.); o compilador não gera
+0x002542d0	0x4	resto órfão após jr $ra de FUN_00253f68 (era func_002542D0, 1 instr.); o compilador não gera
+0x00268fa0	0x4	resto órfão após jr $ra de FUN_00268f80 (era func_00268FA0, 1 instr.); o compilador não gera
+0x00274478	0x8	restos antes de func_00274480 (era o começo de func_00274478, 2 instr.); sem referência
+0x00274c00	0x10	restos antes de func_00274C10 (era o começo de func_00274C00, 4 instr.); sem referência
+0x00275658	0x4	resto órfão após jr $ra de FUN_00275258 (era func_00275658, 1 instr.); o compilador não gera
+0x00275e10	0x8	restos antes de func_00275E18 (era o começo de func_00275E10, 2 instr.); sem referência
+0x00276a80	0xc	resto órfão após jr $ra de FUN_00276a28 (era func_00276A80, 3 instr.); o compilador não gera
+0x00276db8	0x8	restos antes de func_00276DC0 (era o começo de func_00276DB8, 2 instr.); sem referência
+0x00277b98	0xc	resto órfão após jr $ra de FUN_00276ff8 (era func_00277B98, 3 instr.); o compilador não gera
+0x00278028	0x4	resto órfão após jr $ra de FUN_00277e00 (era func_00278028, 1 instr.); o compilador não gera
+0x00278060	0x14	resto órfão após jr $ra de FUN_00278030 (era func_00278060, 5 instr.); o compilador não gera
+0x002782e0	0xc	resto órfão após jr $ra de FUN_002782c0 (era func_002782E0, 3 instr.); o compilador não gera
+0x00280f28	0xc	resto órfão após jr $ra de func_00280EA8 (era func_00280F28, 3 instr.); o compilador não gera
+0x002946b0	0x4	resto órfão após jr $ra de FUN_00294680 (era func_002946B0, 1 instr.); o compilador não gera
+0x0029bf60	0x4	resto órfão após jr $ra de FUN_0029bf40 (era func_0029BF60, 1 instr.); o compilador não gera
+0x002a0ff8	0xc	resto órfão após jr $ra de FUN_002a0f68 (era func_002A0FF8, 3 instr.); o compilador não gera
+0x002a13d0	0x4	resto órfão após jr $ra de FUN_002a1390 (era func_002A13D0, 1 instr.); o compilador não gera
+0x002a8dd0	0x4	resto órfão após jr $ra de FUN_002a8d98 (era func_002A8DD0, 1 instr.); o compilador não gera
+0x002abc70	0x4	resto órfão após jr $ra de FUN_002abc20 (era func_002ABC70, 1 instr.); o compilador não gera
+0x002d0d18	0x4	resto órfão após jr $ra de FUN_002d0468 (era func_002D0D18, 1 instr.); o compilador não gera
+0x002e1a30	0x4	resto órfão após jr $ra de FUN_002e1a10 (era func_002E1A30, 1 instr.); o compilador não gera
+0x002f00a0	0x4	resto órfão após jr $ra de FUN_002f0098 (era func_002F00A0, 1 instr.); o compilador não gera
+0x003186a0	0x4	resto órfão após jr $ra de FUN_00318640 (era func_003186A0, 1 instr.); o compilador não gera
+0x00319c90	0x10	restos antes de func_00319CA0 (era o começo de func_00319C90, 4 instr.); sem referência
+0x0031c3f8	0x14	resto órfão após jr $ra de FUN_0031c3e8 (era func_0031C3F8, 5 instr.); o compilador não gera
+0x0031c4b0	0xc	resto órfão após jr $ra de FUN_0031c4a8 (era func_0031C4B0, 3 instr.); o compilador não gera
+0x0031c598	0x4	resto órfão após jr $ra de FUN_0031c578 (era func_0031C598, 1 instr.); o compilador não gera
+0x0031e148	0x44	só restos após FUN_0031e128 (era func_0031E148, 17 instr.): sem função real; sem referência
+0x00320d60	0x1c	só restos após FUN_00320d58 (era func_00320D60, 7 instr.): sem função real; sem referência
+0x003222e8	0x14	resto órfão após jr $ra de FUN_00322238 (era func_003222E8, 5 instr.); o compilador não gera
+0x00323300	0x4	resto órfão após jr $ra de FUN_003230d0 (era func_00323300, 1 instr.); o compilador não gera
+0x00323a58	0x4	resto órfão após jr $ra de FUN_00323920 (era func_00323A58, 1 instr.); o compilador não gera
+0x00326340	0x10	restos antes de func_00326350 (era o começo de func_00326340, 4 instr.); sem referência
+0x00327c48	0x4	resto órfão após jr $ra de FUN_00327c28 (era func_00327C48, 1 instr.); o compilador não gera
+0x00327cb0	0xc	resto órfão após jr $ra de FUN_00327c80 (era func_00327CB0, 3 instr.); o compilador não gera
+0x00327e18	0xc	resto órfão após jr $ra de FUN_00327dd0 (era func_00327E18, 3 instr.); o compilador não gera
+0x003280c0	0x14	resto órfão após jr $ra de FUN_00328038 (era func_003280C0, 5 instr.); o compilador não gera
+0x00328348	0xc	resto órfão após jr $ra de FUN_00328310 (era func_00328348, 3 instr.); o compilador não gera
+0x00328468	0x4	resto órfão após jr $ra de FUN_00328408 (era func_00328468, 1 instr.); o compilador não gera
+0x00328f88	0x4	resto órfão após jr $ra de FUN_00328f20 (era func_00328F88, 1 instr.); o compilador não gera
+0x00329808	0x4	resto órfão após jr $ra de FUN_003297d0 (era func_00329808, 1 instr.); o compilador não gera
+0x0032a588	0x4	resto órfão após jr $ra de FUN_0032a4f0 (era func_0032A588, 1 instr.); o compilador não gera
+0x0032b4b0	0x4	resto órfão após jr $ra de FUN_0032b4a8 (era func_0032B4B0, 1 instr.); o compilador não gera
+0x0032eab0	0x4	resto órfão após jr $ra de FUN_0032e748 (era func_0032EAB0, 1 instr.); o compilador não gera
+0x0032f5d0	0xc	resto órfão após jr $ra de FUN_0032f280 (era func_0032F5D0, 3 instr.); o compilador não gera
+0x00330cd0	0x4	resto órfão após jr $ra de FUN_00330aa0 (era func_00330CD0, 1 instr.); o compilador não gera
+0x00331628	0x4	resto órfão após jr $ra de FUN_003315a8 (era func_00331628, 1 instr.); o compilador não gera
+0x00334048	0x4	resto órfão após jr $ra de FUN_00333fb0 (era func_00334048, 1 instr.); o compilador não gera
+0x00334890	0x4	resto órfão após jr $ra de FUN_00334858 (era func_00334890, 1 instr.); o compilador não gera
+0x0033b5a8	0x4	resto órfão após jr $ra de FUN_0033b550 (era func_0033B5A8, 1 instr.); o compilador não gera
+0x0033d1e8	0xc	resto órfão após jr $ra de FUN_0033d1d8 (era func_0033D1E8, 3 instr.); o compilador não gera
+0x0033e180	0x4	resto órfão após jr $ra de FUN_0033dea0 (era func_0033E180, 1 instr.); o compilador não gera
+0x0033f938	0x4	resto órfão após jr $ra de FUN_0033f8d0 (era func_0033F938, 1 instr.); o compilador não gera
+0x00340078	0x4	resto órfão após jr $ra de FUN_00340050 (era func_00340078, 1 instr.); o compilador não gera
+0x00340198	0xc	resto órfão após jr $ra de FUN_00340178 (era func_00340198, 3 instr.); o compilador não gera
+0x00349798	0xc	resto órfão após jr $ra de FUN_00349738 (era func_00349798, 3 instr.); o compilador não gera
+0x003497f8	0x4	resto órfão após jr $ra de FUN_003497a8 (era func_003497F8, 1 instr.); o compilador não gera
+0x0034a4d8	0x4	resto órfão após jr $ra de FUN_0034a468 (era func_0034A4D8, 1 instr.); o compilador não gera
+0x0034a820	0x4	resto órfão após jr $ra de FUN_0034a648 (era func_0034A820, 1 instr.); o compilador não gera
+0x0034a908	0xc	resto órfão após jr $ra de FUN_0034a890 (era func_0034A908, 3 instr.); o compilador não gera
+0x0034a950	0x4	resto órfão após jr $ra de FUN_0034a918 (era func_0034A950, 1 instr.); o compilador não gera
+0x0034a9f0	0x4	resto órfão após jr $ra de FUN_0034a958 (era func_0034A9F0, 1 instr.); o compilador não gera
+0x0034ac88	0x4	resto órfão após jr $ra de FUN_0034ab90 (era func_0034AC88, 1 instr.); o compilador não gera
+0x0034b160	0x4	resto órfão após jr $ra de FUN_0034b0e8 (era func_0034B160, 1 instr.); o compilador não gera
+0x0034b220	0x14	resto órfão após jr $ra de FUN_0034b168 (era func_0034B220, 5 instr.); o compilador não gera
+0x0034b618	0x14	resto órfão após jr $ra de FUN_0034b5c0 (era func_0034B618, 5 instr.); o compilador não gera
+0x0034c520	0x4	resto órfão após jr $ra de FUN_0034c238 (era func_0034C520, 1 instr.); o compilador não gera
+0x0034c8f8	0x4	resto órfão após jr $ra de FUN_0034c860 (era func_0034C8F8, 1 instr.); o compilador não gera
+0x0034c9d0	0x4	resto órfão após jr $ra de FUN_0034c900 (era func_0034C9D0, 1 instr.); o compilador não gera
+0x0034caa8	0x4	resto órfão após jr $ra de FUN_0034c9d8 (era func_0034CAA8, 1 instr.); o compilador não gera
+0x0034cb18	0xc	resto órfão após jr $ra de FUN_0034cae0 (era func_0034CB18, 3 instr.); o compilador não gera
+0x0034d130	0x4	resto órfão após jr $ra de func_0034D120 (era func_0034D130, 1 instr.); o compilador não gera
+0x0034df28	0xc	resto órfão após jr $ra de FUN_0034de08 (era func_0034DF28, 3 instr.); o compilador não gera
+0x0034f150	0x4	resto órfão após jr $ra de FUN_0034f0b8 (era func_0034F150, 1 instr.); o compilador não gera
+0x00350b90	0xc	resto órfão após jr $ra de FUN_00350b78 (era func_00350B90, 3 instr.); o compilador não gera
+0x003517c8	0x4	resto órfão após jr $ra de FUN_003516f8 (era func_003517C8, 1 instr.); o compilador não gera
+0x00351d50	0x14	resto órfão após jr $ra de FUN_00351d10 (era func_00351D50, 5 instr.); o compilador não gera
+0x00351dd8	0x4	resto órfão após jr $ra de FUN_00351d68 (era func_00351DD8, 1 instr.); o compilador não gera
+0x00352b38	0x4	resto órfão após jr $ra de FUN_003529c0 (era func_00352B38, 1 instr.); o compilador não gera
+0x00352f08	0x4	resto órfão após jr $ra de FUN_00352e98 (era func_00352F08, 1 instr.); o compilador não gera
+0x00352ff0	0xc	resto órfão após jr $ra de FUN_00352f80 (era func_00352FF0, 3 instr.); o compilador não gera
+0x00353688	0x4	resto órfão após jr $ra de FUN_00353668 (era func_00353688, 1 instr.); o compilador não gera
+0x00353d10	0x4	resto órfão após jr $ra de FUN_00353d00 (era func_00353D10, 1 instr.); o compilador não gera
+0x00354060	0x4	resto órfão após jr $ra de FUN_00354038 (era func_00354060, 1 instr.); o compilador não gera
+0x003543a0	0x4	resto órfão após jr $ra de FUN_00354248 (era func_003543A0, 1 instr.); o compilador não gera
+0x00354438	0x4	resto órfão após jr $ra de FUN_003543a8 (era func_00354438, 1 instr.); o compilador não gera
+0x00354988	0x4	resto órfão após jr $ra de FUN_00354938 (era func_00354988, 1 instr.); o compilador não gera
+0x00354a48	0xc	resto órfão após jr $ra de FUN_00354a00 (era func_00354A48, 3 instr.); o compilador não gera
+0x00354d70	0xc	resto órfão após jr $ra de FUN_00354d00 (era func_00354D70, 3 instr.); o compilador não gera
+0x00355078	0xc	resto órfão após jr $ra de FUN_00355050 (era func_00355078, 3 instr.); o compilador não gera
+0x00355178	0x4	resto órfão após jr $ra de FUN_00355130 (era func_00355178, 1 instr.); o compilador não gera
+0x003551d8	0x4	resto órfão após jr $ra de FUN_003551b0 (era func_003551D8, 1 instr.); o compilador não gera
+0x00355250	0xc	resto órfão após jr $ra de FUN_00355218 (era func_00355250, 3 instr.); o compilador não gera
+0x00355288	0x4	resto órfão após jr $ra de FUN_00355260 (era func_00355288, 1 instr.); o compilador não gera
+0x003558d8	0x4	resto órfão após jr $ra de FUN_00355850 (era func_003558D8, 1 instr.); o compilador não gera
+0x00355c68	0x4	resto órfão após jr $ra de FUN_003558e0 (era func_00355C68, 1 instr.); o compilador não gera
+0x003589d8	0x14	resto órfão após jr $ra de FUN_00358768 (era func_003589D8, 5 instr.); o compilador não gera
+0x00358bc0	0x4	resto órfão após jr $ra de FUN_003589f0 (era func_00358BC0, 1 instr.); o compilador não gera
+0x00360f88	0x4	resto órfão após jr $ra de FUN_00360e60 (era func_00360F88, 1 instr.); o compilador não gera
+0x00361450	0x14	resto órfão após jr $ra de FUN_003613b8 (era func_00361450, 5 instr.); o compilador não gera
+0x003614a8	0x4	resto órfão após jr $ra de FUN_00361468 (era func_003614A8, 1 instr.); o compilador não gera
+0x00361648	0xc	resto órfão após jr $ra de FUN_003615c8 (era func_00361648, 3 instr.); o compilador não gera
+0x003669d0	0x4	resto órfão após jr $ra de FUN_00366558 (era func_003669D0, 1 instr.); o compilador não gera
+0x0036ca58	0xc	resto órfão após jr $ra de FUN_0036c9b8 (era func_0036CA58, 3 instr.); o compilador não gera
+0x00375868	0xc	resto órfão após jr $ra de FUN_003756a0 (era func_00375868, 3 instr.); o compilador não gera
+0x003758c0	0x4	resto órfão após jr $ra de FUN_00375898 (era func_003758C0, 1 instr.); o compilador não gera
+0x00375a28	0x4	resto órfão após jr $ra de FUN_00375960 (era func_00375A28, 1 instr.); o compilador não gera
+0x00376b58	0x4	resto órfão após jr $ra de FUN_00376a68 (era func_00376B58, 1 instr.); o compilador não gera
+0x00378d98	0x4	resto órfão após jr $ra de FUN_00378d18 (era func_00378D98, 1 instr.); o compilador não gera
+0x0037cb28	0x4	resto órfão após jr $ra de FUN_0037cb18 (era func_0037CB28, 1 instr.); o compilador não gera
+0x0037dde0	0xc	resto órfão após jr $ra de FUN_0037dd88 (era func_0037DDE0, 3 instr.); o compilador não gera
+0x0037f0f8	0x4	resto órfão após jr $ra de FUN_0037f038 (era func_0037F0F8, 1 instr.); o compilador não gera
+0x00380c40	0x8	restos antes de func_00380C48 (era o começo de func_00380C40, 2 instr.); sem referência
+0x003838b0	0x10	restos antes de func_003838C0 (era o começo de func_003838B0, 4 instr.); sem referência
+0x00383980	0x8	restos antes de func_00383988 (era o começo de func_00383980, 2 instr.); sem referência
+0x00383ce0	0x8	restos antes de func_00383CE8 (era o começo de func_00383CE0, 2 instr.); sem referência
+0x00383f98	0x8	restos antes de func_00383FA0 (era o começo de func_00383F98, 2 instr.); sem referência
+0x00383fb8	0x8	restos antes de func_00383FC0 (era o começo de func_00383FB8, 2 instr.); sem referência
+0x00383fd8	0x8	restos antes de func_00383FE0 (era o começo de func_00383FD8, 2 instr.); sem referência
+0x00383ff8	0x8	restos antes de func_00384000 (era o começo de func_00383FF8, 2 instr.); sem referência
+0x00384018	0x8	restos antes de func_00384020 (era o começo de func_00384018, 2 instr.); sem referência
+0x00384030	0x8	restos antes de func_00384038 (era o começo de func_00384030, 2 instr.); sem referência
+0x00384050	0x8	restos antes de func_00384058 (era o começo de func_00384050, 2 instr.); sem referência
+0x00384070	0x8	restos antes de func_00384078 (era o começo de func_00384070, 2 instr.); sem referência
+0x003847b0	0x8	restos antes de func_003847B8 (era o começo de func_003847B0, 2 instr.); sem referência
+0x003848f8	0x28	restos antes de func_00384920 (era o começo de func_003848F8, 10 instr.); sem referência
+0x003849c0	0x14	resto órfão após jr $ra de FUN_00384968 (era func_003849C0, 5 instr.); o compilador não gera
+0x00384a90	0x8	restos antes de func_00384A98 (era o começo de func_00384A90, 2 instr.); sem referência
+0x00385d28	0x4	resto órfão após jr $ra de FUN_00385cc0 (era func_00385D28, 1 instr.); o compilador não gera
+0x00385d88	0x4	resto órfão após jr $ra de FUN_00385d30 (era func_00385D88, 1 instr.); o compilador não gera
+0x003860f0	0x30	restos antes de func_00386120 (era o começo de func_003860F0, 12 instr.); sem referência
+0x00386a50	0x4	resto órfão após jr $ra de func_00386A48 (era func_00386A50, 1 instr.); o compilador não gera
+0x00386a70	0x8	restos antes de func_00386A78 (era o começo de func_00386A70, 2 instr.); sem referência
+0x00386ac0	0x8	restos antes de func_00386AC8 (era o começo de func_00386AC0, 2 instr.); sem referência
+0x00386b10	0x8	restos antes de func_00386B18 (era o começo de func_00386B10, 2 instr.); sem referência
+0x00386cf0	0x4	resto órfão após jr $ra de FUN_00386c58 (era func_00386CF0, 1 instr.); o compilador não gera
+0x00386d88	0x4	resto órfão após jr $ra de FUN_00386d38 (era func_00386D88, 1 instr.); o compilador não gera
+0x003873d0	0x8	restos antes de func_003873D8 (era o começo de func_003873D0, 2 instr.); sem referência
+0x00388860	0xc	resto órfão após jr $ra de FUN_00388848 (era func_00388860, 3 instr.); o compilador não gera
+0x003888b8	0x10	restos antes de func_003888C8 (era o começo de func_003888B8, 4 instr.); sem referência
+0x0038abd8	0x4	resto órfão após jr $ra de FUN_0038abc0 (era func_0038ABD8, 1 instr.); o compilador não gera
+0x0038ad48	0x8	restos antes de func_0038AD50 (era o começo de func_0038AD48, 2 instr.); sem referência
+0x0038adb0	0x28	restos antes de func_0038ADD8 (era o começo de func_0038ADB0, 10 instr.); sem referência
+0x0038d9e0	0x8	restos antes de func_0038D9E8 (era o começo de func_0038D9E0, 2 instr.); sem referência
+0x0038dfb8	0x10	restos antes de func_0038DFC8 (era o começo de func_0038DFB8, 4 instr.); sem referência
+0x0038e1d0	0x8	restos antes de func_0038E1D8 (era o começo de func_0038E1D0, 2 instr.); sem referência
+0x0038e2a0	0xbc	só restos após FUN_0038e260 (era func_0038E2A0, 47 instr.): sem função real; sem referência
+0x0038e390	0x8	restos antes de func_0038E398 (era o começo de func_0038E390, 2 instr.); sem referência
+0x0038e8e0	0x8	restos antes de func_0038E8E8 (era o começo de func_0038E8E0, 2 instr.); sem referência
+0x0038e950	0x8	restos antes de func_0038E958 (era o começo de func_0038E950, 2 instr.); sem referência
+0x0038ea28	0x10	restos antes de func_0038EA38 (era o começo de func_0038EA28, 4 instr.); sem referência
+0x0038f530	0x14	resto órfão após jr $ra de FUN_0038f510 (era func_0038F530, 5 instr.); o compilador não gera
+0x00394a18	0x8	restos antes de func_00394A20 (era o começo de func_00394A18, 2 instr.); sem referência
+0x00395028	0x8	restos antes de func_00395030 (era o começo de func_00395028, 2 instr.); sem referência
+0x00395b18	0x10	restos antes de func_00395B28 (era o começo de func_00395B18, 4 instr.); sem referência
+0x00396d90	0x8	restos antes de func_00396D98 (era o começo de func_00396D90, 2 instr.); sem referência
+0x00397b40	0x18	restos antes de func_00397B58 (era o começo de func_00397B40, 6 instr.); sem referência
+0x00397cb0	0x4	resto órfão após jr $ra de FUN_00397c58 (era func_00397CB0, 1 instr.); o compilador não gera
+0x00398768	0x8	restos antes de func_00398770 (era o começo de func_00398768, 2 instr.); sem referência
+0x00399300	0x8	restos antes de func_00399308 (era o começo de func_00399300, 2 instr.); sem referência
+0x00399458	0x8	restos antes de func_00399460 (era o começo de func_00399458, 2 instr.); sem referência
+0x00399550	0x8	restos antes de func_00399558 (era o começo de func_00399550, 2 instr.); sem referência
+0x00399958	0x10	restos antes de func_00399968 (era o começo de func_00399958, 4 instr.); sem referência
+0x003999f0	0x10	restos antes de func_00399A00 (era o começo de func_003999F0, 4 instr.); sem referência
+0x0039adc0	0x10	restos antes de func_0039ADD0 (era o começo de func_0039ADC0, 4 instr.); sem referência
+0x0039b068	0x10	restos antes de func_0039B078 (era o começo de func_0039B068, 4 instr.); sem referência
+0x0039b0d8	0x8	restos antes de func_0039B0E0 (era o começo de func_0039B0D8, 2 instr.); sem referência
+0x0039b2d8	0xc	resto órfão após jr $ra de func_0039B2D0 (era func_0039B2D8, 3 instr.); o compilador não gera
+0x0039b6f8	0x4	resto órfão após jr $ra de func_0039B6F0 (era func_0039B6F8, 1 instr.); o compilador não gera
+0x0039ba78	0x4	resto órfão após jr $ra de func_0039BA70 (era func_0039BA78, 1 instr.); o compilador não gera
+0x0039bad8	0x4	resto órfão após jr $ra de FUN_0039ba80 (era func_0039BAD8, 1 instr.); o compilador não gera
+0x0039bb38	0x8	restos antes de func_0039BB40 (era o começo de func_0039BB38, 2 instr.); sem referência
+0x0039be88	0x1c	só restos após func_0039BE80 (era func_0039BE88, 7 instr.): sem função real; sem referência
+0x0039c1f8	0x4	resto órfão após jr $ra de func_0039C1F0 (era func_0039C1F8, 1 instr.); o compilador não gera
+0x0039c308	0x4	resto órfão após jr $ra de FUN_0039c2b0 (era func_0039C308, 1 instr.); o compilador não gera
+0x0039c880	0xc	resto órfão após jr $ra de func_0039C878 (era func_0039C880, 3 instr.); o compilador não gera
+0x0039ece8	0x4	resto órfão após jr $ra de func_0039ECD8 (era func_0039ECE8, 1 instr.); o compilador não gera
+0x0039ed90	0x4	resto órfão após jr $ra de FUN_0039ed68 (era func_0039ED90, 1 instr.); o compilador não gera
+0x0039f2d0	0x18	restos antes de func_0039F2E8 (era o começo de func_0039F2D0, 6 instr.); sem referência
+0x0039f3f0	0x10	restos antes de func_0039F400 (era o começo de func_0039F3F0, 4 instr.); sem referência
+0x0039fd98	0xc	resto órfão após jr $ra de func_0039FD90 (era func_0039FD98, 3 instr.); o compilador não gera
+0x0039ff58	0x8	restos antes de func_0039FF60 (era o começo de func_0039FF58, 2 instr.); sem referência

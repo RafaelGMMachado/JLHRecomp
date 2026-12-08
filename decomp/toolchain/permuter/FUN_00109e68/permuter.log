@@ -1,0 +1,15 @@
+# função FUN_00109e68 0x00109e68..0x00109e9c
+# alvo confere com a referência (13 palavras)
+# comando: <tools>\permuter-venv\Scripts\python.exe -u <tools>\decomp-permuter\permuter.py <repo>\local-data\build\permuter\FUN_00109e68 --stop-on-zero
+# limite: 8.0 min
+Loading...
+<repo>\local-data\build\permuter\FUN_00109e68\base.c (FUN_00109e68)
+No perm macros found. Defaulting to randomization.
+Will try 1 different base sources.
+[FUN_00109e68] base score = 10
+[FUN_00109e68] found new best score! (0 vs 10)
+wrote to <repo>\local-data\build\permuter\FUN_00109e68\output-0-1
+Found zero score! Exiting.
+iteration 228, 3 errors, score = 0
+# terminou: 73.2 s; código 0
+# melhor pontuação encontrada: 0 (output-0-1) -> found.c

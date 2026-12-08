@@ -1,0 +1,24 @@
+# Faixas revisadas; limites alinhados a inícios de função no splat. Evidência aponta para
+# strings/símbolos versionados no asm e dados; unknown permanece onde atribuição seria inferência.
+0x00100000	0x0031bfb8	game	strings de jogo distribuídas; wrapper em 0x319368..0x319d3c referencia cdrom0:\\GAME\\CUTS\\%s.BIK;1 (decomp/asm/data/cod/2C8200.rodata.s)
+0x0031bfb8	0x0031c208	sdk	_start em 0x31bfb8, rotina de inicialização e stub syscall 0x31c200 (decomp/asm/cod/000000.s)
+0x0031c208	0x00327b28	game	BASLUS-21304, icon.sys, frontend.swb, GAME_DATA em rodata do jogo; ctor/dtor chama FUN_0017c720/FUN_0017c738
+0x00327b28	0x0032f7c8	unknown	player Flash; sem marcador de origem do jogo confirmado nas funções deste trecho
+0x0032f7c8	0x0032f904	game	FUN_0032f7c8 referencia mensagem Stats Screen em decomp/asm/ee/data/data_003e73a0_003f6c80.s
+0x0032f904	0x0032f908	unknown	bytes entre funções; sem evidência própria
+0x0032f908	0x0032fa88	game	FUN_0032f908 referencia string frontend/pause do jogo em decomp/asm/ee/data/data_003e73a0_003f6c80.s
+0x0032fa88	0x0032ff88	unknown	player Flash; sem marcador de origem do jogo confirmado nas funções deste trecho
+0x0032ff88	0x003300f0	game	FUN_0032ff88 referencia mensagens da tela Stats Screen em decomp/asm/ee/data/data_003e73a0_003f6c80.s
+0x003300f0	0x00330328	unknown	player Flash; sem marcador de origem do jogo confirmado nas funções deste trecho
+0x00330328	0x003303e4	game	FUN_00330328 referencia mensagem After Stats Screen em decomp/asm/ee/data/data_003e73a0_003f6c80.s
+0x003303e4	0x00335578	unknown	player Flash; sem marcador de origem do jogo confirmado nas funções deste trecho
+0x00335578	0x00340258	game	frontend e tela de jogo referenciam pause.swb e mensagens Stats Screen em decomp/asm/ee/data/data_003e73a0_003f6c80.s
+0x00340258	0x003446c0	middleware	Seidel triangulation strings in 2C8200.rodata; closed calls around 0x00344540
+0x003446c0	0x00344720	game	FUN_003446c0 references D_003EF3D0 error string and calls library entry FUN_00344540
+0x00344720	0x00349688	cxx_runtime	__do_global_dtors/exit, libgcc soft-float, bad_alloc/typeinfo e unwind; faixas delimitadas por funções em decomp/asm/cod/000000.s
+0x00349688	0x00355c70	sdk	rom0:ROMVER, sceGsDefDispEnv, libdma/libpad/Libcdvd, syscalls, SceSifrpcBind, sceSdRemoteInit e tags PsIIlib* no ELF documentados em docs/PHASE_PLAN.md
+0x00355c70	0x0036ca58	middleware	RAD Bink: Not a Bink file. em rodata; grupo fechado: chamadas externas pelo wrapper 0x319460/0x3194b8/0x319a40/0x319b10 e internas/SDK
+0x0036ca58	0x0036ca68	unknown	função de 12 bytes sem símbolo ou referência de biblioteca verificável
+0x0036ca68	0x00380b78	libc	libm/newlib: erros fmod/log/log10/pow/sqrt/acosf, C-SJIS, NaN, printf e ungetc error em decomp/asm/data/cod/2C8200.rodata.s
+0x00380b78	0x00380ba0	unknown	duas funções pequenas sem chamador conhecido e sem marca de biblioteca
+0x00380ba0	0x0039ffd8	game	typeinfo gerado para classes do jogo: 7Blocker, 9ClothBase, 6Effect, 6FShape, 10FTextField em rodata; referências a métodos do jogo

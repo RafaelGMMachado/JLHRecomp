@@ -1,0 +1,17 @@
+# função FUN_0016b408 0x0016b408..0x0016b424
+# alvo confere com a referência (7 palavras)
+# comando: <tools>\permuter-venv\Scripts\python.exe -u <tools>\decomp-permuter\permuter.py <repo>\local-data\build\permuter\FUN_0016b408 --stop-on-zero
+# limite: 15.0 min
+Loading...
+<repo>\local-data\build\permuter\FUN_0016b408\base.c (FUN_0016b408)
+No perm macros found. Defaulting to randomization.
+Will try 1 different base sources.
+[FUN_0016b408] base score = 410
+[FUN_0016b408] found new best score! (200 vs 410)
+wrote to <repo>\local-data\build\permuter\FUN_0016b408\output-200-1
+[FUN_0016b408] found new best score! (0 vs 410)
+wrote to <repo>\local-data\build\permuter\FUN_0016b408\output-0-1
+Found zero score! Exiting.
+iteration 29, 1 errors, score = 0
+# terminou: 7.1 s; código 0
+# melhor pontuação encontrada: 0 (output-0-1) -> found.c
